@@ -8,7 +8,7 @@ import { truncateDescription } from '@/lib/og';
  */
 
 const LONG_DESCRIPTION =
-  'deep-dive technical analysis, operational case studies and engineering philosophy from twenty years of building and deploying software in production.';
+  'Learnings, knowledge sharing and engineering philosophy from twenty years of building and deploying software in production.';
 
 describe('truncateDescription', () => {
   it('truncates a long description at a word boundary', () => {
