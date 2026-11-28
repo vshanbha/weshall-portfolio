@@ -125,12 +125,12 @@ All components are Astro-first (no client JS required), composable, accessible (
 
 This project uses **custom content collections** (not Velocity defaults):
 
-| Collection   | Format         | Location                  | Purpose                                               |
-| ------------ | -------------- | ------------------------- | ----------------------------------------------------- |
-| `articles`   | `.md` / `.mdx` | `src/content/articles/`   | Deep-dive technical analysis and operational insights |
-| `offers`     | `.md` / `.mdx` | `src/content/offers/`     | Productised entry offers and positioning              |
-| `philosophy` | `.md` / `.mdx` | `src/content/philosophy/` | Brand philosophy and "Bypass Surgery" manifesto       |
-| `profile`    | `.md` / `.mdx` | `src/content/profile/`    | Professional profile and background                   |
+| Collection   | Format         | Location                  | Purpose                                                           |
+| ------------ | -------------- | ------------------------- | ----------------------------------------------------------------- |
+| `articles`   | `.md` / `.mdx` | `src/content/articles/`   | Engineering learnings, knowledge sharing and operational insights |
+| `offers`     | `.md` / `.mdx` | `src/content/offers/`     | Productised entry offers and positioning                          |
+| `philosophy` | `.md` / `.mdx` | `src/content/philosophy/` | Brand philosophy and "Bypass Surgery" manifesto                   |
+| `profile`    | `.md` / `.mdx` | `src/content/profile/`    | Professional profile and background                               |
 
 See `src/content.config.ts` for Zod schemas. All content must pass frontmatter validation at build time.
 

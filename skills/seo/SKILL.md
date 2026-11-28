@@ -15,11 +15,11 @@ It also covers **answer-engine visibility**: what an assistant (ChatGPT, Perplex
 
 This project uses **custom content collections** (not Velocity defaults):
 
-| Collection                         | Route                               | Purpose                                                               |
-| ---------------------------------- | ----------------------------------- | --------------------------------------------------------------------- |
-| `articles`                         | `/en/blog/` (locale-prefixed)       | Deep-dive technical analysis and operational insights — the live blog |
-| `philosophy`                       | `/en/philosophy/` (locale-prefixed) | Ten commandments / brand philosophy                                   |
-| `blog`, `pages`, `authors`, `faqs` | —                                   | Defined in `src/content.config.ts`, currently empty                   |
+| Collection                         | Route                               | Purpose                                                                           |
+| ---------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------- |
+| `articles`                         | `/en/blog/` (locale-prefixed)       | Engineering learnings, knowledge sharing and operational insights — the live blog |
+| `philosophy`                       | `/en/philosophy/` (locale-prefixed) | Ten commandments / brand philosophy                                               |
+| `blog`, `pages`, `authors`, `faqs` | —                                   | Defined in `src/content.config.ts`, currently empty                               |
 
 See `src/content.config.ts` for Zod schemas. All content must pass frontmatter validation at build time. The `faqs` collection is the intended JSON source for `createFAQSchema`; no FAQ content exists yet.
 
