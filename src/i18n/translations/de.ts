@@ -503,9 +503,9 @@ export const de = {
     error: 'Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.',
   },
   blog: {
-    title: 'Blog',
+    title: 'Erkenntnisse & Engineering-Philosophie',
     description:
-      'Tiefgehende technische Analysen, operative Fallstudien und Engineering-Philosophie aus zwanzig Jahren Softwareentwicklung und Deployment im Produktivbetrieb.',
+      'Erkenntnisse, Wissenstransfer und Engineering-Philosophie aus zwanzig Jahren Softwareentwicklung und Deployment im Produktivbetrieb.',
     allPosts: 'Alle Beiträge',
     featured: 'Hervorgehoben',
     noPosts: 'Keine Beiträge gefunden',
