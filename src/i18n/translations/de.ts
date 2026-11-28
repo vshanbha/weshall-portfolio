@@ -503,7 +503,7 @@ export const de = {
     error: 'Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.',
   },
   blog: {
-    title: 'Erkenntnisse & Engineering-Philosophie',
+    title: 'Erkenntnisse und Engineering-Philosophie',
     description:
       'Erkenntnisse, Wissenstransfer und Engineering-Philosophie aus zwanzig Jahren Softwareentwicklung und Deployment im Produktivbetrieb.',
     allPosts: 'Alle Beiträge',
