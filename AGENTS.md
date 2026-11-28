@@ -261,6 +261,7 @@ All skills are in `portfolio/skills/`. Consult the relevant skill before working
 - **Pre-push hook:** E2E tests run automatically via `.githooks/pre-push`. If the hook isn't active on a fresh clone, run `git config core.hooksPath .githooks` once.
 - **Run `git pull` before starting work** to ensure you're on the latest.
 - **Check `gh pr list`** before creating PRs to avoid duplicates.
+- **CHANGELOG quote integrity:** commit subjects quoted in `CHANGELOG.md` for entries through v0.6.0 (2026-11-25) may be deliberately paraphrased and can differ from `git log` — some cited commits no longer exist in the history. Never "correct" them from git history.
 - **One concern per commit** — keep changes focused and reviewable.
 
 ### Code Review (Gate B)
