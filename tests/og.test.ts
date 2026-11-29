@@ -4,13 +4,17 @@ import { truncateDescription } from '@/lib/og';
 /**
  * OG card descriptions are budgeted at 120 chars including the ellipsis.
  * The cut must land on a word boundary or cards render mid-word
- * (e.g. "…twenty years of building and d…").
+ * (e.g. "…deploying software in produ…").
  */
 
 const LONG_DESCRIPTION =
   'Learnings, knowledge sharing and engineering philosophy from twenty years of building and deploying software in production.';
 
 describe('truncateDescription', () => {
+  it('fixture stays long enough to trigger truncation', () => {
+    expect(LONG_DESCRIPTION.length).toBeGreaterThan(120);
+  });
+
   it('truncates a long description at a word boundary', () => {
     const out = truncateDescription(LONG_DESCRIPTION);
 
