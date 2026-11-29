@@ -298,7 +298,7 @@ export const en = {
     meta: {
       title: 'What I do',
       description:
-        'Productised senior-architect engagements: a free 15-minute call, an honest hour, a short sprint, or ongoing monthly advisory — as far as the problem needs.',
+        'Productised senior-architect engagements: a free 15-minute call, an honest hour, a short sprint, or ongoing monthly advisory, as far as the problem needs.',
     },
     hero: {
       title: 'Some decisions cost you when you get them wrong.',

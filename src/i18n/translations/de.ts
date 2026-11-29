@@ -288,7 +288,7 @@ export const de = {
     meta: {
       title: 'Was ich mache',
       description:
-        'Produktisierte Senior-Architekt-Angebote: kostenloses 15-Minuten-Gespräch, ehrliche Stunde, kurzer Sprint oder monatliche Beratung — so weit das Problem reicht.',
+        'Produktisierte Senior-Architekt-Angebote: kostenloses 15-Minuten-Gespräch, ehrliche Stunde, kurzer Sprint oder monatliche Beratung, so weit das Problem reicht.',
     },
     hero: {
       title: 'Manche Entscheidungen kosten Sie, wenn Sie sie falsch treffen.',
