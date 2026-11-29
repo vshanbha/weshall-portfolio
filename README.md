@@ -31,17 +31,22 @@
 
 ## Commands
 
-| Command         | Description                                             |
-| --------------- | ------------------------------------------------------- |
-| `pnpm dev`      | Start dev server                                        |
-| `pnpm build`    | Production build                                        |
-| `pnpm preview`  | Preview production build                                |
-| `pnpm check`    | Astro type checker                                      |
-| `pnpm lint`     | ESLint                                                  |
-| `pnpm format`   | Prettier                                                |
-| `pnpm validate` | Format + lint + check + build + tests (full validation) |
-| `pnpm test`     | Vitest                                                  |
-| `pnpm test:e2e` | Playwright E2E                                          |
+| Command               | Description                                             |
+| --------------------- | ------------------------------------------------------- |
+| `pnpm dev`            | Start dev server                                        |
+| `pnpm build`          | Production build                                        |
+| `pnpm preview`        | Preview production build                                |
+| `pnpm preview status` | Check if a preview server is running                    |
+| `pnpm preview logs`   | View logs from a background preview server (`--follow`) |
+| `pnpm preview stop`   | Stop a running preview server                           |
+| `pnpm check`          | Astro type checker                                      |
+| `pnpm lint`           | ESLint                                                  |
+| `pnpm format`         | Prettier                                                |
+| `pnpm validate`       | Format + lint + check + build + tests (full validation) |
+| `pnpm test`           | Vitest                                                  |
+| `pnpm test:e2e`       | Playwright E2E                                          |
+
+> **Note:** run `pnpm preview …` from the project directory (`portfolio/`) — the workspace root has no `package.json`, and pnpm will fail with `Command "preview" not found`. To start a preview server that survives the shell that launched it (e.g. from an agent session), use `pnpm preview --background`; `status`, `logs` and `stop` then manage it via its lock file.
 
 ---
 
