@@ -78,7 +78,7 @@ To test the GitHub Pages scenario locally:
 
 Site will be available at http://localhost:4321/weshall-portfolio
 
-> A preview server left running holds port 4321: Playwright then quietly reuses it (`reuseExistingServer` in `playwright.config.ts`) and tests the stale build, while a manual `pnpm preview` may slip to another port. Check with `pnpm preview status`, stop it with `pnpm preview stop` (see README § Commands).
+> A preview server left running holds port 4321: on the next `pnpm test:e2e` (or the pre-push hook) Playwright quietly reuses it (`reuseExistingServer` in `playwright.config.ts`) and tests the stale build, while a manual `pnpm preview` may slip to another port. Stop it with `Ctrl+C`, or `pnpm preview stop` for a background one (check with `pnpm preview status`; see README § Commands).
 
 3. Run the validation suite against the base build — the sitemap and
    OG-image guards derive their expectations from `BASE_PATH`, so this is
