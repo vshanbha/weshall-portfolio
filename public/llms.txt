@@ -10,11 +10,11 @@ I'm Vishal Shanbhag, freelance software developer and fractional CTO. This is my
 
 ## Key pages
 
-- [Home](https://weshall.build/): The promise, client engagement stories, and how to start
+- [Home](https://weshall.build/en/): "Build what matters." with engagement stories, client testimonials, and how to start
 - [About](https://weshall.build/en/about/): From Lehman Brothers through Inbotiqa co-founder to independent consulting
 - [Services](https://weshall.build/en/services/): It starts with a conversation: a fifteen-minute call to meet, then an honest hour, a short working sprint, or ongoing monthly advisory, as far as the problem needs
 - [Blog](https://weshall.build/en/blog/): Learnings, knowledge sharing and engineering philosophy
-- [Contact](https://weshall.build/en/contact/): "Reach out." Primary path is Let's talk, a free fifteen-minute conversation via Calendly, no pitch, no obligation. The honest hour is booked via Upwork; LinkedIn is linked from the site footer.
+- [Contact](https://weshall.build/en/contact/): "Reach out." The primary path is Let's talk, a free fifteen-minute conversation via Calendly, no pitch, no obligation. The honest hour is booked via Upwork; LinkedIn is linked from the site footer.
 - [Philosophy](https://weshall.build/en/philosophy/): The ten We shall commandments: the way we build, engineering principles earned in production
 - [Deutsch](https://weshall.build/de/): German locale; the site ships in English and German
 
