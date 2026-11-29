@@ -1,43 +1,47 @@
 # We Shall Build
 
-> Through five client engagements (a build-vs-buy call made under timeline pressure for a regulated lender, BlueMoney; a founder learning to evaluate technical hires, PowerMarket; through-the-door delivery with clear documentation in a complex and ambiguous environment, Ourish; a long-term partnership refining a banking-grade email platform, Sable International; and an AI-built prototype taken safely from demo to production by deciding which AI-generated decisions survive, BauAI), one thread runs consistently: senior architectural judgement bringing engineering discipline and rigour to increasingly AI-generated codebases. What to keep, what to cut, and what will hold up in production.
->
-> AI can build it fast. That's the problem.
+> I'm Vishal Shanbhag, a two-time founder and hands-on senior software architect. This is my public site.
 >
 > For founders and technical leads facing the decisions whose consequences are paid in time and money: build or buy, who to hire, and whether what AI built will hold. I've been making those decisions in production for twenty years.
+>
+> You don't make the wrong decision, the wrong hire, or the wrong bet on production. It usually starts with a free fifteen-minute conversation to work out whether it's worth a longer one.
 
-I'm Vishal Shanbhag, freelance software developer and fractional CTO. This is my public site: productised senior-architect engagements that start small and lead to embedded work. You don't make the wrong decision, the wrong hire, or the wrong bet on production. It usually starts with a free fifteen-minute conversation to work out whether it's worth a longer one. The site features articles on engineering learnings and the ten We shall commandments, published at https://weshall.build/en/philosophy/.
+## Client work
+
+Selected engagements; the clients' own words are on the home page.
+
+- **BlueMoney**: I talked a Nigerian lending team out of building from scratch, saving them tens of thousands of dollars and months of work; they launched on an out-of-the-box lending platform in January 2026.
+- **Sable International**: I refined a banking-grade email platform with the Inbotiqa team over a long-term partnership. The platform processes 100,000+ transactional emails a day for global banking at 99.9% availability.
+- **BauAI**: I took an AI-built prototype from demo to production by deciding which AI-generated decisions survive contact with users.
+- **PowerMarket**: I advised a founder building a first technical team on who to hire, which skills to target, and how to evaluate candidates.
 
 ## Key pages
 
 - [Home](https://weshall.build/en/): "Build what matters." with engagement stories, client testimonials, and how to start
-- [About](https://weshall.build/en/about/): From Lehman Brothers through Inbotiqa co-founder to independent consulting
+- [About](https://weshall.build/en/about/): From Lehman Brothers through Inbotiqa co-founder to independent advisory
 - [Services](https://weshall.build/en/services/): It starts with a conversation: a fifteen-minute call to meet, then an honest hour, a short working sprint, or ongoing monthly advisory, as far as the problem needs
 - [Blog](https://weshall.build/en/blog/): Learnings, knowledge sharing and engineering philosophy
 - [Contact](https://weshall.build/en/contact/): "Reach out." The primary path is Let's talk, a free fifteen-minute conversation via Calendly, no pitch, no obligation. The honest hour is booked via Upwork; LinkedIn is linked from the site footer.
-- [Philosophy](https://weshall.build/en/philosophy/): The ten We shall commandments: the way we build, engineering principles earned in production
+- [Philosophy](https://weshall.build/en/philosophy/): The way we build: the ten We shall commandments, engineering principles earned in twenty years of production
 - [Deutsch](https://weshall.build/de/): German locale; the site ships in English and German
 
-## Articles
+## Selected articles
 
-- [Bye Bye WordPress (Part 1)](https://weshall.build/en/blog/bye-bye-wordpress-part-1/): WordPress served well for a decade, but the complexity tax outweighed the convenience; switching to Jekyll and never looking back. Also republished on levelup.gitconnected.com
-- [ChatGPT Recommends Not Buying ChatGPT](https://weshall.build/en/blog/chatgpt-recommends-not-buying-chatgpt/): Asking ChatGPT whether its own paid plans beat the tools already in use; it advised not buying on the strength of an unmeasured promise
-- [Every Few Years a Programming Language Gets a Eulogy](https://weshall.build/en/blog/every-few-years-a-programming-language-gets-a-eulogy/): Why programming languages survive or die: ecosystem, governance, and who else is forced to use yours
-- [How This Site Was Built With Astro](https://weshall.build/en/blog/how-this-site-was-built/): Building weshall.build on Astro 6 (now Astro 7) with the Velocity template: the key decisions, the scorecard, and what went wrong
-- [How to Choose Your Next Software Technology Stack](https://weshall.build/en/blog/how-to-choose-your-next-tech-stack/): A practical framework for technology selection, demonstrated through a real mobile-platform case study
+- [Oops, I Deleted It Again](https://weshall.build/en/blog/oops-i-deleted-it-again/): An AI coding agent deleted raw notes without authorisation: root cause analysis of agent governance and permission models. Also republished on AI Advances
 - [One Week Agentic Development Sprint: Post Mortem](https://weshall.build/en/blog/one-week-agentic-development-sprint-post-mortem/): A seven-day agentic sprint: the engineering impressed, the intelligence wasn't validated; ten rules for the next one
-- [Oops, I Deleted It Again](https://weshall.build/en/blog/oops-i-deleted-it-again/): An AI coding agent deleted raw notes without authorisation: root cause analysis of agent governance and permission models. Also republished on ai.gopubby.com
-- [Run Further Than a Marathon](https://weshall.build/en/blog/run-further-than-a-marathon/): A founder swaps a Forrest Gump slide for a real Indian ultra-runner and finds the metaphor he needed all along
-- [Apache Solr & ZooKeeper Scaling Guidelines](https://weshall.build/en/blog/solr-zookeeper-scaling-guidelines/): Guidelines for scaling Solr and ZooKeeper deployments with high availability and disaster recovery. Also republished on levelup.gitconnected.com
-- [The Banyan Tree called StackOverflow is Dying](https://weshall.build/en/blog/stackoverflow-eulogy/): StackOverflow was the banyan tree at the centre of programming; the statistics tell a simple story worth acknowledging
+- [ChatGPT Recommends Not Buying ChatGPT](https://weshall.build/en/blog/chatgpt-recommends-not-buying-chatgpt/): Asking ChatGPT whether its own paid plans beat the tools already in use; it advised not buying on the strength of an unmeasured promise
 - [To Build or Not to Build](https://weshall.build/en/blog/to-build-or-not-to-build/): When to add a feature to your product: practical decision advice from a founder and advisor
+- [How to Choose Your Next Software Technology Stack](https://weshall.build/en/blog/how-to-choose-your-next-tech-stack/): A practical framework for technology selection, demonstrated through a real mobile-platform case study
 - [ZeroClaw: Zero to Super Powered Assistant](https://weshall.build/en/blog/zeroclaw-personal-ai-assistant/): Installing ZeroClaw on Kali Linux and wiring it to Discord: no cloud, no subscription leash, no data leaving your machine
+- [Run Further Than a Marathon](https://weshall.build/en/blog/run-further-than-a-marathon/): A founder swaps a Forrest Gump slide for a real Indian ultra-runner and finds the metaphor he needed all along
+
+The blog carries the full archive.
 
 ## External profiles
 
-- [GitHub](https://github.com/vshanbha): Open source projects: AI agent tooling, platform utilities, and reference architectures
+- [GitHub](https://github.com/vshanbha): Demo and proof-of-concept projects across Java, AI, and the web, plus the source of this site
 - [LinkedIn](https://www.linkedin.com/in/vishal-shanbhag-70b679a/): Professional network with experience across architecture, engineering, and AI
-- [Stack Overflow](https://stackoverflow.com/users/2324541/vvs): 1,000+ reputation in Java, Solr, distributed systems, and web technologies
+- [Stack Overflow](https://stackoverflow.com/users/2324541/vvs): 1,000+ reputation; top tags Java and Solr, plus web technologies
 
 ## Optional
 
