@@ -46,7 +46,7 @@
 | `pnpm test`           | Vitest                                                  |
 | `pnpm test:e2e`       | Playwright E2E                                          |
 
-> **Note:** run `pnpm preview …` from the project directory (`portfolio/`) — the workspace root has no `package.json`, and pnpm will fail with `Command "preview" not found`. To start a preview server that survives the shell that launched it (e.g. from an agent session), use `pnpm preview --background`; `status`, `logs` and `stop` then manage it via its lock file.
+> **Note:** run `pnpm preview …` from the project directory (`portfolio/`) — the workspace root has no `package.json`, and pnpm will fail with `Command "preview" not found`. A preview server survives its launching shell whenever it runs in the background: pass `pnpm preview --background`, or let Astro decide — it auto-backgrounds in an agent session, so `Ctrl+C` will not stop it there. Either way, `status`, `logs` and `stop` manage it via its lock file; set `ASTRO_PREVIEW_BACKGROUND=1` to force foreground mode (as `playwright.config.ts` does).
 
 ---
 
