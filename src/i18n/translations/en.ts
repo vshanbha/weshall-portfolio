@@ -515,7 +515,7 @@ export const en = {
 
   // Blog
   blog: {
-    title: 'Learnings & Engineering Philosophy',
+    title: 'Learnings and Engineering Philosophy',
     description:
       'Learnings, knowledge sharing and engineering philosophy from twenty years of building and deploying software in production.',
     allPosts: 'All posts',
