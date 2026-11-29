@@ -1,6 +1,6 @@
 ---
 title: The way we build.
-description: Die zehn We-shall-Gebote — Ingenieursprinzipien, erworben in zwanzig Jahren Produktivbetrieb, von Lehman Brothers über Inbotiqa bis zur unabhängigen Beratung.
+description: 'Die zehn We-shall-Gebote: Ingenieursprinzipien, erworben in zwanzig Jahren Produktivbetrieb, von Lehman Brothers über Inbotiqa bis zur unabhängigen Beratung.'
 updatedAt: 2026-11-24
 locale: de
 reviewed: true

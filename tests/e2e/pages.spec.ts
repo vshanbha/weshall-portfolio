@@ -24,7 +24,9 @@ test.describe('Pages', () => {
 
   test('blog page loads and shows articles', async ({ page }) => {
     await page.goto('/blog');
-    await expect(page.getByRole('heading', { name: 'Blog' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Learnings and Engineering Philosophy' })
+    ).toBeVisible();
   });
 
   test('services page loads', async ({ page }) => {

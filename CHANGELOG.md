@@ -1,5 +1,78 @@
 # Changelog
 
+## [v0.6.1] - 2026-11-29
+
+A branding-led release. The 2026-11-29 rulings land in `package.json`, the README and `llms.txt`, which is rewritten in the founder's own first-person voice with a Client work section of four selected engagements and seven curated articles. Testimonials gain their client-approved avatars and logomarks, the private vault's name is scrubbed from current files, the OG card and its fixtures are fixed, and the preview-server lifecycle is documented end to end.
+
+### Features
+
+- Testimonials gain the client-approved identity assets: BlueMoney's avatar and logomark, then Kunal and Tushar's approvals bringing avatars to Ourish and BauAI, then the Ourish logomark extracted from the client's own site ([`2eb9d3c`](https://github.com/vshanbha/weshall-portfolio/commit/2eb9d3c), [`3877115`](https://github.com/vshanbha/weshall-portfolio/commit/3877115), [`3937e57`](https://github.com/vshanbha/weshall-portfolio/commit/3937e57))
+
+### Bug Fixes
+
+- Testimonials: the corrupt `tushar-adsul.jpg` is replaced with the clean download; approved assets render in every locale with alt text read from the bundles; avatars grow to 64px and marks to 40px with BauAI's real SVG wordmark (plus a white variant for dark backgrounds) and BlueMoney rendered as their text logo; the portrait Ourish mark is sized per item at `h-16` ([`4f31fe5`](https://github.com/vshanbha/weshall-portfolio/commit/4f31fe5), [`22c3eae`](https://github.com/vshanbha/weshall-portfolio/commit/22c3eae), [`c66ef85`](https://github.com/vshanbha/weshall-portfolio/commit/c66ef85), [`34868e5`](https://github.com/vshanbha/weshall-portfolio/commit/34868e5))
+- OG cards: the blog title uses "and" because the card renderer escapes the ampersand ([`5ba8110`](https://github.com/vshanbha/weshall-portfolio/commit/5ba8110))
+- Reviewer backlog: Astro 7 sweep, `llms.txt` first-person voice and OG word-boundary truncation ([`849b448`](https://github.com/vshanbha/weshall-portfolio/commit/849b448))
+
+### Tests
+
+- OG card tests: the fixture quotes the current blog description instead of the retired copy, and the mid-word example is refreshed with a guard on fixture length ([`eb52f5f`](https://github.com/vshanbha/weshall-portfolio/commit/eb52f5f), [`6cbcf99`](https://github.com/vshanbha/weshall-portfolio/commit/6cbcf99))
+
+### Content
+
+- `llms.txt` rewritten: a first-person founder-led intro from line one (two-time founder and hands-on senior software architect, bridge, outcome sentence, free fifteen-minute call), a Client work section with four selected engagements (BlueMoney, Sable International, BauAI, PowerMarket) keeping the build-vs-buy framing free of client commercial figures, and a curated Selected articles list of seven while the full archive stays on the blog page, sitemap and RSS ([`74cf1fc`](https://github.com/vshanbha/weshall-portfolio/commit/74cf1fc))
+- `llms.txt` voice pass: em dashes dropped in favour of commas, colons and periods; the Home and Contact page descriptions de-internalised; the Home line mapped to the real page with a grammar nit fixed ([`123ff8b`](https://github.com/vshanbha/weshall-portfolio/commit/123ff8b), [`84efdbc`](https://github.com/vshanbha/weshall-portfolio/commit/84efdbc), [`bce9248`](https://github.com/vshanbha/weshall-portfolio/commit/bce9248))
+- Blog and article copy: the blog title and description simplified to the author's wording, the remaining deep-dive phrasing retired from the README and the `llms.txt` intro (the German heading uses "und"), the articles collection description follows the simplified positioning, and the blog meta description uses the author's own phrasing ([`5000d96`](https://github.com/vshanbha/weshall-portfolio/commit/5000d96), [`f8b8412`](https://github.com/vshanbha/weshall-portfolio/commit/f8b8412), [`76655a6`](https://github.com/vshanbha/weshall-portfolio/commit/76655a6), [`69f5a9e`](https://github.com/vshanbha/weshall-portfolio/commit/69f5a9e))
+- Services and Philosophy meta descriptions lose their em dashes in both locales, comma and colon replacing the dash ([`15b1093`](https://github.com/vshanbha/weshall-portfolio/commit/15b1093))
+- The private vault's name is scrubbed from the how-this-site-was-built article, with the vault source synced ([`d12dce3`](https://github.com/vshanbha/weshall-portfolio/commit/d12dce3))
+
+### Docs
+
+- The ruled identity lands in `package.json` and the README: "two-time founder and hands-on senior software architect" replaces the retired "freelance software developer and fractional CTO" wording ([`b50e708`](https://github.com/vshanbha/weshall-portfolio/commit/b50e708))
+- Site description and About phrasing follow the same positioning across the README header and About section, the `package.json` description and the `llms.txt` identity line, including the author's "twenty years of building and deploying software in production" wording ([`0e1c154`](https://github.com/vshanbha/weshall-portfolio/commit/0e1c154), [`a585bb6`](https://github.com/vshanbha/weshall-portfolio/commit/a585bb6), [`d5f670e`](https://github.com/vshanbha/weshall-portfolio/commit/d5f670e))
+- Private vault: the name is scrubbed from current files, residual history exposure is documented and dead CHANGELOG hash citations are fixed; the Residual Exposure section is dropped from SECURITY.md per the owner decision; CHANGELOG quote integrity is guarded for pre-December-2026 entries ([`773347b`](https://github.com/vshanbha/weshall-portfolio/commit/773347b), [`ec5c3df`](https://github.com/vshanbha/weshall-portfolio/commit/ec5c3df), [`e70fb14`](https://github.com/vshanbha/weshall-portfolio/commit/e70fb14))
+- Preview server lifecycle documented: status, logs and stop subcommands in the README commands table (with the workspace-root and `--background` traps), and the same rows synced into AGENTS.md's Development Commands table ([`a28be4d`](https://github.com/vshanbha/weshall-portfolio/commit/a28be4d), [`95a19eb`](https://github.com/vshanbha/weshall-portfolio/commit/95a19eb))
+- Stray-preview notes corrected and completed across DEPLOYMENT and the README: stop commands added to both local-preview steps, the symptom rewritten to the real hazard (a stale server silently reused by Playwright rather than EADDRINUSE), the runs that hit it named, the agent-session auto-background trap explained (Ctrl+C being a no-op once Astro has detached), and the review nits closed ([`d5ce8c5`](https://github.com/vshanbha/weshall-portfolio/commit/d5ce8c5), [`af7fa9a`](https://github.com/vshanbha/weshall-portfolio/commit/af7fa9a), [`94969e3`](https://github.com/vshanbha/weshall-portfolio/commit/94969e3), [`e03e635`](https://github.com/vshanbha/weshall-portfolio/commit/e03e635), [`1ddeaa3`](https://github.com/vshanbha/weshall-portfolio/commit/1ddeaa3), [`d44f3af`](https://github.com/vshanbha/weshall-portfolio/commit/d44f3af))
+
+### Commits
+
+`74cf1fc` - docs(llms): rewrite — founder-led intro, client work, curated articles
+`b50e708` - chore(meta): package.json and README match the ruled identity
+`d44f3af` - docs: fix the last two review nits on the preview notes
+`1ddeaa3` - docs: close the auto-background loop across README, AGENTS and DEPLOYMENT
+`15b1093` - copy(i18n): em-dash sweep in Services and Philosophy meta descriptions
+`e03e635` - docs(readme): explain the agent-session auto-background trap
+`94969e3` - docs(deployment): sharpen the stray-preview note per review nits
+`af7fa9a` - docs(deployment): correct the stray-preview symptom — silent reuse, not EADDRINUSE
+`d5ce8c5` - docs(deployment): note how to stop a preview server holding port 4321
+`95a19eb` - docs(agents): sync the Development Commands table with the preview lifecycle
+`a28be4d` - docs(readme): document the preview server lifecycle — status, logs, stop
+`bce9248` - docs(llms): Home line maps to the real page (H1, stories, testimonials); grammar nit
+`84efdbc` - docs(llms): voice pass — de-internalise the Home and Contact page descriptions
+`123ff8b` - docs(llms): drop em dashes per ai-tells — commas, colons and periods instead
+`5ba8110` - fix(blog): OG title uses 'and' — the card renderer escapes the ampersand
+`6cbcf99` - test(og): refresh the mid-word example and guard the fixture length
+`eb52f5f` - test(og): fixture quotes the current blog description, not the retired copy
+`76655a6` - docs: articles collection description follows the simplified positioning
+`f8b8412` - copy: retire the remaining deep-dive phrasing in README and the llms.txt intro; German heading uses 'und'
+`5000d96` - copy(blog): simplify the blog title and description (author's wording)
+`e70fb14` - docs(agents): guard CHANGELOG quote integrity for pre-December-2026 entries
+`ec5c3df` - docs: drop the Residual Exposure section from SECURITY.md (owner decision)
+`d12dce3` - content: scrub the vault's name from the how-this-site-was-built article (vault source synced)
+`773347b` - docs: scrub the private vault's name from current files; document residual history exposure; fix dead CHANGELOG hash citations
+`849b448` - fix: reviewer backlog — Astro 7 sweep, llms.txt first-person voice, OG word-boundary truncation
+`69f5a9e` - docs(seo): blog meta description uses the author's own phrasing — last 'production architecture' occurrence
+`d5f670e` - docs: README About uses the author's own phrasing — twenty years of building and deploying software in production
+`a585bb6` - docs: fix README production-architecture phrase; package.json description per positioning
+`0e1c154` - docs: site description per positioning — README About/header, llms.txt identity line
+`34868e5` - fix(testimonials): size the Ourish mark per-item — portrait logo at h-16
+`c66ef85` - fix(testimonials): larger marks; BauAI's real SVG wordmark; BlueMoney rendered as their text logo
+`22c3eae` - fix(i18n): approved assets render in every locale; alt text from the bundles
+`4f31fe5` - fix(assets): replace the corrupt tushar-adsul.jpg with the clean download
+`3937e57` - feat(home): Ourish logomark — sourced from the client's own site
+`3877115` - feat(home): Kunal and Tushar approvals — avatars for Ourish and BauAI
+`2eb9d3c` - feat(home): BlueMoney testimonial gains the client-approved avatar and logomark
+
 ## [v0.6.0] - 2026-11-25
 
 Two SEO audit cycles, both run against the rebuilt `seo` skill. A
@@ -128,7 +201,7 @@ project standards move out of AGENTS.md into `docs/STANDARDS.md`.
 `79eabf6` - chore: bump version to 0.5.0
 `1da70b3` - docs(standards): final nits from the 37dc532 review
 `37dc532` - docs(standards): widen the canonical Iron Laws rows to cover valid usage
-`a78c571` - docs: point the skills at the canonical Iron Laws; scope the factory reference
+`a78c571` - docs: point the skills at the canonical Iron Laws; scope the private-vault reference
 `b8463d6` - docs: move project standards out of AGENTS.md into docs/STANDARDS.md
 `f946117` - docs(i18n): replace the template's es/fr JSDoc examples with real en/de URLs (refs #52)
 `5ccb44c` - docs(agents): String Integrity wording nits + stale locale list (refs #52)
@@ -399,9 +472,9 @@ operator to commit to `main` after tagging — which `AGENTS.md` forbids.
 ### Docs
 
 - Rename `agents.md` → `AGENTS.md` across nine references. OpenCode V2's docs
-  specify `AGENTS.md`, and `factory/` already used that casing, so the two
+  specify `AGENTS.md`, and the private vault already used that casing, so the two
   projects disagreed on the filename
-  ([`633528c`](https://github.com/vshanbha/weshall-portfolio/commit/633528c)).
+  ([`823c1a7`](https://github.com/vshanbha/weshall-portfolio/commit/823c1a7)).
   Three published-article references were deferred to a content release, since
   they change live copy.
 - Drop the advisories vitest 5.0.3 resolved ([`5c15d47`](https://github.com/vshanbha/weshall-portfolio/commit/5c15d47))
@@ -515,8 +588,8 @@ operator to commit to `main` after tagging — which `AGENTS.md` forbids.
 `87633e6` - chore: release v0.3.3 changelog, backfill v0.3.1 and v0.3.2
 `5d43e01` - test(e2e): keep astro preview in foreground for Playwright
 `c2db45e` - chore(deps): raise sharp to ^0.35.4 for astro 7.2.8 minimum
-`b9ff8f4` - feat(home): publish approved BauAI testimonial as fifth client tab (factory issue #14)
-`8cd0b3a` - Restore Jcon talk and mentoring entries to About speaking section (factory issue #5)
+`921bd9e` - feat(home): publish approved BauAI testimonial as fifth client tab (private tracker issue #14)
+`27aed8a` - Restore Jcon talk and mentoring entries to About speaking section (private tracker issue #5)
 `32d5c64` - chore(deps): bump the npm_and_yarn group across 1 directory with 3 updates
 `bde06b2` - docs: fix the Prettier regression and the shell/permission ambiguity
 `7e7bda8` - docs: use current OpenCode V2 names and settle the Gate B wording

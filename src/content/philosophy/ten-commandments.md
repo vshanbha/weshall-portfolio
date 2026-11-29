@@ -1,6 +1,6 @@
 ---
 title: The way we build.
-description: The ten We shall commandments — engineering principles earned in twenty years of production, from Lehman Brothers through Inbotiqa to independent advisory.
+description: 'The ten We shall commandments: engineering principles earned in twenty years of production, from Lehman Brothers through Inbotiqa to independent advisory.'
 updatedAt: 2026-11-24
 locale: en
 reviewed: true
