@@ -212,7 +212,7 @@ See [Velocity Configuration](https://docs.deployvelocity.com/configuration/) for
 | `pnpm test`           | Vitest unit tests                                                   |
 | `pnpm test:e2e`       | Playwright E2E tests                                                |
 
-Run these from `portfolio/` — the workspace root has no `package.json` and pnpm fails with `Command "preview" not found`. A server started with `pnpm preview --background` survives its launching shell; `status`, `logs` and `stop` manage it via its lock file (see README § Commands).
+Run these from `portfolio/` — the workspace root has no `package.json` and pnpm fails with `Command "preview" not found`. A server survives its launching shell when backgrounded: pass `pnpm preview --background`, or let Astro auto-background it in an agent session (where `Ctrl+C` will not stop it). `status`, `logs` and `stop` manage it via its lock file (see README § Commands).
 
 ## Deployment
 

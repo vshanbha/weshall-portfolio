@@ -78,7 +78,7 @@ To test the GitHub Pages scenario locally:
 
 Site will be available at http://localhost:4321/weshall-portfolio
 
-> A preview server left running holds port 4321: on the next `pnpm test:e2e` (or the pre-push hook) Playwright quietly reuses it (`reuseExistingServer` in `playwright.config.ts`) and tests the stale build, while a manual `pnpm preview` may slip to another port. Stop it with `Ctrl+C`, or `pnpm preview stop` for a background one (check with `pnpm preview status`; see README § Commands).
+> A preview server left running holds port 4321: on the next `pnpm test:e2e` (or the pre-push hook) Playwright quietly reuses it (`reuseExistingServer` in `playwright.config.ts`) and tests the stale build, while a manual `pnpm preview` may slip to another port. Stop it with `Ctrl+C` — unless it is backgrounded, which agent sessions do automatically (then `Ctrl+C` is a no-op): use `pnpm preview stop`, checking `pnpm preview status` first (see README § Commands).
 
 3. Run the validation suite against the base build — the sitemap and
    OG-image guards derive their expectations from `BASE_PATH`, so this is
@@ -118,7 +118,7 @@ pnpm build
 pnpm preview
 ```
 
-Stop it with `Ctrl+C`, or `pnpm preview stop` if it was started in the background (check with `pnpm preview status`) — a stray server on port 4321 makes Playwright reuse the stale build instead of failing loudly (see README § Commands).
+Stop it with `Ctrl+C`, or `pnpm preview stop` if it is backgrounded — Astro auto-backgrounds in agent sessions, where `Ctrl+C` does nothing (check with `pnpm preview status`). A stray server on port 4321 makes Playwright reuse the stale build instead of failing loudly (see README § Commands).
 
 ## Verifying the Deployment
 
