@@ -197,17 +197,22 @@ See [Velocity Configuration](https://docs.deployvelocity.com/configuration/) for
 
 ## Development Commands
 
-| Command         | Purpose                                                             |
-| --------------- | ------------------------------------------------------------------- |
-| `pnpm dev`      | Start dev server                                                    |
-| `pnpm build`    | Production build                                                    |
-| `pnpm preview`  | Preview production build                                            |
-| `pnpm check`    | Astro type checker                                                  |
-| `pnpm lint`     | ESLint                                                              |
-| `pnpm format`   | Prettier                                                            |
-| `pnpm validate` | Format + lint + check + build + full vitest suite (full validation) |
-| `pnpm test`     | Vitest unit tests                                                   |
-| `pnpm test:e2e` | Playwright E2E tests                                                |
+| Command               | Purpose                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| `pnpm dev`            | Start dev server                                                    |
+| `pnpm build`          | Production build                                                    |
+| `pnpm preview`        | Preview production build                                            |
+| `pnpm preview status` | Check if a preview server is running                                |
+| `pnpm preview logs`   | View logs from a background preview server (`--follow`)             |
+| `pnpm preview stop`   | Stop a running preview server                                       |
+| `pnpm check`          | Astro type checker                                                  |
+| `pnpm lint`           | ESLint                                                              |
+| `pnpm format`         | Prettier                                                            |
+| `pnpm validate`       | Format + lint + check + build + full vitest suite (full validation) |
+| `pnpm test`           | Vitest unit tests                                                   |
+| `pnpm test:e2e`       | Playwright E2E tests                                                |
+
+Run these from `portfolio/` — the workspace root has no `package.json` and pnpm fails with `Command "preview" not found`. A server started with `pnpm preview --background` survives its launching shell; `status`, `logs` and `stop` manage it via its lock file (see README § Commands).
 
 ## Deployment
 
