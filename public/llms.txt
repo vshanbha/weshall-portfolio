@@ -10,7 +10,7 @@
 
 Selected engagements; the clients' own words are on the home page.
 
-- **BlueMoney**: I talked a Nigerian lending team out of building from scratch, saving them tens of thousands of dollars and months of work; they launched on an out-of-the-box lending platform in January 2026.
+- **BlueMoney**: I talked a lender in Nigeria out of building from scratch, saving them tens of thousands of dollars and months of work; they launched on an out-of-the-box lending platform in January 2026.
 - **Sable International**: I refined a banking-grade email platform with the Inbotiqa team over a long-term partnership. The platform processes 100,000+ transactional emails a day for global banking at 99.9% availability.
 - **BauAI**: I took an AI-built prototype from demo to production by deciding which AI-generated decisions survive contact with users.
 - **PowerMarket**: I advised a founder building a first technical team on who to hire, which skills to target, and how to evaluate candidates.
