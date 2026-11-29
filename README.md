@@ -46,7 +46,7 @@
 | `pnpm test`           | Vitest                                                  |
 | `pnpm test:e2e`       | Playwright E2E                                          |
 
-> **Note:** run `pnpm preview …` from the project directory (`portfolio/`) — the workspace root has no `package.json`, and pnpm will fail with `Command "preview" not found`. A preview server survives its launching shell whenever it runs in the background: pass `pnpm preview --background`, or let Astro decide — it auto-backgrounds in an agent session, so `Ctrl+C` will not stop it there. Either way, `status`, `logs` and `stop` manage it via its lock file. To keep it in the foreground despite that auto-backgrounding, set `ASTRO_PREVIEW_BACKGROUND=1` (as `playwright.config.ts` does) — an explicit `--background` still wins — or start with `--ignore-lock`.
+> **Note:** run `pnpm preview …` from the project directory (`portfolio/`) — the workspace root has no `package.json`, and pnpm will fail with `Command "preview" not found`. A preview server survives its launching shell whenever it runs in the background: pass `pnpm preview --background`, or let Astro decide — it auto-backgrounds in an agent session, so `Ctrl+C` will not stop it there. Either way, `status`, `logs` and `stop` manage it via its lock file. To keep it in the foreground despite that auto-backgrounding, set `ASTRO_PREVIEW_BACKGROUND=1` (as `playwright.config.ts` does) — an explicit `--background` still wins — or start with `--ignore-lock` (that instance skips the lock file, so `stop`/`status`/`logs` will not see it — `Ctrl+C` will).
 
 ---
 
