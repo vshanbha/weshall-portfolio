@@ -253,6 +253,9 @@ export const mr = {
           id: 'powermarket',
           company: 'PowerMarket',
           tag: 'Technical hiring advisory', // TODO: translate
+          image: '/images/testimonials/abhinav-jain.jpg',
+          logo: '/images/testimonials/powermarket-logo.png',
+          logoClass: 'h-16',
           author: 'Abhinav Jain',
           role: 'Founder',
           quote:

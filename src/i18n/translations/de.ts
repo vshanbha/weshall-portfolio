@@ -259,6 +259,9 @@ export const de = {
           id: 'powermarket',
           company: 'PowerMarket',
           tag: 'Beratung zum Aufbau des Tech-Teams',
+          image: '/images/testimonials/abhinav-jain.jpg',
+          logo: '/images/testimonials/powermarket-logo.png',
+          logoClass: 'h-16',
           author: 'Abhinav Jain',
           role: 'Founder',
           quote:
