@@ -20,6 +20,7 @@ const PAGES = [
   '/en',
   '/en/about',
   '/en/blog',
+  '/en/blog/agents-for-non-coding-work/',
   '/en/blog/bye-bye-wordpress-part-1/',
   '/en/blog/how-this-site-was-built/',
   '/en/blog/how-to-choose-your-next-tech-stack/',
