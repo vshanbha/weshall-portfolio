@@ -345,11 +345,25 @@ test.describe('Home Page Features', () => {
     await page.locator('[data-vtab-trigger="powermarket"]').click();
     const panel = page.locator('.vtabs-content-desktop [data-tab-content="powermarket"]');
     await expect(panel).toBeVisible();
-    await expect(
-      panel.locator(
-        'a[href="https://powermarket.net/"] img[src="/images/testimonials/powermarket-logo.png"]'
-      )
-    ).toHaveCount(1);
+    const markLink = panel.getByRole('link', { name: 'PowerMarket logo' });
+    await expect(markLink).toHaveCount(1);
+    await expect(markLink).toHaveAttribute('href', 'https://powermarket.net/');
+  });
+
+  test('client logomark link keeps its name in dark mode', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/');
+    await page.locator('[data-vtab-trigger="bauai"]').click();
+    const panel = page.locator('.vtabs-content-desktop [data-tab-content="bauai"]');
+    await expect(panel.getByRole('link', { name: 'BauAI logo' })).toBeVisible();
+  });
+
+  test('a client without a logomark renders no mark link', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('[data-vtab-trigger="sable"]').click();
+    const panel = page.locator('.vtabs-content-desktop [data-tab-content="sable"]');
+    await expect(panel).toBeVisible();
+    await expect(panel.getByRole('link', { name: 'Sable International logo' })).toHaveCount(0);
   });
 });
 
