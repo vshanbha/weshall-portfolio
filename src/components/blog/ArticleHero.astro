@@ -30,7 +30,7 @@ const {
   wordCount = 0,
 } = Astro.props;
 
-const readingTime = calculateReadingTime(wordCount || description.split(' ').length * 15);
+const readingTime = calculateReadingTime(wordCount);
 ---
 
 <header class="relative overflow-hidden bg-background-secondary border-b border-border pt-[var(--space-page-top)] pb-[var(--space-section)]">

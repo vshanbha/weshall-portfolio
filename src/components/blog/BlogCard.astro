@@ -28,7 +28,7 @@ const {
   wordCount = 0,
 } = Astro.props;
 
-const readingTime = calculateReadingTime(wordCount || description.split(' ').length * 10);
+const readingTime = calculateReadingTime(wordCount);
 ---
 
 <article

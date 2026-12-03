@@ -16,8 +16,11 @@ export function calculateReadingTime(wordCount: number, wordsPerMinute = 200): n
  */
 export function countWords(body: string | undefined): number {
   return (body ?? '')
-    .replace(/^[ \t]*(?:```|~~~)[\s\S]*?^[ \t]*(?:```|~~~)/gm, ' ')
-    .replace(/^(?:import[ \t][^\n]*from[ \t]*['"]|export[ \t]+(?:const|default|\{))[^\n]*$/gm, ' ')
+    .replace(/^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*$/gm, ' ')
+    .replace(
+      /^(?:import[ \t][^\n]*;|export[ \t]+(?:const|default|function|type|\{)[^\n]*[;={][^\n]*)$/gm,
+      ' '
+    )
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<\/?[a-zA-Z][^>]*>/g, (tag) => (/\n\s*\n/.test(tag) ? tag : ' '))
     .split(/\s+/)
