@@ -73,6 +73,28 @@ describe('countWords', () => {
     expect(countWords('export default is the usual choice\nhello world')).toBe(8);
   });
 
+  it('accepts a closing fence longer than its opener', () => {
+    expect(countWords('before\n```js\ncode words here\n````\nafter')).toBe(2);
+  });
+
+  it('strips semicolon-less imports and imports with a trailing comment', () => {
+    expect(countWords("import { Image } from 'astro:assets'\nhello world")).toBe(2);
+    expect(countWords("import { Image } from 'astro:assets'; // hero\nhello world")).toBe(2);
+    expect(countWords("import './styles.css';\nhello world")).toBe(2);
+  });
+
+  it('keeps prose that looks like an import or an export', () => {
+    expect(countWords('import duties were raised;\nhello world')).toBe(6);
+    expect(countWords('export default is fine = good\nhello world')).toBe(8);
+    expect(countWords('export constant is fine\nhello world')).toBe(6);
+  });
+
+  // CommonMark: a fence with trailing text is not a closer, so the rest of
+  // the body stays inside the (unterminated) code block.
+  it('treats a fence with trailing text as unclosed', () => {
+    expect(countWords('before\n```js\ncode words here\n``` trailing\nafter')).toBe(1);
+  });
+
   it('handles empty and missing bodies', () => {
     expect(countWords('')).toBe(0);
     expect(countWords(undefined)).toBe(0);

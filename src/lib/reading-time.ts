@@ -9,18 +9,47 @@ export function calculateReadingTime(wordCount: number, wordsPerMinute = 200): n
 }
 
 /**
+ * MDX module lines. A declaration shape is required so prose that merely
+ * starts with "import"/"export" (and prose containing ';' or '=') survives.
+ */
+const MODULE_LINES =
+  /^(?:import[ \t]+(?:[^\n]*?from[ \t]*)?['"][^'"\n]*['"]|export[ \t]+(?:const|let|var|function|class|type|interface|enum)[ \t]+[A-Za-z_$][\w$]*[^\n]*|export[ \t]*\{[^}\n]*\}[ \t]*(?:from[ \t]*['"][^'"\n]*['"])?|export[ \t]+default[ \t]+(?:function|class)[ \t]+[A-Za-z_$][\w$]*[^\n]*)[ \t]*;?[ \t]*(?:\/\/[^\n]*)?$/gm;
+
+/**
+ * Drop fenced code line by line. A closer must use the same fence character,
+ * be at least as long as the opener and carry no trailing text (CommonMark),
+ * so a longer closing fence or a nested fence of the other kind is handled
+ * without counting code as prose.
+ */
+function stripFences(body: string): string {
+  const kept: string[] = [];
+  let fence: { char: string; length: number } | null = null;
+
+  for (const line of body.split('\n')) {
+    if (!fence) {
+      const opener = line.match(/^[ \t]*(`{3,}|~{3,})/);
+      if (opener) fence = { char: opener[1][0], length: opener[1].length };
+      else kept.push(line);
+      continue;
+    }
+    const closer = line.match(/^[ \t]*([`~]{3,})[ \t]*$/);
+    if (closer && closer[1][0] === fence.char && closer[1].length >= fence.length) {
+      fence = null;
+    }
+  }
+
+  return kept.join('\n');
+}
+
+/**
  * Count prose words in an article body. Excludes fenced code (including
  * indented fences), MDX module lines, HTML comments and HTML/SVG tags.
  * A tag-shaped run spanning a blank line is treated as prose; a stray '<'
  * inside one paragraph can still hide words up to the next '>' (refs #52).
  */
 export function countWords(body: string | undefined): number {
-  return (body ?? '')
-    .replace(/^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*$/gm, ' ')
-    .replace(
-      /^(?:import[ \t][^\n]*;|export[ \t]+(?:const|default|function|type|\{)[^\n]*[;={][^\n]*)$/gm,
-      ' '
-    )
+  return stripFences(body ?? '')
+    .replace(MODULE_LINES, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<\/?[a-zA-Z][^>]*>/g, (tag) => (/\n\s*\n/.test(tag) ? tag : ' '))
     .split(/\s+/)

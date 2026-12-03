@@ -1,7 +1,10 @@
 // refs #52 — reading-time call sites must not count words with a local split.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+
+const at = (relativePath: string) => fileURLToPath(new URL(relativePath, import.meta.url));
 
 const sources = [
   '../src/pages/[lang]/index.astro',
@@ -12,14 +15,27 @@ const sources = [
   '../src/components/blog/RelatedPosts.astro',
 ];
 
+const importingSources = () => {
+  const src = at('../src');
+  return readdirSync(src, { recursive: true })
+    .filter((name) => /\.(astro|ts|tsx)$/.test(String(name)))
+    .map((name) => join(src, String(name)))
+    .filter((file) => readFileSync(file, 'utf8').includes("from '@/lib/reading-time'"))
+    .map((file) => `../${relative(at('..'), file)}`)
+    .sort();
+};
+
 describe('reading-time sources', () => {
+  it('lists every file that imports the shared counter', () => {
+    expect(importingSources()).toEqual([...sources].sort());
+  });
+
   it('uses the shared counter without a local word split', () => {
-    expect(sources.length).toBeGreaterThan(0);
-    for (const relative of sources) {
-      const file = fileURLToPath(new URL(relative, import.meta.url));
+    for (const sourceFile of sources) {
+      const file = at(sourceFile);
       const source = readFileSync(file, 'utf8');
       expect(source, file).toMatch(/\b(countWords|calculateReadingTime|getReadingTime)\(/);
-      expect(source, file).not.toMatch(/(description|body)\.split\(|split\(\/\\s\+\/\)/);
+      expect(source, file).not.toMatch(/\b\w+\.split\(|split\(\/\\s\+\/\)/);
     }
   });
 });
