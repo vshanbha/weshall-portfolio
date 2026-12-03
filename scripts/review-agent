@@ -25,7 +25,7 @@ trap 'rm -f "$OUT"' EXIT
 
 case "$TOOL" in
   opencode)
-    opencode run --agent plan --auto --format default "$1" 2>&1 | tee "$OUT"
+    opencode run --agent plan --model opencode-go/qwen3.8-flash --auto --format default "$1" 2>&1 | tee "$OUT"
     ;;
   claude)
     echo "$1" | claude -p 2>&1 | tee "$OUT"
