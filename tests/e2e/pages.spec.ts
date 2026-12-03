@@ -339,6 +339,18 @@ test.describe('Home Page Features', () => {
       page.locator('.vtabs-content-desktop [data-tab-content="powermarket"] a[href*="linkedin"]')
     ).toBeVisible();
   });
+
+  test('client logomark links to the company website', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('[data-vtab-trigger="powermarket"]').click();
+    const panel = page.locator('.vtabs-content-desktop [data-tab-content="powermarket"]');
+    await expect(panel).toBeVisible();
+    await expect(
+      panel.locator(
+        'a[href="https://powermarket.net/"] img[src="/images/testimonials/powermarket-logo.png"]'
+      )
+    ).toHaveCount(1);
+  });
 });
 
 test.describe('About Page Features', () => {
