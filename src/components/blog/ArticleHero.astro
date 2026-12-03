@@ -14,7 +14,7 @@ interface Props {
   image?: ImageMetadata;
   imageAlt?: string;
   caption?: string;
-  wordCount?: number;
+  wordCount: number;
 }
 
 const {
@@ -27,7 +27,7 @@ const {
   image,
   imageAlt,
   caption,
-  wordCount = 0,
+  wordCount,
 } = Astro.props;
 
 const readingTime = calculateReadingTime(wordCount);
