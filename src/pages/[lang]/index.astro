@@ -128,39 +128,48 @@ const recentArticles = allArticles
                 <p class="text-sm font-medium text-foreground">{item.author}</p>
                 <p class="text-xs text-muted-foreground">{item.role}</p>
               </div>
-              {item.wordmark && (
-                <p class="text-2xl font-bold shrink-0 leading-none" aria-label={item.company}>
-                  <span style={`color: ${item.wordmark.aColor}`}>{item.wordmark.a}</span>
-                  <span class="text-foreground">{item.wordmark.b}</span>
-                </p>
-              )}
-              {item.logo && item.logoDark && (
-                <>
-                  <img
-                    src={item.logo}
-                    alt={t('home.testimonials.logoAlt', { company: item.company })}
-                    class={`${item.logoClass ?? 'h-10'} w-auto object-contain shrink-0 block dark:hidden`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <img
-                    src={item.logoDark}
-                    alt=""
-                    aria-hidden="true"
-                    class={`${item.logoClass ?? 'h-10'} w-auto object-contain shrink-0 hidden dark:block`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </>
-              )}
-              {item.logo && !item.logoDark && (
-                <img
-                  src={item.logo}
-                  alt={t('home.testimonials.logoAlt', { company: item.company })}
-                  class={`${item.logoClass ?? 'h-10'} w-auto object-contain shrink-0`}
-                  loading="lazy"
-                  decoding="async"
-                />
+              {(item.wordmark || item.logo) && (
+                <a
+                  href={item.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="shrink-0 inline-flex items-center"
+                >
+                  {item.wordmark && (
+                    <p class="text-2xl font-bold leading-none" aria-label={item.company}>
+                      <span style={`color: ${item.wordmark.aColor}`}>{item.wordmark.a}</span>
+                      <span class="text-foreground">{item.wordmark.b}</span>
+                    </p>
+                  )}
+                  {item.logo && item.logoDark && (
+                    <>
+                      <img
+                        src={item.logo}
+                        alt={t('home.testimonials.logoAlt', { company: item.company })}
+                        class={`${item.logoClass ?? 'h-10'} w-auto object-contain block dark:hidden`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <img
+                        src={item.logoDark}
+                        alt=""
+                        aria-hidden="true"
+                        class={`${item.logoClass ?? 'h-10'} w-auto object-contain hidden dark:block`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </>
+                  )}
+                  {item.logo && !item.logoDark && (
+                    <img
+                      src={item.logo}
+                      alt={t('home.testimonials.logoAlt', { company: item.company })}
+                      class={`${item.logoClass ?? 'h-10'} w-auto object-contain`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                </a>
               )}
             </div>
             <div class="flex gap-4 text-sm">
