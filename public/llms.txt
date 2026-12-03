@@ -27,6 +27,7 @@ Selected engagements; the clients' own words are on the home page.
 
 ## Selected articles
 
+- [So I Made an AI Build My Brand Identity](https://weshall.build/en/blog/agents-for-non-coding-work/): An agent became a branding partner; how unfamiliar work becomes approachable for founders who cannot hire a specialist
 - [Oops, I Deleted It Again](https://weshall.build/en/blog/oops-i-deleted-it-again/): An AI coding agent deleted raw notes without authorisation: root cause analysis of agent governance and permission models. Also republished on AI Advances
 - [One Week Agentic Development Sprint: Post Mortem](https://weshall.build/en/blog/one-week-agentic-development-sprint-post-mortem/): A seven-day agentic sprint: the engineering impressed, the intelligence wasn't validated; ten rules for the next one
 - [ChatGPT Recommends Not Buying ChatGPT](https://weshall.build/en/blog/chatgpt-recommends-not-buying-chatgpt/): Asking ChatGPT whether its own paid plans beat the tools already in use; it advised not buying on the strength of an unmeasured promise

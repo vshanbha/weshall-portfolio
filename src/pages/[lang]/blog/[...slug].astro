@@ -28,7 +28,11 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 const { locale, entry } = Astro.props as { locale: Locale; entry: CollectionEntry<'articles'> };
 const { Content } = await render(entry);
-const wordCount = entry.body?.split(/\s+/).filter(Boolean).length ?? 0;
+const wordCount =
+  entry.body
+    ?.replace(/<[^>]*>/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean).length ?? 0;
 
 const canonicalUrl = new URL(`/${locale}/blog/${entry.id}/`, siteConfig.url);
 
