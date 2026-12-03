@@ -9,16 +9,17 @@ export function calculateReadingTime(wordCount: number, wordsPerMinute = 200): n
 }
 
 /**
- * Count prose words in an article body. Excludes HTML/SVG tags, fenced code,
- * MDX module lines and HTML comments; tag matching stays on one line so a
- * stray '<' in prose cannot swallow later paragraphs.
+ * Count prose words in an article body. Excludes fenced code (including
+ * indented fences), MDX module lines, HTML comments and HTML/SVG tags.
+ * A tag-shaped run spanning a blank line is treated as prose; a stray '<'
+ * inside one paragraph can still hide words up to the next '>' (refs #52).
  */
 export function countWords(body: string | undefined): number {
   return (body ?? '')
-    .replace(/^```[\s\S]*?^```/gm, ' ')
-    .replace(/^(import|export)\s.*$/gm, ' ')
+    .replace(/^[ \t]*(?:```|~~~)[\s\S]*?^[ \t]*(?:```|~~~)/gm, ' ')
+    .replace(/^(?:import[ \t][^\n]*from[ \t]*['"]|export[ \t]+(?:const|default|\{))[^\n]*$/gm, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<\/?[a-zA-Z][^>]*?>/gs, (tag) => (/\n\s*\n/.test(tag) ? tag : ' '))
+    .replace(/<\/?[a-zA-Z][^>]*>/g, (tag) => (/\n\s*\n/.test(tag) ? tag : ' '))
     .split(/\s+/)
     .filter(Boolean).length;
 }
