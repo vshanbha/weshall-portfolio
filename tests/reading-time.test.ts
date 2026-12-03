@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { calculateReadingTime, countWords } from '@/lib/reading-time';
+import { getReadingTime } from '@/lib/utils';
 
 describe('calculateReadingTime', () => {
   it('returns 1 for short content', () => {
@@ -34,12 +35,34 @@ describe('countWords', () => {
     expect(countWords(body)).toBe(2);
   });
 
+  // Deliberate: a bare '<' is prose, not a tag, and must stay counted.
   it('keeps bare angle brackets in prose', () => {
     expect(countWords('a < b and c > d')).toBe(7);
+  });
+
+  it('does not swallow later paragraphs after a stray tag-like opener', () => {
+    expect(countWords('a <b\n\nreal prose here\n\nc > d')).toBe(8);
+  });
+
+  it('ignores HTML comments and MDX module lines', () => {
+    expect(countWords('hello <!-- hidden words here --> world')).toBe(2);
+    expect(countWords("import { Image } from 'astro:assets';\nhello world")).toBe(2);
+  });
+
+  it('ignores a multi-line Image tag and fenced code', () => {
+    const body = 'before\n<Image\n  src={x}\n  alt="y"\n/>\nafter\n\n```\ncode words here\n```';
+    expect(countWords(body)).toBe(2);
   });
 
   it('handles empty and missing bodies', () => {
     expect(countWords('')).toBe(0);
     expect(countWords(undefined)).toBe(0);
+  });
+});
+
+describe('getReadingTime', () => {
+  it('strips markup and keeps the one-minute floor', () => {
+    expect(getReadingTime('<svg width="22"></svg> hello')).toBe(1);
+    expect(getReadingTime('')).toBe(1);
   });
 });
