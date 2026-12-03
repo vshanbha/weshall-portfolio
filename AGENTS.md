@@ -284,8 +284,13 @@ Review_. Use the repo wrapper:
 
 It reads `REVIEW_AGENT_TOOL` from the environment first, then falls back to
 `.env`, defaulting to `opencode`, and runs
-`opencode run --agent plan --auto --format default <prompt>`
+`opencode run --agent plan --model opencode-go/qwen3.8-flash --auto --format default <prompt>`
 (see [`docs/GitHooks.md`](docs/GitHooks.md) for the tool configuration).
+The model is pinned twice: the `--model` flag above, and `agents.plan.model` in
+`opencode.json`, so the reviewer stays on qwen3.8-flash even when a shell has
+project config disabled. The config key also applies to every other plan session
+in this repo (Gate A and pair sessions); the flag covers the wrapper's `opencode`
+path only — the `claude` and `codex` paths use their own defaults.
 
 **When it runs by itself:** `.githooks/post-commit` fires it after local commits
 on `dev` or `main`, reviewing `HEAD~1..HEAD` — **one commit only**. Feature-branch
