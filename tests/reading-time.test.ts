@@ -29,6 +29,7 @@ describe('calculateReadingTime', () => {
   });
 });
 
+// refs #52 — word counting must stay consistent across cards and article pages.
 describe('countWords', () => {
   it('ignores inline SVG markup and counts only visible words', () => {
     const body = 'Hello <svg width="22" aria-hidden="true"><path d="M8 36L8 10"/></svg> world';
@@ -52,6 +53,14 @@ describe('countWords', () => {
   it('ignores a multi-line Image tag and fenced code', () => {
     const body = 'before\n<Image\n  src={x}\n  alt="y"\n/>\nafter\n\n```\ncode words here\n```';
     expect(countWords(body)).toBe(2);
+  });
+
+  it('ignores indented code fences', () => {
+    expect(countWords('before\n   ```sh\n   code words here\n   ```\nafter')).toBe(2);
+  });
+
+  it('keeps prose that merely starts with export', () => {
+    expect(countWords('export controls were tightened\nhello world')).toBe(6);
   });
 
   it('handles empty and missing bodies', () => {
