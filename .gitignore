@@ -37,6 +37,10 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Crash dumps
+core
+core.*
+
 # Testing
 coverage/
 playwright-report/
