@@ -1,7 +1,7 @@
 ---
 title: 'So I Made an AI Build My Brand Identity'
 description: 'How an agent became a branding partner, and why the real leverage is giving cash-strapped founders a way to work in territory they do not know.'
-publishedAt: 2026-12-07
+publishedAt: 2026-12-03
 author: Vishal Shanbhag
 tags:
   - ai
@@ -17,8 +17,6 @@ reviewed: true
 ai_assisted: true
 human_reviewed: true
 ---
-
-# So I Made an AI Build My Brand Identity
 
 These days, most programmers (and some non-programmers) are using agentic programming solutions like Claude Code and Codex. I think of these solutions as one thinks of a Handyman. Asking a coding agent to build an application is like bringing in a handyman to do the interiors of your whole house. He can be carpenter one day, electrician next, plumber and painter to finish it all.
 
@@ -56,7 +54,7 @@ Then it grills the gut reactions. When you say "not convinced", it asks what is 
 
 The constraints get written down the moment they surface, so every iteration re-applies them mechanically. No hex codes in conversation, because humans do not speak hex: colours get described, then rendered. Logo options pass gates before anyone gets attached: 16px favicon, memorability, no existing common meaning, trademark check, light and dark mode, and fit with the personality.
 
-The skill then carries the result forward through guidelines, messaging, copy examples, and asset specs. In effect, the agent is not guessing at your taste. It is running a process you can inspect. The public of the skill is now available version is at [weshall.build/skills/branding/SKILL.md](https://weshall.build/skills/branding/SKILL.md).
+The skill then carries the result forward through guidelines, messaging, copy examples, and asset specs. In effect, the agent is not guessing at your taste. It is running a process you can inspect. The public version of the skill is available at [weshall.build/skills/branding/SKILL.md](https://weshall.build/skills/branding/SKILL.md).
 
 ---
 
