@@ -63,6 +63,16 @@ describe('countWords', () => {
     expect(countWords('export controls were tightened\nhello world')).toBe(6);
   });
 
+  it('matches nested tilde fences by their own delimiter', () => {
+    expect(countWords('before\n```md\n~~~js\ncode words here\n~~~\n```\nafter')).toBe(2);
+  });
+
+  it('strips export statements but keeps export prose', () => {
+    expect(countWords('export function foo() {}\nhello world')).toBe(2);
+    expect(countWords('export type Foo = string;\nhello world')).toBe(2);
+    expect(countWords('export default is the usual choice\nhello world')).toBe(8);
+  });
+
   it('handles empty and missing bodies', () => {
     expect(countWords('')).toBe(0);
     expect(countWords(undefined)).toBe(0);
