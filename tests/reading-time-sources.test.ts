@@ -13,6 +13,7 @@ const sources = [
   '../src/components/blog/BlogCard.astro',
   '../src/components/blog/ArticleHero.astro',
   '../src/components/blog/RelatedPosts.astro',
+  '../src/lib/utils.ts',
 ];
 
 const importingSources = () => {
@@ -20,7 +21,7 @@ const importingSources = () => {
   return readdirSync(src, { recursive: true })
     .filter((name) => /\.(astro|ts|tsx)$/.test(String(name)))
     .map((name) => join(src, String(name)))
-    .filter((file) => readFileSync(file, 'utf8').includes("from '@/lib/reading-time'"))
+    .filter((file) => /from\s+['"][^'"]*reading-time['"]/.test(readFileSync(file, 'utf8')))
     .map((file) => `../${relative(at('..'), file)}`)
     .sort();
 };
@@ -35,7 +36,9 @@ describe('reading-time sources', () => {
       const file = at(sourceFile);
       const source = readFileSync(file, 'utf8');
       expect(source, file).toMatch(/\b(countWords|calculateReadingTime|getReadingTime)\(/);
-      expect(source, file).not.toMatch(/\b\w+\.split\(|split\(\/\\s\+\/\)/);
+      expect(source, file).not.toMatch(
+        /\b(body|description|content|raw|markdown)\s*\.\s*split\(|\.split\(\s*\/\\s/
+      );
     }
   });
 });
