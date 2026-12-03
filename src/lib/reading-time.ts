@@ -7,3 +7,11 @@
 export function calculateReadingTime(wordCount: number, wordsPerMinute = 200): number {
   return Math.max(1, Math.ceil(wordCount / wordsPerMinute));
 }
+
+/** Count prose words in article markdown, excluding inline HTML/SVG markup. */
+export function countWords(body: string | undefined): number {
+  return (body ?? '')
+    .replace(/<\/?[a-zA-Z][^>]*>/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
