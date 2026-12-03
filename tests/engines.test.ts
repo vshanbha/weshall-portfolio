@@ -2,12 +2,23 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { validRange } from 'semver';
 import { admitsNode, pinnedNodeVersion } from './helpers/node-engines';
 
 const at = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
+const pkg = JSON.parse(readFileSync(at('../package.json'), 'utf8'));
+const pinned = pinnedNodeVersion(pkg.engines.node);
+const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+const enginesNode = (name: string): string | undefined => {
+  try {
+    return JSON.parse(readFileSync(at(`../node_modules/${name}/package.json`), 'utf8')).engines
+      ?.node;
+  } catch {
+    throw new Error(`Cannot read ${name}; run pnpm install first`);
+  }
+};
 
 describe('Node engine range predicate', () => {
-  const pinned = '22.23.4';
   const cases: Array<[string, boolean, string]> = [
     ['>=18.0.0 <21.0.0', false, 'an upper bound excludes the pinned version'],
     ['^22.30.0', false, 'a caret floor above the pinned version is unsatisfiable'],
@@ -26,18 +37,23 @@ describe('Node engine range predicate', () => {
 });
 
 describe('Node engine floor', () => {
+  it('keeps .nvmrc on the engines.node major', () => {
+    const nvmrc = readFileSync(at('../.nvmrc'), 'utf8').trim();
+    expect(nvmrc, '.nvmrc must pin the engines.node major').toBe(pinned.split('.')[0]);
+  });
+
+  it('declares valid semver ranges on every direct dependency', () => {
+    const invalid = Object.keys(deps).filter((name) => {
+      const range = enginesNode(name);
+      return Boolean(range) && !validRange(range!);
+    });
+    expect(invalid).toEqual([]);
+  });
+
   it('satisfies every direct dependency on the pinned Node', () => {
-    const pkg = JSON.parse(readFileSync(at('../package.json'), 'utf8'));
-    const pinned = pinnedNodeVersion(pkg.engines.node);
-    const deps = { ...pkg.dependencies, ...pkg.devDependencies };
     const unsatisfiable = Object.keys(deps).filter((name) => {
-      let dep: { engines?: { node?: string } };
-      try {
-        dep = JSON.parse(readFileSync(at(`../node_modules/${name}/package.json`), 'utf8'));
-      } catch {
-        throw new Error(`Cannot read ${name}; run pnpm install first`);
-      }
-      return Boolean(dep.engines?.node) && !admitsNode(dep.engines!.node!, pinned);
+      const range = enginesNode(name);
+      return Boolean(range) && !admitsNode(range!, pinned);
     });
     expect(unsatisfiable).toEqual([]);
   });

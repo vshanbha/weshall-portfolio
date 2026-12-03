@@ -1,10 +1,11 @@
-import { satisfies } from 'semver';
+import { satisfies, validRange } from 'semver';
 
 /**
  * refs #52 — one subject for every dependency range: the exact Node version
- * pinned by `engines.node`. Reading it from package.json keeps the predicate
- * honest if the floor is raised later. `.nvmrc` pins only the major, so the
- * floor is the more precise of the two and is used as the single subject.
+ * pinned by `engines.node`. The first x.y.z is the floor for this project's
+ * plain `>=` range; `.nvmrc` pins only the major and is checked separately in
+ * engines.test.ts. Reading the version from package.json keeps the predicate
+ * honest if the floor is raised later.
  */
 export function pinnedNodeVersion(enginesNode: string): string {
   const found = enginesNode.match(/(\d+)\.(\d+)\.(\d+)/);
@@ -14,5 +15,7 @@ export function pinnedNodeVersion(enginesNode: string): string {
 
 /** refs #52 — real semver ranges (caret, tilde, hyphen, AND, OR, partial). */
 export function admitsNode(range: string, version: string): boolean {
-  return satisfies(version, range);
+  const normalized = validRange(range);
+  if (!normalized) throw new Error(`Invalid Node range "${range}"`);
+  return satisfies(version, normalized);
 }
