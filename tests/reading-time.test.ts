@@ -87,6 +87,9 @@ describe('countWords', () => {
     expect(countWords('import duties were raised;\nhello world')).toBe(6);
     expect(countWords('export default is fine = good\nhello world')).toBe(8);
     expect(countWords('export constant is fine\nhello world')).toBe(6);
+    expect(countWords('export class actions were filed\nhello world')).toBe(7);
+    expect(countWords('export interface design matters\nhello world')).toBe(6);
+    expect(countWords('export function rooms are cheap\nhello world')).toBe(7);
   });
 
   // CommonMark: a fence with trailing text is not a closer, so the rest of

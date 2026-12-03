@@ -9,17 +9,20 @@ export function calculateReadingTime(wordCount: number, wordsPerMinute = 200): n
 }
 
 /**
- * MDX module lines. A declaration shape is required so prose that merely
- * starts with "import"/"export" (and prose containing ';' or '=') survives.
+ * MDX module lines. A declaration shape and a terminator are required so
+ * prose that merely starts with "import"/"export" (and prose containing ';'
+ * or '=') survives.
  */
 const MODULE_LINES =
-  /^(?:import[ \t]+(?:[^\n]*?from[ \t]*)?['"][^'"\n]*['"]|export[ \t]+(?:const|let|var|function|class|type|interface|enum)[ \t]+[A-Za-z_$][\w$]*[^\n]*|export[ \t]*\{[^}\n]*\}[ \t]*(?:from[ \t]*['"][^'"\n]*['"])?|export[ \t]+default[ \t]+(?:function|class)[ \t]+[A-Za-z_$][\w$]*[^\n]*)[ \t]*;?[ \t]*(?:\/\/[^\n]*)?$/gm;
+  /^(?:import[ \t]+(?:[^\n]*?from[ \t]*)?['"][^'"\n]*['"]|export[ \t]+(?:const|let|var|function|class|type|interface|enum)[ \t]+[A-Za-z_$][\w$]*[ \t]*[;({=][^\n]*|export[ \t]*\{[^}\n]*\}[ \t]*(?:from[ \t]*['"][^'"\n]*['"])?|export[ \t]+default[ \t]+(?:function|class)[ \t]+[A-Za-z_$][\w$]*[^\n]*)[ \t]*;?[ \t]*(?:\/\/[^\n]*)?$/gm;
 
 /**
  * Drop fenced code line by line. A closer must use the same fence character,
  * be at least as long as the opener and carry no trailing text (CommonMark),
  * so a longer closing fence or a nested fence of the other kind is handled
- * without counting code as prose.
+ * without counting code as prose. An unterminated fence drops the remainder
+ * of the body, which matches what Astro renders; a missing closer therefore
+ * reads as a short "1 min read" rather than an overcount.
  */
 function stripFences(body: string): string {
   const kept: string[] = [];
@@ -32,7 +35,7 @@ function stripFences(body: string): string {
       else kept.push(line);
       continue;
     }
-    const closer = line.match(/^[ \t]*([`~]{3,})[ \t]*$/);
+    const closer = line.match(/^[ \t]*(`{3,}|~{3,})[ \t]*$/);
     if (closer && closer[1][0] === fence.char && closer[1].length >= fence.length) {
       fence = null;
     }
