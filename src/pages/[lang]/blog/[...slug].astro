@@ -5,6 +5,7 @@ import JsonLd from '@/components/seo/JsonLd.astro';
 import { createBlogPostSchema, createWebPageSchema } from '@/lib/schema';
 import { defaultLocale, locales, type Locale } from '@/i18n/config';
 import siteConfig from '@/config/site.config';
+import { countWords } from '@/lib/reading-time';
 import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -28,7 +29,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 const { locale, entry } = Astro.props as { locale: Locale; entry: CollectionEntry<'articles'> };
 const { Content } = await render(entry);
-const wordCount = entry.body?.split(/\s+/).filter(Boolean).length ?? 0;
+const wordCount = countWords(entry.body);
 
 const canonicalUrl = new URL(`/${locale}/blog/${entry.id}/`, siteConfig.url);
 

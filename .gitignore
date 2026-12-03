@@ -37,6 +37,10 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Crash dumps (root only — keep src/core.ts and src/core/ trackable)
+/core
+/core.*
+
 # Testing
 coverage/
 playwright-report/

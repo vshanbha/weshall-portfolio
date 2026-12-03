@@ -13,7 +13,7 @@ interface Props {
   featured?: boolean;
   author?: string;
   image?: ImageMetadata;
-  wordCount?: number;
+  wordCount: number;
 }
 
 const {
@@ -25,10 +25,10 @@ const {
   featured = false,
   author,
   image,
-  wordCount = 0,
+  wordCount,
 } = Astro.props;
 
-const readingTime = calculateReadingTime(wordCount || description.split(' ').length * 10);
+const readingTime = calculateReadingTime(wordCount);
 ---
 
 <article

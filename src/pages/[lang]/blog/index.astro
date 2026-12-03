@@ -6,6 +6,7 @@ import { getLocalizedPath, useTranslations } from '@/i18n/index';
 import { defaultLocale, locales, isValidLocale } from '@/i18n/config';
 import type { Locale } from '@/i18n/config';
 import type { GetStaticPaths } from 'astro';
+import { countWords } from '@/lib/reading-time';
 
 // The index is generated for every active locale, so /de/blog serves German
 // chrome. Posts stay English-only until locale-tagged content exists (see
@@ -106,7 +107,7 @@ if (englishEntries.length > 0) {
                   author={entry.data.author}
                   image={entry.data.image}
                   featured={entry.data.featured}
-                  wordCount={entry.body?.split(/\s+/).filter(Boolean).length ?? 0}
+                  wordCount={countWords(entry.body)}
                 />
               ))}
             </div>

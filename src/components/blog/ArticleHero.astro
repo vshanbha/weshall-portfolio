@@ -14,7 +14,7 @@ interface Props {
   image?: ImageMetadata;
   imageAlt?: string;
   caption?: string;
-  wordCount?: number;
+  wordCount: number;
 }
 
 const {
@@ -27,10 +27,10 @@ const {
   image,
   imageAlt,
   caption,
-  wordCount = 0,
+  wordCount,
 } = Astro.props;
 
-const readingTime = calculateReadingTime(wordCount || description.split(' ').length * 15);
+const readingTime = calculateReadingTime(wordCount);
 ---
 
 <header class="relative overflow-hidden bg-background-secondary border-b border-border pt-[var(--space-page-top)] pb-[var(--space-section)]">
