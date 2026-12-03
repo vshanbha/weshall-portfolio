@@ -8,10 +8,17 @@ export function calculateReadingTime(wordCount: number, wordsPerMinute = 200): n
   return Math.max(1, Math.ceil(wordCount / wordsPerMinute));
 }
 
-/** Count prose words in article markdown, excluding inline HTML/SVG markup. */
+/**
+ * Count prose words in an article body. Excludes HTML/SVG tags, fenced code,
+ * MDX module lines and HTML comments; tag matching stays on one line so a
+ * stray '<' in prose cannot swallow later paragraphs.
+ */
 export function countWords(body: string | undefined): number {
   return (body ?? '')
-    .replace(/<\/?[a-zA-Z][^>]*>/g, ' ')
+    .replace(/^```[\s\S]*?^```/gm, ' ')
+    .replace(/^(import|export)\s.*$/gm, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<\/?[a-zA-Z][^>]*?>/gs, (tag) => (/\n\s*\n/.test(tag) ? tag : ' '))
     .split(/\s+/)
     .filter(Boolean).length;
 }
