@@ -7,6 +7,7 @@ import type { TranslationKeys } from '@/i18n/translations/en';
 import { getCollection } from 'astro:content';
 import { defaultLocale } from '@/i18n/config';
 import { getLocalizedPath } from '@/i18n/helpers';
+import { countWords } from '@/lib/reading-time';
 import Button from '@/components/ui/form/Button/Button.astro';
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import CTA from '@/components/ui/marketing/CTA/CTA.astro';
@@ -204,7 +205,7 @@ const recentArticles = allArticles
               tags={entry.data.tags}
               author={entry.data.author}
               image={entry.data.image}
-              wordCount={entry.body?.split(/\s+/).filter(Boolean).length ?? 0}
+              wordCount={countWords(entry.body)}
             />
           ))}
         </div>
