@@ -52,7 +52,7 @@ const siteConfig: SiteConfig = {
   name: 'We Shall Build',
   description:
     'For founders and technical leads facing the decisions that cost time and money: build or buy, who to hire, and whether what AI built will hold.',
-  url: import.meta.env.SITE_URL || 'http://localhost:4321',
+  url: import.meta.env?.SITE_URL || 'http://localhost:4321',
   ogImage: '/og-default.png',
   author: 'Vishal Shanbhag',
   email: 'contact@weshall.build',
