@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 // No '@' alias in playwright.config.ts — use the relative path.
 import { defaultLocale } from '../../src/i18n/config';
-import { siteConfig } from '../../src/config/site.config';
+import siteConfig from '../../src/config/site.config';
 
 test.describe('Pages', () => {
   test('home page loads with correct branding', async ({ page }) => {
@@ -531,7 +531,8 @@ test.describe('Blog Article SEO', () => {
     // "Let's talk" links go directly to the booking URL (siteConfig.bookingUrl), not the internal contact page.
     const link = page
       .locator(`a[href="${siteConfig.bookingUrl}"]`)
-      .filter({ hasText: /let's talk/ });
+      .filter({ hasText: /let's talk/ })
+      .first();
     await expect(link).toBeVisible();
   });
 
