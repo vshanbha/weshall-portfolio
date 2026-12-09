@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 // No '@' alias in playwright.config.ts — use the relative path.
 import { defaultLocale } from '../../src/i18n/config';
+import siteConfig from '../../src/config/site.config';
 
 test.describe('Pages', () => {
   test('home page loads with correct branding', async ({ page }) => {
@@ -527,11 +528,12 @@ test.describe('Blog Article SEO', () => {
     const cta = page.locator('text=senior software architect');
     await expect(cta).toBeVisible();
     // Case-sensitive: the page's prose link is lowercase; header/mobile CTAs are "Let's talk".
-    // "Let's talk" links go directly to Calendly (Gate A rule), not the internal contact page.
-    const link = page
-      .locator('a[href="https://calendly.com/vshanbhag"]')
+    // "Let's talk" links go directly to the booking URL (siteConfig.bookingUrl), not the internal contact page.
+    const links = page
+      .locator(`a[href="${siteConfig.bookingUrl}"]`)
       .filter({ hasText: /let's talk/ });
-    await expect(link).toBeVisible();
+    await expect(links).not.toHaveCount(0);
+    await expect(links.first()).toBeVisible();
   });
 
   test('hero image renders without caption when heroCaption not set', async ({ page }) => {
