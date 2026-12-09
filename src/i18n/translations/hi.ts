@@ -475,7 +475,7 @@ export const hi = {
       description:
         'पंद्रह मिनट एक फ़ाउंडर-इंजीनियर के साथ, जिसने बीस साल से वही फ़ैसले लिए जिनकी कीमत समय और पैसे में चुकती है: खुद बनाएँ या खरीदें, किसे हायर करें, और जो AI ने बनाया वह टिकेगा या नहीं। न पिच, न प्रतिबद्धता। जाते समय आपको पता चलता है कि क्या लंबी बातचीत लायक है।', // TODO: review translation
       button: 'चलिए बात करते हैं',
-      url: 'https://calendly.com/vshanbhag',
+      url: 'https://cal.com/vshanbhag/conversation-with-vishal',
     },
     paid: {
       title: 'आपको पहले से पता है कि आपको क्या चाहिए?',

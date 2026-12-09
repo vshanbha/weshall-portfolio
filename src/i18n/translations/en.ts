@@ -494,7 +494,7 @@ export const en = {
       description:
         'Fifteen minutes with a founder-engineer who has spent twenty years making the decisions that cost time and money: build or buy, who to hire, and whether what AI built will hold. No pitch, no obligation. You leave knowing whether a longer conversation is worth having.',
       button: "Let's talk",
-      url: 'https://calendly.com/vshanbhag',
+      url: 'https://cal.com/vshanbhag/conversation-with-vishal',
     },
     paid: {
       title: 'Already know what you need?',

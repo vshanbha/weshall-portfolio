@@ -486,7 +486,7 @@ export const de = {
       description:
         'Fünfzehn Minuten mit einem Founder-Engineer, der zwanzig Jahre lang die Entscheidungen getroffen hat, die Zeit und Geld kosten: selbst bauen oder kaufen, wen einstellen und ob das hält, was KI gebaut hat. Kein Pitch, keine Verpflichtung. Sie wissen danach, ob sich ein längeres Gespräch lohnt.',
       button: 'Gespräch vereinbaren',
-      url: 'https://calendly.com/vshanbhag',
+      url: 'https://cal.com/vshanbhag/conversation-with-vishal',
     },
     paid: {
       title: 'Sie wissen schon, was Sie brauchen?',

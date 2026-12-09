@@ -14,7 +14,7 @@ export interface SiteConfig {
     country: string;
   };
   socialLinks: string[];
-  /** Booking URL for every "Let's talk" CTA — links directly to Calendly */
+  /** Booking URL for every "Let's talk" CTA — links directly to Cal.com */
   bookingUrl: string;
   twitter?: {
     site: string;
@@ -61,7 +61,7 @@ const siteConfig: SiteConfig = {
     'https://stackoverflow.com/users/2324541/vvs',
     'https://www.linkedin.com/in/vishal-shanbhag-70b679a/',
   ],
-  bookingUrl: 'https://calendly.com/vshanbhag',
+  bookingUrl: 'https://cal.com/vshanbhag/conversation-with-vishal',
   // Twitter metadata - update with your actual handles or remove
   // twitter: {
   //   site: '@yourhandle',
