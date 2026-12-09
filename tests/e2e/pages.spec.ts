@@ -529,11 +529,11 @@ test.describe('Blog Article SEO', () => {
     await expect(cta).toBeVisible();
     // Case-sensitive: the page's prose link is lowercase; header/mobile CTAs are "Let's talk".
     // "Let's talk" links go directly to the booking URL (siteConfig.bookingUrl), not the internal contact page.
-    const link = page
+    const links = page
       .locator(`a[href="${siteConfig.bookingUrl}"]`)
-      .filter({ hasText: /let's talk/ })
-      .first();
-    await expect(link).toBeVisible();
+      .filter({ hasText: /let's talk/ });
+    await expect(links).not.toHaveCount(0);
+    await expect(links.first()).toBeVisible();
   });
 
   test('hero image renders without caption when heroCaption not set', async ({ page }) => {
