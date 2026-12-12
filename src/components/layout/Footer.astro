@@ -178,7 +178,14 @@ const displayTagline = tagline || t('footer.tagline');
             ) : (
               <a href={getLocalizedPath('home', locale)} class="flex items-center gap-2">
                 <Logo size="sm" />
-                <span class="font-display text-lg font-bold text-brand-600 dark:text-brand-400">
+                <span
+                  class={cn(
+                    'font-display text-lg font-bold',
+                    background === 'invert'
+                      ? 'text-brand-400'
+                      : 'text-brand-600 dark:text-brand-400'
+                  )}
+                >
                   {siteConfig.name}
                 </span>
               </a>
@@ -259,7 +266,14 @@ const displayTagline = tagline || t('footer.tagline');
               ) : (
                 <a href={getLocalizedPath('home', locale)} class="flex items-center gap-2">
                   <Logo size="sm" />
-                  <span class="font-display text-lg font-bold text-brand-600 dark:text-brand-400">
+                  <span
+                    class={cn(
+                      'font-display text-lg font-bold',
+                      background === 'invert'
+                        ? 'text-brand-400'
+                        : 'text-brand-600 dark:text-brand-400'
+                    )}
+                  >
                     {siteConfig.name}
                   </span>
                 </a>
@@ -412,7 +426,12 @@ const displayTagline = tagline || t('footer.tagline');
           ) : (
             <a href={getLocalizedPath('home', locale)} class="flex items-center gap-2">
               <Logo size="md" />
-              <span class="font-display text-xl font-bold text-brand-600 dark:text-brand-400">
+              <span
+                class={cn(
+                  'font-display text-xl font-bold',
+                  background === 'invert' ? 'text-brand-400' : 'text-brand-600 dark:text-brand-400'
+                )}
+              >
                 {siteConfig.name}
               </span>
             </a>
