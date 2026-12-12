@@ -83,6 +83,94 @@ describe('rehypeStackedTableLabels', () => {
     ]);
   });
 
+  it('repeats a colspan header label across the columns it spans', () => {
+    const table = element('table', [
+      element('thead', [
+        element('tr', [
+          element('th', [text('Project')]),
+          element('th', [text('Counts')], { colSpan: 2 }),
+        ]),
+      ]),
+      element('tbody', [
+        element('tr', [
+          element('td', [text('Handy')]),
+          element('td', [text('42')]),
+          element('td', [text('7')]),
+        ]),
+      ]),
+    ]);
+    rehypeStackedTableLabels()(table);
+
+    expect(cellsOf(table).map((cell) => cell.properties?.dataLabel)).toEqual([
+      'Project',
+      'Counts',
+      'Counts',
+    ]);
+  });
+
+  it('combines labels from multiple header rows', () => {
+    const table = element('table', [
+      element('thead', [
+        element('tr', [
+          element('th', [text('Project')]),
+          element('th', [text('Counts')], { colSpan: 2 }),
+        ]),
+        element('tr', [
+          element('th', [text('')]),
+          element('th', [text('Stars')]),
+          element('th', [text('Forks')]),
+        ]),
+      ]),
+      element('tbody', [
+        element('tr', [
+          element('td', [text('Handy')]),
+          element('td', [text('42')]),
+          element('td', [text('7')]),
+        ]),
+      ]),
+    ]);
+    rehypeStackedTableLabels()(table);
+
+    expect(cellsOf(table).map((cell) => cell.properties?.dataLabel)).toEqual([
+      'Project',
+      'Counts / Stars',
+      'Counts / Forks',
+    ]);
+    const headerRows = table.children?.[0].children ?? [];
+    expect(headerRows.every((row) => row.properties?.role === 'row')).toBe(true);
+    expect(
+      headerRows.every((row) =>
+        (row.children ?? []).every((th) => th.properties?.role === 'columnheader')
+      )
+    ).toBe(true);
+  });
+
+  it('carries rowspan header labels into later header rows', () => {
+    const table = element('table', [
+      element('thead', [
+        element('tr', [
+          element('th', [text('Project')], { rowSpan: 2 }),
+          element('th', [text('Counts')], { colSpan: 2 }),
+        ]),
+        element('tr', [element('th', [text('Stars')]), element('th', [text('Licence')])]),
+      ]),
+      element('tbody', [
+        element('tr', [
+          element('td', [text('Handy')]),
+          element('td', [text('41,975')]),
+          element('td', [text('MIT')]),
+        ]),
+      ]),
+    ]);
+    rehypeStackedTableLabels()(table);
+
+    expect(cellsOf(table).map((cell) => cell.properties?.dataLabel)).toEqual([
+      'Project',
+      'Counts / Stars',
+      'Counts / Licence',
+    ]);
+  });
+
   it('is idempotent and preserves existing classes', () => {
     const table = makeTable(['A', 'B', 'C'], [['1', '2', '3']]);
     table.properties = { className: ['custom'] };
