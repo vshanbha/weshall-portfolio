@@ -53,6 +53,8 @@ origin: factory_weshall_build
 
 Result: rewrite latency from a 4-second median to about 2 seconds, worst case 17.0s down to 5.1s.
 
+**Why GLM.** Claude Haiku 5.5 and GPT-6 Luna were faster (1.1s and 1.2s) and list a lower input price, $0.10 against GLM's $0.15 per million tokens, but their rate changes with the size of the request: Haiku goes from $0.10 / $0.50 to $0.50 / $2.50 over 100K tokens, GPT-6 Luna from $0.10 / $0.50 to $0.20 / $0.75 over 272K. Neither is zero-data-retention on [OpenCode Go](https://opencode.ai/console/go#pricing). GLM-5.3-Flash has one flat rate, $0.15 input and $0.50 output per million tokens, with no training on my requests and 0 days of retention. A hundred thousand tokens is the context of one request — the prompt, the transcript and the expected answer together — not a monthly allowance; a dictation rewrite is a few hundred tokens, so the tier never enters this test. I was buying a predictable bill and text the provider does not keep, not the lowest sticker price.
+
 **Three languages, one morning.** Whisper large-v3-turbo lists its coverage as `*` with auto detection, so I pointed it at auto, replacing an English-only setting, and fed it a German, an English and a Hindi clip through `hex transcribe`. All three came back correct. Live dictation agreed: a German morning message pasted in German, a Hindi one in Devanagari. Two prompt sentences were needed to keep it that way.
 
 **Where it sits.** Voice Transcription / Dictation as a category: hold a key, speak, text at the cursor.
