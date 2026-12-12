@@ -1,5 +1,6 @@
 ---
 title: 'Wispr Flow Alternatives: Open Source, On-Device Audio, Local Model.'
+seoTitle: 'Wispr Alternatives: On-Device, Open Source'
 description: 'Which open-source app replaces Wispr Flow? Seven candidates pass the bar: an OSI-open licence, an installable app, its own website, 2,000 stars, on-device audio. The requirements and the seven shortlisted for hands-on testing.'
 publishedAt: 2026-12-10
 author: Vishal Shanbhag
