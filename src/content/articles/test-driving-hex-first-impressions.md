@@ -55,6 +55,8 @@ Result: rewrite latency from a 4-second median to about 2 seconds, worst case 17
 
 **Why GLM.** Claude Haiku 5.5 and GPT-6 Luna were faster (1.1s and 1.2s) and list a lower input price, $0.10 against GLM's $0.15 per million tokens, but their rate changes with the size of the request: Haiku goes from $0.10 / $0.50 to $0.50 / $2.50 over 100K tokens, GPT-6 Luna from $0.10 / $0.50 to $0.20 / $0.75 over 272K. Neither is zero-data-retention on [OpenCode Go](https://opencode.ai/console/go#pricing). GLM-5.3-Flash has one flat rate, $0.15 input and $0.50 output per million tokens, with no training on my requests and 0 days of retention. A hundred thousand tokens is the context of one request — the prompt, the transcript and the expected answer together — not a monthly allowance; a dictation rewrite is a few hundred tokens, so the tier never enters this test. I was buying a predictable bill and text the provider does not keep, not the lowest sticker price.
 
+![Rewrite latency and model prices with context tiers and data-retention labels](./hex-model-bakeoff.png)
+
 **Three languages, one morning.** Whisper large-v3-turbo lists its coverage as `*` with auto detection, so I pointed it at auto, replacing an English-only setting, and fed it a German, an English and a Hindi clip through `hex transcribe`. All three came back correct. Live dictation agreed: a German morning message pasted in German, a Hindi one in Devanagari. Two prompt sentences were needed to keep it that way.
 
 **Where it sits.** Voice Transcription / Dictation as a category: hold a key, speak, text at the cursor.
@@ -81,6 +83,8 @@ All three are roughly the same two-stage machine: an open-weight audio model tur
 ## Hex against the criteria
 
 The article [Wispr Flow Alternatives shortlist](https://weshall.build/en/blog/open-source-wispr-flow-alternatives-shortlist/) sets the bar: five filters, three usability and privacy gates, fourteen features. It promises a scorecard with a source in every cell. Hex is the first candidate through it. Nothing is weighted, averaged or ranked here; the marks say what I checked. ✓ means verified in my sessions, ~ means partial or conditional, ? means I have not assessed it. "Vendor claim" means I read it and did not test it myself.
+
+![Eight Hex checks verified in two hands-on sessions, all ticked](./hex-eight-checks.png)
 
 ### The five filters
 

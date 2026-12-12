@@ -44,6 +44,8 @@ So here are our picks, with numbers counted from the GitHub API on 9 December 20
 
 None of these counts in themselves give any real information, but they tell you which tools have a serious following and interest among the software builders and tinkerers.
 
+![Seven open-source dictation tools by GitHub stars, with Handy the most popular right now](./wispr-shortlist-stars.png)
+
 ## The Filter Criteria
 
 When I first tasked my AI agent to research options, it came back with 20-odd projects. Testing so many is a bit too much, so I had to do some shortlisting. Wispr's [data controls page](https://wisprflow.ai/data-controls) says: **"Transcription always occurs on the cloud."** That is, of course, a valid choice if you want a no-brainer setup. However, if the audio being recorded is sensitive, you probably don't want that.
@@ -55,6 +57,8 @@ So we applied five filters that brought that list down to seven:
 3. **Own website.** A live page on the project's own domain. Usually this signals that the builders are serious about their product.
 4. **2,000 stars.** GitHub API star count of 2,000 or more, counted 9 December 2026. Source: the GitHub API.
 5. **Audio on the machine.** The product's README, docs, or privacy policy confirms that the speech-to-text engine can run on the end user's machine.
+
+![Twenty-plus candidates pass through five filters and come out as seven shortlisted tools](./wispr-shortlist-five-filters.png)
 
 ## Usability and Data Privacy
 
