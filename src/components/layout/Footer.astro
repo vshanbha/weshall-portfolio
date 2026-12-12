@@ -178,7 +178,9 @@ const displayTagline = tagline || t('footer.tagline');
             ) : (
               <a href={getLocalizedPath('home', locale)} class="flex items-center gap-2">
                 <Logo size="sm" />
-                <span class="font-display text-lg font-bold text-brand-500">{siteConfig.name}</span>
+                <span class="font-display text-lg font-bold text-brand-600 dark:text-brand-400">
+                  {siteConfig.name}
+                </span>
               </a>
             )}
             {(hasTaglineSlot || displayTagline) && (
@@ -257,7 +259,7 @@ const displayTagline = tagline || t('footer.tagline');
               ) : (
                 <a href={getLocalizedPath('home', locale)} class="flex items-center gap-2">
                   <Logo size="sm" />
-                  <span class="font-display text-lg font-bold text-brand-500">
+                  <span class="font-display text-lg font-bold text-brand-600 dark:text-brand-400">
                     {siteConfig.name}
                   </span>
                 </a>
@@ -410,7 +412,9 @@ const displayTagline = tagline || t('footer.tagline');
           ) : (
             <a href={getLocalizedPath('home', locale)} class="flex items-center gap-2">
               <Logo size="md" />
-              <span class="font-display text-xl font-bold text-brand-500">{siteConfig.name}</span>
+              <span class="font-display text-xl font-bold text-brand-600 dark:text-brand-400">
+                {siteConfig.name}
+              </span>
             </a>
           ))}
 
