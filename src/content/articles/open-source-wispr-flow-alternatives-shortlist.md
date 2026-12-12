@@ -5,9 +5,12 @@ description: 'Which open-source app replaces Wispr Flow? Seven candidates pass t
 publishedAt: 2026-12-10
 author: Vishal Shanbhag
 tags: [dictation, open-source, speech-to-text, whisper, wispr-flow, tech-selection]
+status: published
+archetypes: [tech-selection]
 draft: false
 featured: true
 locale: en
+visibility: public
 image: ./wispr-shortlist-five-filters.png
 imageAlt: 'AI-generated data graphic: twenty-plus candidates pass through five shortlist filters and come out as seven tools'
 imageProvenance:
@@ -29,7 +32,7 @@ origin: factory_weshall_build
 
 ## Requirements, audience, and measurable criteria
 
-We searched for Wispr alternatives in the open-source software world, and seven open-source dictation apps pass the bar: an OSI-approved licence, an installable app, a site of their own, 2,000 GitHub stars, and audio that stays on your machine. That is the shortlist, and the app that triggered this search is not the one with the most stars.
+We searched for Wispr Flow alternatives in the open-source software world, and seven open-source dictation apps pass the bar: an OSI-approved licence, an installable app, a site of their own, 2,000 GitHub stars, and audio that stays on your machine. That is the shortlist, and the app that triggered this search is not the one with the most stars.
 
 I type fast, so dictation has not really been much of a bother, but these days I see several people using it. So it was too much to pass up as not for me. [Wispr Flow](https://wisprflow.ai/) was suggested to me by a few people. However, as a firm believer in open-source software, I didn't want to sign up without first checking the alternatives.
 
@@ -113,7 +116,7 @@ Four buyers, one filter:
 - **Handy** (MIT, Mac/Windows/Linux). Three times the stars of the next entry, free with no tier, one job done offline. The default to beat.
 - **FluidVoice** (GPL-3.0, macOS with Windows and iOS in test flight). Claims both stages on the machine: on-device speech recognition plus its own trained enhancement model.
 - **OpenWhispr** (MIT, Mac/Windows/Linux). The closest Wispr shape: meetings, notes, and cloud models behind your own key.
-- **Hex** (MIT, Mac/Windows/Linux). The one with a programmable output stage, and the one that triggered this exploration. The test drive notes are in a companion article, also published in this release.
+- **Hex** (MIT, Mac/Windows/Linux). The one with a programmable output stage, and the one that triggered this exploration. The test drive notes are in a [companion article](https://weshall.build/en/blog/test-driving-hex-first-impressions/), also published in this release.
 - **VoiceInk** (GPL-3.0, macOS and iPhone). Polish as an app at a one-time price; local by default, and its cloud step sends text rather than audio.
 - **openless** (AGPL-3.0, macOS and Windows). The most direct clone of Wispr's pitch in the field, with an AGPL flag worth reading before you embed it.
 - **FreeFlow** (MIT, macOS). Names Wispr Flow in its first line, ships a DMG, and is new and fast-moving.
