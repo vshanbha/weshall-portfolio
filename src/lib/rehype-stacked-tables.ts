@@ -48,18 +48,28 @@ export function rehypeStackedTableLabels() {
           ),
         0
       );
-      const grid: string[][] = headerRows.map(() => Array(columnCount).fill(''));
+      // `null` marks an unfilled column. An empty header label is still a
+      // real cell and must occupy its column when later rows are placed.
+      const grid: Array<Array<string | null>> = headerRows.map(() => Array(columnCount).fill(null));
       const carried: Array<{ label: string; rowsLeft: number } | undefined> =
         Array(columnCount).fill(undefined);
       headerCellsByRow.forEach((cells, rowIndex) => {
+        // Fill every carried column, then consume one row of each carry even
+        // when this header row has fewer cells than the grid (short rows in
+        // hand-written HTML must not leak a label into a later row).
+        for (let column = 0; column < columnCount; column += 1) {
+          const carriedCell = carried[column];
+          if (carriedCell) grid[rowIndex][column] = carriedCell.label;
+        }
+        for (let column = 0; column < columnCount; column += 1) {
+          const carriedCell = carried[column];
+          if (!carriedCell) continue;
+          carriedCell.rowsLeft -= 1;
+          if (carriedCell.rowsLeft === 0) carried[column] = undefined;
+        }
         let column = 0;
         for (const cell of cells) {
-          while (column < columnCount && carried[column]) {
-            grid[rowIndex][column] = carried[column]!.label;
-            carried[column]!.rowsLeft -= 1;
-            if (carried[column]!.rowsLeft === 0) carried[column] = undefined;
-            column += 1;
-          }
+          while (column < columnCount && grid[rowIndex][column] !== null) column += 1;
           if (column >= columnCount) break;
           const text = label(cell);
           const colSpan = span(cell, 'colSpan');
@@ -74,7 +84,9 @@ export function rehypeStackedTableLabels() {
         }
       });
       const headers = Array.from({ length: columnCount }, (_, index) =>
-        Array.from(new Set(grid.map((row) => row[index]).filter(Boolean))).join(' / ')
+        Array.from(
+          new Set(grid.map((row) => row[index]).filter((value): value is string => Boolean(value)))
+        ).join(' / ')
       );
       const headerCells = headerCellsByRow.flat();
 
@@ -102,16 +114,22 @@ export function rehypeStackedTableLabels() {
             if (row.tagName !== 'tr') continue;
             row.properties = { ...row.properties, role: 'row' };
             // Whitespace text nodes can sit between cells; index only the
-            // actual <td> elements or the labels shift by a column.
-            (row.children ?? [])
-              .filter((cell) => cell.tagName === 'td')
-              .forEach((cell, index) => {
-                cell.properties = {
-                  ...cell.properties,
-                  role: 'cell',
-                  ...(headers[index] ? { dataLabel: headers[index] } : {}),
-                };
-              });
+            // actual <td> elements or the labels shift by a column. A body
+            // colspan (hand-written HTML; GFM never emits one) consumes the
+            // matching header columns and joins their labels.
+            let column = 0;
+            for (const cell of (row.children ?? []).filter((child) => child.tagName === 'td')) {
+              const colSpan = span(cell, 'colSpan');
+              const labels = Array.from(
+                new Set(headers.slice(column, column + colSpan).filter(Boolean))
+              ).join(' / ');
+              cell.properties = {
+                ...cell.properties,
+                role: 'cell',
+                ...(labels ? { dataLabel: labels } : {}),
+              };
+              column += colSpan;
+            }
           }
         }
       }

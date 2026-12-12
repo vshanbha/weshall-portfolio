@@ -171,6 +171,57 @@ describe('rehypeStackedTableLabels', () => {
     ]);
   });
 
+  it('consumes header columns for a body colspan', () => {
+    const table = makeTable(['Project', 'Stars', 'Licence'], [['Handy', 'MIT']]);
+    const bodyRow = table.children?.[1].children?.[0];
+    if (!bodyRow?.children?.[0]) throw new Error('expected a body cell');
+    bodyRow.children[0].properties = { colSpan: 2 };
+    rehypeStackedTableLabels()(table);
+
+    expect(cellsOf(table).map((cell) => cell.properties?.dataLabel)).toEqual([
+      'Project / Stars',
+      'Licence',
+    ]);
+  });
+
+  it('keeps an empty header label in its column', () => {
+    const table = makeTable(['', 'Stars', 'Licence'], [['Handy', '41,975', 'MIT']]);
+    rehypeStackedTableLabels()(table);
+
+    const [project, stars, licence] = cellsOf(table);
+    expect(project.properties?.dataLabel).toBeUndefined();
+    expect(stars.properties?.dataLabel).toBe('Stars');
+    expect(licence.properties?.dataLabel).toBe('Licence');
+  });
+
+  it('does not leak a rowspan carry across short header rows', () => {
+    const table = element('table', [
+      element('thead', [
+        element('tr', [
+          element('th', [text('Project')], { rowSpan: 3 }),
+          element('th', [text('Counts')]),
+          element('th', [text('Site')]),
+        ]),
+        element('tr', [element('th', [text('Stars')])]),
+        element('tr', [element('th', [text('Licence')])]),
+      ]),
+      element('tbody', [
+        element('tr', [
+          element('td', [text('Handy')]),
+          element('td', [text('41,975')]),
+          element('td', [text('handy.computer')]),
+        ]),
+      ]),
+    ]);
+    rehypeStackedTableLabels()(table);
+
+    expect(cellsOf(table).map((cell) => cell.properties?.dataLabel)).toEqual([
+      'Project',
+      'Counts / Stars / Licence',
+      'Site',
+    ]);
+  });
+
   it('is idempotent and preserves existing classes', () => {
     const table = makeTable(['A', 'B', 'C'], [['1', '2', '3']]);
     table.properties = { className: ['custom'] };
