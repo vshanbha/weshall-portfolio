@@ -25,7 +25,9 @@ const PAGES = [
   '/en/blog/how-this-site-was-built/',
   '/en/blog/how-to-choose-your-next-tech-stack/',
   '/en/blog/oops-i-deleted-it-again/',
+  '/en/blog/open-source-wispr-flow-alternatives-shortlist/',
   '/en/blog/run-further-than-a-marathon/',
+  '/en/blog/test-driving-hex-first-impressions/',
   '/en/blog/solr-zookeeper-scaling-guidelines/',
   '/en/blog/stackoverflow-eulogy/',
   '/en/blog/to-build-or-not-to-build/',
@@ -59,8 +61,10 @@ function report(violations: Awaited<ReturnType<AxeBuilder['analyze']>>['violatio
     .join('\n');
 }
 
-async function scan(page: import('@playwright/test').Page) {
-  return new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+async function scan(page: import('@playwright/test').Page, selector?: string) {
+  const builder = new AxeBuilder({ page }).withTags(WCAG_TAGS);
+  if (selector) builder.include(selector);
+  return builder.analyze();
 }
 
 for (const path of PAGES) {
@@ -73,3 +77,15 @@ for (const path of PAGES) {
     expect(report((await scan(page)).violations), 'dark theme').toBe('');
   });
 }
+
+// The stacked-card layout only exists below 768px, so the desktop scans above
+// never exercise its stacked restyle. Scan one table-heavy article at phone width too.
+test('meets WCAG 2.2 AA — Hex scorecards at phone width', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/en/blog/test-driving-hex-first-impressions/');
+  expect(report((await scan(page, '.prose')).violations), 'light theme').toBe('');
+
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.reload();
+  expect(report((await scan(page, '.prose')).violations), 'dark theme').toBe('');
+});
