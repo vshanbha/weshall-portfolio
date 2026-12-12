@@ -33,6 +33,8 @@ Selected engagements; the clients' own words are on the home page.
 - [ChatGPT Recommends Not Buying ChatGPT](https://weshall.build/en/blog/chatgpt-recommends-not-buying-chatgpt/): Asking ChatGPT whether its own paid plans beat the tools already in use; it advised not buying on the strength of an unmeasured promise
 - [To Build or Not to Build](https://weshall.build/en/blog/to-build-or-not-to-build/): When to add a feature to your product: practical decision advice from a founder and advisor
 - [How to Choose Your Next Software Technology Stack](https://weshall.build/en/blog/how-to-choose-your-next-tech-stack/): A practical framework for technology selection, demonstrated through a real mobile-platform case study
+- [Wispr Flow Alternatives: Open Source, On-Device Audio, Local Model.](https://weshall.build/en/blog/open-source-wispr-flow-alternatives-shortlist/): A Tech-Selection Report that filters seven open-source dictation apps on licence, installability, own website, stars and on-device audio
+- [Test Driving Hex – First Impressions](https://weshall.build/en/blog/test-driving-hex-first-impressions/): Hands-on evaluation of Hex against the shortlist criteria — two sessions, five filters, four privacy gates and fourteen features, with a source in every cell
 - [ZeroClaw: Zero to Super Powered Assistant](https://weshall.build/en/blog/zeroclaw-personal-ai-assistant/): Installing ZeroClaw on Kali Linux and wiring it to Discord: no cloud, no subscription leash, no data leaving your machine
 - [Run Further Than a Marathon](https://weshall.build/en/blog/run-further-than-a-marathon/): A founder swaps a Forrest Gump slide for a real Indian ultra-runner and finds the metaphor he needed all along
 
