@@ -54,6 +54,52 @@ function rehypeTaskListLabels() {
   return (tree) => walk(tree, null);
 }
 
+/**
+ * GFM scorecards with more than two columns crush into unreadable columns at
+ * phone widths. Copy each column's header onto its cells as `data-label`, then
+ * the stylesheet can render every row as a labelled card on small screens.
+ * Two-column tables are left alone; this only adds attributes and a class, so
+ * the desktop table and its semantics stay untouched.
+ */
+function rehypeStackedTableLabels() {
+  const toText = (node) =>
+    node.type === 'text' ? String(node.value ?? '') : (node.children ?? []).map(toText).join('');
+
+  const label = (node) => toText(node).replace(/\s+/g, ' ').trim();
+
+  const walk = (node) => {
+    if (node.tagName === 'table') {
+      const head = (node.children ?? []).find((child) => child.tagName === 'thead');
+      const headerRow = (head?.children ?? []).find((child) => child.tagName === 'tr');
+      const headers = (headerRow?.children ?? [])
+        .filter((child) => child.tagName === 'th')
+        .map(label);
+
+      if (headers.length > 2) {
+        node.properties = { ...node.properties, className: ['stacked-table'] };
+        for (const section of node.children ?? []) {
+          if (section.tagName !== 'tbody') continue;
+          for (const row of section.children ?? []) {
+            if (row.tagName !== 'tr') continue;
+            // Whitespace text nodes can sit between cells; index only the
+            // actual <td> elements or the labels shift by a column.
+            (row.children ?? [])
+              .filter((cell) => cell.tagName === 'td')
+              .forEach((cell, index) => {
+                if (headers[index]) {
+                  cell.properties = { ...cell.properties, dataLabel: headers[index] };
+                }
+              });
+          }
+        }
+      }
+    }
+    for (const child of node.children ?? []) walk(child);
+  };
+
+  return (tree) => walk(tree);
+}
+
 import { readFileSync } from 'node:fs';
 
 /**
@@ -151,7 +197,7 @@ export default defineConfig({
       theme: 'github-dark',
       wrap: true,
     },
-    rehypePlugins: [rehypeTaskListLabels],
+    rehypePlugins: [rehypeTaskListLabels, rehypeStackedTableLabels],
   },
 
   prefetch: {

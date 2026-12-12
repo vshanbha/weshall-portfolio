@@ -60,7 +60,7 @@ origin: factory_weshall_build
 | gpt-6-luna                 | 1.2s        |
 | **glm-5.3-flash (chosen)** | **1.9s**    |
 | hy4-flash                  | 4.9s        |
-| mimo-v2.6-flash (default)  | 5.2s        |
+| mimo-v2.6-flash            | 5.2s        |
 | qwen3.8-flash              | 5.8s        |
 | local Ollama               | 8.2–55.7s   |
 
