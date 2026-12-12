@@ -1,7 +1,7 @@
 ---
 title: 'Wispr Flow Alternatives: Open Source, On-Device Audio, Local Model.'
 seoTitle: 'Wispr Alternatives: On-Device, Open Source'
-description: 'Which open-source app replaces Wispr Flow? Seven candidates pass the bar: an OSI-open licence, an installable app, its own website, 2,000 stars, on-device audio. The requirements and the seven shortlisted for hands-on testing.'
+description: 'Which open-source app replaces Wispr Flow? Seven candidates pass the bar: an OSI-approved licence, an installable app, its own website, 2,000 stars, on-device audio. The requirements and the seven shortlisted for hands-on testing.'
 publishedAt: 2026-12-10
 author: Vishal Shanbhag
 tags: [dictation, open-source, speech-to-text, whisper, wispr-flow, tech-selection]
@@ -116,7 +116,7 @@ Four buyers, one filter:
 - **Handy** (MIT, Mac/Windows/Linux). Three times the stars of the next entry, free with no tier, one job done offline. The default to beat.
 - **FluidVoice** (GPL-3.0, macOS with Windows and iOS in test flight). Claims both stages on the machine: on-device speech recognition plus its own trained enhancement model.
 - **OpenWhispr** (MIT, Mac/Windows/Linux). The closest Wispr shape: meetings, notes, and cloud models behind your own key.
-- **Hex** (MIT, Mac/Windows/Linux). The one with a programmable output stage, and the one that triggered this exploration. The test drive notes are in a [companion article](https://weshall.build/en/blog/test-driving-hex-first-impressions/), also published in this release.
+- **Hex** (MIT, Mac/Windows/Linux). The one with a programmable output stage, and the one that triggered this exploration. The test drive notes are in a [companion article](/en/blog/test-driving-hex-first-impressions/), also published in this release.
 - **VoiceInk** (GPL-3.0, macOS and iPhone). Polish as an app at a one-time price; local by default, and its cloud step sends text rather than audio.
 - **openless** (AGPL-3.0, macOS and Windows). The most direct clone of Wispr's pitch in the field, with an AGPL flag worth reading before you embed it.
 - **FreeFlow** (MIT, macOS). Names Wispr Flow in its first line, ships a DMG, and is new and fast-moving.
@@ -131,7 +131,7 @@ Four buyers, one filter:
 
 ## What follows
 
-The top three get their own article, hands-on evidence first, against one fixed protocol: the same three languages for testing clips (German, English, Hindi), the same rewrite prompt, latency read from logs rather than stopwatches, a Wi-Fi-off dictation to prove stage one, and one meeting or video recorded end to end. The [Hex test drive](https://weshall.build/en/blog/test-driving-hex-first-impressions/) is the first pass in that series and already holds the raw-against-final history the rest of the field has to match. The full scorecard, every question against every tool with a source per cell, follows after the seven are tested.
+The top three get their own article, hands-on evidence first, against one fixed protocol: the same three languages for testing clips (German, English, Hindi), the same rewrite prompt, latency read from logs rather than stopwatches, a Wi-Fi-off dictation to prove stage one, and one meeting or video recorded end to end. The [Hex test drive](/en/blog/test-driving-hex-first-impressions/) is the first pass in that series and already holds the raw-against-final history the rest of the field has to match. The full scorecard, every question against every tool with a source per cell, follows after the seven are tested.
 
 ## Run It Against Your Own Requirements
 
