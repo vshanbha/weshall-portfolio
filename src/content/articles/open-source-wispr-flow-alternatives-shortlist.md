@@ -6,8 +6,21 @@ publishedAt: 2026-12-10
 author: Vishal Shanbhag
 tags: [dictation, open-source, speech-to-text, whisper, wispr-flow, tech-selection]
 draft: false
-featured: false
+featured: true
 locale: en
+image: ./wispr-shortlist-five-filters.png
+imageAlt: 'AI-generated data graphic: twenty-plus candidates pass through five shortlist filters and come out as seven tools'
+imageProvenance:
+  kind: ai-generated
+  disclosure: AI-generated data graphic based on real data from the article and GitHub API counts read 9–10 December 2026
+  system: OpenMausBot (HTML/CSS rendered with Playwright)
+  systemVersion: '2026-12-12'
+  createdOn: 2026-12-12
+  prompt: |
+    Sixteen-by-nine editorial data graphic on warm off-white. Five labelled filter
+    cards — OSI licence, installable app, own website, 2,000 stars, audio on machine —
+    between a twenty-plus candidate block and a seven shortlisted block. Caption:
+    AI-generated graphic based on real data.
 reviewed: true
 ai_assisted: true
 human_reviewed: true
@@ -57,8 +70,6 @@ So we applied five filters that brought that list down to seven:
 3. **Own website.** A live page on the project's own domain. Usually this signals that the builders are serious about their product.
 4. **2,000 stars.** GitHub API star count of 2,000 or more, counted 9 December 2026. Source: the GitHub API.
 5. **Audio on the machine.** The product's README, docs, or privacy policy confirms that the speech-to-text engine can run on the end user's machine.
-
-![Twenty-plus candidates pass through five filters and come out as seven shortlisted tools](./wispr-shortlist-five-filters.png)
 
 ## Usability and Data Privacy
 

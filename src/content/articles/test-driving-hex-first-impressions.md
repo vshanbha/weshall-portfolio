@@ -10,6 +10,19 @@ draft: false
 featured: false
 locale: en
 visibility: public
+image: ./hex-eight-checks.png
+imageAlt: 'AI-generated data graphic: eight Hex checks verified in two hands-on sessions, all ticked'
+imageProvenance:
+  kind: ai-generated
+  disclosure: AI-generated data graphic based on real data from the author's own Hex test sessions on 25 November and 8 December 2026
+  system: OpenMausBot (HTML/CSS rendered with Playwright)
+  systemVersion: '2026-12-12'
+  createdOn: 2026-12-12
+  prompt: |
+    Sixteen-by-nine editorial data graphic on warm off-white. Eight ticked tiles:
+    hotkey, Wi-Fi off, post-processing, three languages, meetings, file transcription,
+    CLI/API, and raw-versus-final history. No untested or partial items. Caption:
+    AI-generated graphic based on real data.
 reviewed: true
 ai_assisted: true
 human_reviewed: true
@@ -83,8 +96,6 @@ All three are roughly the same two-stage machine: an open-weight audio model tur
 ## Hex against the criteria
 
 The article [Wispr Flow Alternatives shortlist](https://weshall.build/en/blog/open-source-wispr-flow-alternatives-shortlist/) sets the bar: five filters, three usability and privacy gates, fourteen features. It promises a scorecard with a source in every cell. Hex is the first candidate through it. Nothing is weighted, averaged or ranked here; the marks say what I checked. ✓ means verified in my sessions, ~ means partial or conditional, ? means I have not assessed it. "Vendor claim" means I read it and did not test it myself.
-
-![Eight Hex checks verified in two hands-on sessions, all ticked](./hex-eight-checks.png)
 
 ### The five filters
 
