@@ -910,7 +910,7 @@
       border-top: 1px solid var(--color-border);
     }
 
-    .prose table.stacked-table td::before {
+    .prose table.stacked-table td[data-label]::before {
       content: attr(data-label);
       display: block;
       margin-bottom: 0.125rem;
