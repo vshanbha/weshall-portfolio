@@ -37,7 +37,7 @@ So I was looking for an app that properly understands my voice when I dictate. I
 
 Up until last year, I found that most language models on hardware had a bias for American or British accents. The Indian accent is actually not one accent but several different and diverse sets of accents depending on which region of India one grew up in.
 
-With the arrival of the [Whisper](https://openai.com/index/whisper/) models, I think the possibility of running speech-to-text locally using something open source became real. I was tinkering with some code on and off, but recently I saw an announcement from OpenCode about their tool [Hex](https://anoma.ly/hex/). Their teaser animation was compelling, so it was time to dive in. A separate article is coming on my test drive of Hex, but in this one we look at all the alternatives worth consideration.
+With the arrival of the [Whisper](https://openai.com/index/whisper/) models, I think the possibility of running speech-to-text locally using something open source became real. I was tinkering with some code on and off, but recently I saw an announcement from OpenCode about their tool [Hex](https://anoma.ly/hex/). Their teaser animation was compelling, so it was time to dive in. My test drive of Hex is in a companion article, but in this one we look at all the alternatives worth consideration.
 
 ## The Seven Alternatives, measured
 
@@ -113,7 +113,7 @@ Four buyers, one filter:
 - **Handy** (MIT, Mac/Windows/Linux). Three times the stars of the next entry, free with no tier, one job done offline. The default to beat.
 - **FluidVoice** (GPL-3.0, macOS with Windows and iOS in test flight). Claims both stages on the machine: on-device speech recognition plus its own trained enhancement model.
 - **OpenWhispr** (MIT, Mac/Windows/Linux). The closest Wispr shape: meetings, notes, and cloud models behind your own key.
-- **Hex** (MIT, Mac/Windows/Linux). The one with a programmable output stage, and the one that triggered this exploration. The test drive notes in a companion article coming soon; watch this space.
+- **Hex** (MIT, Mac/Windows/Linux). The one with a programmable output stage, and the one that triggered this exploration. The test drive notes are in a companion article, also published in this release.
 - **VoiceInk** (GPL-3.0, macOS and iPhone). Polish as an app at a one-time price; local by default, and its cloud step sends text rather than audio.
 - **openless** (AGPL-3.0, macOS and Windows). The most direct clone of Wispr's pitch in the field, with an AGPL flag worth reading before you embed it.
 - **FreeFlow** (MIT, macOS). Names Wispr Flow in its first line, ships a DMG, and is new and fast-moving.
@@ -128,7 +128,7 @@ Four buyers, one filter:
 
 ## What follows
 
-The top three get their own article, hands-on evidence first, against one fixed protocol: the same three languages for testing clips (German, English, Hindi), the same rewrite prompt, latency read from logs rather than stopwatches, a Wi-Fi-off dictation to prove stage one, and one meeting or video recorded end to end. The [Hex test drive](test-driving-hex-first-impressions.md) is the first pass in that series and already holds the raw-against-final history the rest of the field has to match. The full scorecard, every question against every tool with a source per cell, follows after the seven are tested.
+The top three get their own article, hands-on evidence first, against one fixed protocol: the same three languages for testing clips (German, English, Hindi), the same rewrite prompt, latency read from logs rather than stopwatches, a Wi-Fi-off dictation to prove stage one, and one meeting or video recorded end to end. The [Hex test drive](https://weshall.build/en/blog/test-driving-hex-first-impressions/) is the first pass in that series and already holds the raw-against-final history the rest of the field has to match. The full scorecard, every question against every tool with a source per cell, follows after the seven are tested.
 
 ## Run It Against Your Own Requirements
 

@@ -1,6 +1,6 @@
 ---
 title: 'Test Driving Hex – First Impressions'
-description: 'Two sessions with Hex 3.4.0 and 3.5.2: on-device transcription, a two-second AI rewrite, and a prompt that kept translating my Hindi. One model now dictates English, German and Hindi, and where Wispr Flow and Superwhisper differ.'
+description: 'Two sessions with Hex 3.4.0 and 3.5.2: on-device transcription, a two-second AI rewrite. One model now dictates English, German and Hindi, and where Wispr Flow and Superwhisper differ.'
 publishedAt: 2026-12-11
 author: Vishal Shanbhag
 status: published
@@ -45,7 +45,7 @@ origin: factory_weshall_build
 
 - **Spoken commands are gone.** Saying "press enter" used to press Enter. [PR #424](https://github.com/anomalyco/hex/pull/424) removed the feature in the 3.0 strip-down (merged 30 October 2026); [issue #650](https://github.com/anomalyco/hex/issues/650) asks for it back behind a Labs flag and is still open; the restoration PR was closed without merging. The binary still ships the strings and type definitions, so my AI agent first suggested that this option was configurable in the UI. So I spent some time hunting for a UI pane that does not exist. Making it work needed a custom script that was added by my AI agent.
 - **The default rewrite model was slow.** Median 4.0s, worst 17.0s, before a single word reached the clipboard. I had my AI run a few tests to figure out which one works best.
-- **Local models made it worse.** Through Hex's real path, my Ollama models needed 10.7 to 55.7 seconds and loaded gigabytes of RAM for that purpose. The same model called directly: 0.64s. A December candidate, lfm3, repeated it at scale: 56 to 64 seconds through the path, 1.2 seconds called directly. In short, on my hardware, rewrite using local models was a NO GO. It also translated my German sample into English while glm-5.3-flash kept it German. Latency and quality both went the wrong way. Benchmark the path you actually use.
+- **Local models made it worse.** Through Hex's real path, my Ollama models needed 10.7 to 55.7 seconds and loaded gigabytes of RAM for that purpose. The same model called directly: 0.64s. A December candidate, lfm3, repeated it at scale: 56 to 64 seconds via Hex, 1.2 seconds called directly. In short, on my hardware, rewrite using local models was a NO GO. It also translated my German sample into English while glm-5.3-flash kept it German. Latency and quality both went the wrong way. Benchmark the path you actually use.
 - **The rewrite mangled my trigger phrases.** Raw "Key enter" arrived as `<enter>`; "Hit enter." arrived as a single replacement character. Fixed with a verbatim-preservation clause in the prompt and tolerant matching in the transform.
 - **The rewrite translated my Hindi.** Asked to clean up a Hindi transcript, the model answered in English. One prompt sentence fixed the translation; a second fixed the script, after Whisper wrote a Hindi dictation in Urdu's Nastaliq once. Hindi and Urdu have many common words, so I'll give the benefit of the doubt to the models.
 - **The first rewrite of the day pays the start-up cost.** One morning the pipeline felt faster, and the configuration had not changed. Logs suggested that my own benchmarking test on the same day had already woken up the service. A cold service adds seconds to first transcription, which feels like model slowness. Check the log before you ask your AI agent to tune it.
@@ -54,15 +54,15 @@ origin: factory_weshall_build
 
 **Model bake-off**, same prompt through Hex's endpoint, three quality tests each: numbered list, bulleted list, prose that must stay prose. All candidates passed, so it became a pure latency decision:
 
-| Model                          | Avg latency |
-| ------------------------------ | ----------- |
-| claude-haiku-5-5               | 1.1s        |
-| gpt-6-luna                     | 1.2s        |
-| **glm-5.3-flash (chosen)**     | **1.9s**    |
-| hy4-flash                      | 4.9s        |
-| mimo-v2.6-flash (default)      | 5.2s        |
-| qwen3.8-flash                  | 5.8s        |
-| local Ollama, through the path | 8.2–55.7s   |
+| Model                      | Avg latency |
+| -------------------------- | ----------- |
+| claude-haiku-5-5           | 1.1s        |
+| gpt-6-luna                 | 1.2s        |
+| **glm-5.3-flash (chosen)** | **1.9s**    |
+| hy4-flash                  | 4.9s        |
+| mimo-v2.6-flash (default)  | 5.2s        |
+| qwen3.8-flash              | 5.8s        |
+| local Ollama               | 8.2–55.7s   |
 
 Result: rewrite latency from a 4-second median to about 2 seconds, worst case 17.0s down to 5.1s.
 
@@ -109,12 +109,12 @@ The article [Wispr Flow Alternatives shortlist](https://weshall.build/en/blog/op
 
 ### The usability and privacy gates
 
-| Gate                                     | Hex                                                                                                                                         | Basis                                             | Source                                                                         |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Hotkey                                   | Hold shortcut, speak, text at the cursor; I tested it in a text area and the OpenCode TUI                                                   | ✓ own test                                        | own test · [Hex](https://anoma.ly/hex)                                         |
-| Stage one on-device, Wi-Fi off           | Whisper on Metal, audio never leaves; Wi-Fi-off dictation tested                                                                            | ✓ own test                                        | own test · [GitHub repo](https://github.com/anomalyco/hex)                     |
-| Stage two local, own key or opt-in cloud | Post-processing through my own OpenCode service with bearer auth; cloud models and local Ollama through the same path, glm-5.3-flash chosen | ✓ own test                                        | own test · [OpenCode privacy policy](https://opencode.ai/legal/privacy-policy) |
-| No account, no word cap                  | No account needed to install and run; policy says no analytics or tracking (mobile scope); no cap stated and never stress-tested            | ~ own test for account, vendor claim for the rest | [GitHub repo](https://github.com/anomalyco/hex) · own test                     |
+| Gate                                     | Hex                                                                                                                              | Basis                                             | Source                                                                         |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Hotkey                                   | Hold shortcut, speak, text at the cursor; I tested it in a text area and the OpenCode TUI                                        | ✓ own test                                        | own test · [Hex](https://anoma.ly/hex)                                         |
+| Stage one on-device, Wi-Fi off           | Whisper on Metal, audio never leaves; Wi-Fi-off dictation tested                                                                 | ✓ own test                                        | own test · [GitHub repo](https://github.com/anomalyco/hex)                     |
+| Stage two local, own key or opt-in cloud | Post-processing through my own OpenCode service with bearer auth; cloud models and local Ollama, glm-5.3-flash chosen            | ✓ own test                                        | own test · [OpenCode privacy policy](https://opencode.ai/legal/privacy-policy) |
+| No account, no word cap                  | No account needed to install and run; policy says no analytics or tracking (mobile scope); no cap stated and never stress-tested | ~ own test for account, vendor claim for the rest | [GitHub repo](https://github.com/anomalyco/hex) · own test                     |
 
 ### The fourteen features
 
