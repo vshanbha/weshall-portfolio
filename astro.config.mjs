@@ -9,6 +9,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defaultLocale, locales } from './src/i18n/config';
 import { routes } from './src/i18n/routes';
 import { isLocalePath, siteBase, stripSiteBase } from './src/i18n/url';
+import { rehypeStackedTableLabels } from './src/lib/rehype-stacked-tables';
 
 /** Base path without its trailing slash ('' on the root domain). */
 const base = siteBase();
@@ -151,7 +152,7 @@ export default defineConfig({
       theme: 'github-dark',
       wrap: true,
     },
-    rehypePlugins: [rehypeTaskListLabels],
+    rehypePlugins: [rehypeTaskListLabels, rehypeStackedTableLabels],
   },
 
   prefetch: {
