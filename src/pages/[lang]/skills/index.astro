@@ -76,7 +76,9 @@ const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZo
         url: new URL(rawUrl(entry.id), siteConfig.url).toString(),
         datePublished: entry.data.publishedAt,
         license: entry.data.licence,
-        inLanguage: locale,
+        // The entry's own locale, not the page's: a German page falling back
+        // to an English skill must not advertise it as German (WCAG 3.1.2).
+        inLanguage: entry.data.locale,
         author: { name: siteConfig.author, url: siteConfig.url },
       })
     )}
@@ -93,7 +95,7 @@ const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZo
       ) : (
         <ul class="space-y-6">
           {cards.map(({ entry, Content }) => (
-            <li class="rounded-lg border border-border bg-muted/50 p-6">
+            <li class="rounded-lg border border-border bg-muted/50 p-6" lang={entry.data.locale}>
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 class="text-xl font-display font-bold">{entry.data.name}</h2>
                 <p class="text-sm text-muted-foreground">

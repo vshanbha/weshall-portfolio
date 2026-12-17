@@ -42,18 +42,18 @@ test.describe('Pages', () => {
 
   test('skills page loads', async ({ page }) => {
     // Counts derived from the collection the way each page resolves it: flat
-    // .md files whose frontmatter locale matches (absent locale counts as the
-    // schema default), so adding a skill — or a German variant — updates the
-    // assertion instead of leaving it stale.
+    // .md files whose frontmatter locale matches — absent locale counts as the
+    // schema default for every locale, dotfiles excluded because the `*.md`
+    // glob loader (tinyglobby, `dot` off) skips them. Known limitation: this
+    // reads frontmatter with a regex rather than a YAML parser, so a
+    // `locale: en # note` comment or a BOM would diverge from the loader —
+    // acceptable for a two-value, enum-validated collection.
     const skillsDir = join(process.cwd(), 'src', 'content', 'skills');
-    // Parse each entry's frontmatter locale once (absent → schema default),
-    // mirroring the page's locale filter for every locale, dotfiles excluded
-    // because the `*.md` glob loader skips them too.
     const skillLocales = readdirSync(skillsDir)
       .filter((file) => file.endsWith('.md') && !file.startsWith('.'))
       .map((file) => {
         const raw = readFileSync(join(skillsDir, file), 'utf8');
-        const frontmatter = raw.split(/^---\s*$/m)[1] ?? '';
+        const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
         const value = frontmatter.match(/^locale:\s*["']?(\S+?)["']?\s*$/m)?.[1];
         return value ?? defaultLocale;
       });
