@@ -145,13 +145,18 @@ const configJson = JSON.stringify(consentConfig);
       </svg>
     </button>
 
-    <!-- Config data for client script -->
-    <script is:inline type="application/json" id="consent-config-data" set:html={configJson} />
+    <!-- Config data for client script; `<` escaped so no value can close the tag -->
+    <script
+      is:inline
+      type="application/json"
+      id="consent-config-data"
+      set:html={configJson.replace(/</g, '\\u003c')}
+    />
     <script
       is:inline
       type="application/json"
       id="consent-gcm-map-data"
-      set:html={categoryGcmMapJson}
+      set:html={categoryGcmMapJson.replace(/</g, '\\u003c')}
     />
     <script>
       interface ConsentWindow extends Window {

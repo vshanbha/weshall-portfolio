@@ -16,11 +16,14 @@ const { lang } = Astro.params;
 const locale = (lang as Locale) || defaultLocale;
 const t = useTranslations(locale);
 
-// Paths are anchored to the project root via cwd, the same convention the
-// build scripts use (scripts/image-provenance.mjs): every entry point in this
-// repo runs from the root, so `pnpm dev`, `pnpm build` and CI all agree.
-// Running astro with --root from elsewhere would invalidate these two guards
-// (they fail loudly, never silently) — documented caveat, Gate B 2026-12-17.
+// Paths are anchored to the project root via cwd — the same convention as
+// src/lib/og.ts, the only other runtime path under src/. import.meta.url is
+// deliberately NOT used: page frontmatter is bundled, so at build time it
+// points into the output tree instead of src/pages/ (that mistake broke the
+// build in Gate B round 3). Every entry point here runs from the repo root —
+// `pnpm dev`, `pnpm build`, CI — so cwd is the root; an `astro --root` run
+// from elsewhere would make these guards throw ENOENT, loudly rather than
+// silently. Documented caveat, Gate B 2026-12-17.
 const SOURCE_SKILLS = join(process.cwd(), 'src', 'content', 'skills');
 const PUBLIC_SKILLS = join(process.cwd(), 'public', 'skills');
 

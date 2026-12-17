@@ -43,13 +43,11 @@ test.describe('Pages', () => {
     await expect(page.getByRole('heading', { name: 'AI Agent skills' })).toBeVisible();
     await expect(page.locator('body')).toContainText('ai-attribution-log');
     await expect(page.getByRole('link', { name: /SKILL.md/ }).first()).toBeVisible();
-    // One SoftwareSourceCode JSON-LD per published skill (Gate B, 2026-12-17)
+    // One SoftwareSourceCode JSON-LD per published skill
+    // (ai-attribution-log + branding; the count tracks the collection)
     await expect(
-      page
-        .locator('script[type="application/ld+json"]')
-        .filter({ hasText: 'SoftwareSourceCode' })
-        .first()
-    ).toBeAttached();
+      page.locator('script[type="application/ld+json"]').filter({ hasText: 'SoftwareSourceCode' })
+    ).toHaveCount(2);
   });
 
   test('navigation links work', async ({ page }) => {

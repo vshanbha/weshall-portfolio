@@ -176,14 +176,14 @@ const skills = defineCollection({
     publishedAt: z.coerce.date(),
     /**
      * Blog article that introduced this skill (add once the article is live).
-     * Two-stage check: the leading slash makes it a path at all (so `''`,
-     * `blog/x` and `#anchor` never reach the parser), then the WHATWG URL
-     * parser against a local base rejects anything that escapes to another
-     * origin (protocol-relative, backslashes, control characters, schemes).
+     * Two-stage check: the leading slash (never doubled) makes it an internal
+     * path at all — so `''`, `blog/x`, `#anchor` and `//host/…` never reach
+     * the parser — then the WHATWG URL parser against a local base rejects
+     * anything that still escapes to another origin (backslashes, schemes).
      */
     relatedArticle: z
       .string()
-      .regex(/^\//, 'relatedArticle must be an absolute internal path starting with /')
+      .regex(/^\/(?!\/)/, 'relatedArticle must be an internal path (not protocol-relative)')
       .refine((value) => {
         try {
           return new URL(value, 'http://int.test').origin === 'http://int.test';

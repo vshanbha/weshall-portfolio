@@ -249,7 +249,10 @@ export function createSkillSchema(skill: {
     // where it renders as `v{version}`.
     // SPDX URL for the licence the collection ships today; schema.org accepts
     // a plain string too, so any other value passes through unchanged.
-    license: skill.license === 'MIT' ? 'https://spdx.org/licenses/MIT.html' : skill.license,
+    license:
+      skill.license.trim().toUpperCase() === 'MIT'
+        ? 'https://spdx.org/licenses/MIT.html'
+        : skill.license,
     author: {
       '@type': 'Person',
       name: skill.author.name,
