@@ -177,6 +177,7 @@ export const en = {
     madeWith: 'Made with',
     maintainedBy: 'Maintained by',
     aiUseInPublishing: 'AI use in publishing',
+    agentSkills: 'Agent skills',
     links: {
       documentation: 'Documentation',
       github: 'GitHub',

@@ -61,11 +61,14 @@ export const routes = {
     nav: { show: true, order: 2, label: 'nav.blog' },
   },
 
-  // AI Agent skills listing page
+  // AI Agent skills listing page — hidden from the navbar and the footer nav
+  // (personal-site ruling 2026-12-17): discoverable via llms.txt, the sitemap,
+  // the footer's transparency link and the raw SKILL.md files. The nav.label
+  // below is never rendered (getNavRoutes filters on show), kept for the type.
   skills: {
     en: 'skills',
     de: 'skills',
-    nav: { show: true, order: 3, label: 'nav.skills' },
+    nav: { show: false, order: 3, label: 'nav.skills' },
   },
 
   // Services page

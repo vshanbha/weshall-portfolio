@@ -162,6 +162,7 @@ export const mr = {
     madeWith: 'बनवले',
     maintainedBy: 'द्वारे देखभाल केली',
     aiUseInPublishing: 'AI use in publishing', // TODO: translate
+    agentSkills: 'Agent skills', // TODO: translate
     links: {
       documentation: 'दस्तऐवज',
       github: 'GitHub',

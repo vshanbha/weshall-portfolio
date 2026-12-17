@@ -173,7 +173,6 @@ test.describe('Pages', () => {
     const links = [
       { href: '/en/', label: 'We Shall Build' },
       { href: '/en/blog/', label: 'Blog' },
-      { href: '/en/skills/', label: 'Skills' },
       { href: '/en/services/', label: 'What I do' },
       { href: '/en/about/', label: 'About' },
       { href: '/en/contact/', label: 'Contact' },
@@ -182,6 +181,11 @@ test.describe('Pages', () => {
       await page.getByRole('link', { name: link.label }).first().click();
       await expect(page).toHaveURL(new RegExp(link.href.replace(/\/$/, '(/)?$')));
     }
+    // Ruling 2026-12-17: the skills page stays out of the navigation —
+    // discoverable via llms.txt, the sitemap and the footer's Agent-skills
+    // link (whose label differs, so exact matching here is deliberate).
+    await page.goto('/en/');
+    await expect(page.getByRole('link', { name: 'Skills', exact: true })).toHaveCount(0);
   });
 
   test('404 page shows for unknown routes', async ({ page }) => {

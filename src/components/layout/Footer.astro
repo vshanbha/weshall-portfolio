@@ -536,9 +536,10 @@ const displayTagline = tagline || t('footer.tagline');
     )}
   </div>
 
-  {/* Publishing transparency — shared by every footer layout */}
+  {/* Transparency links — shared by every footer layout: publishing
+       standards for readers, the skills index for agent harnesses */}
   <div class="mx-auto max-w-6xl px-6">
-    <div class="mt-8 flex justify-center">
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
       <a
         href={`${getLocalizedPath('about', locale)}#editorial-standards`}
         class={cn(
@@ -549,6 +550,17 @@ const displayTagline = tagline || t('footer.tagline');
         )}
       >
         {t('footer.aiUseInPublishing')}
+      </a>
+      <a
+        href={getLocalizedPath('skills', locale)}
+        class={cn(
+          'text-xs underline underline-offset-2 transition-colors',
+          background === 'invert'
+            ? 'text-on-invert/60 hover:text-on-invert'
+            : 'text-foreground-muted hover:text-foreground'
+        )}
+      >
+        {t('footer.agentSkills')}
       </a>
     </div>
   </div>
