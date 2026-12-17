@@ -38,6 +38,13 @@ test.describe('Pages', () => {
     await expect(page.locator('body')).toContainText(/How I work|What I have learned/i);
   });
 
+  test('skills page loads', async ({ page }) => {
+    await page.goto('/skills');
+    await expect(page.getByRole('heading', { name: 'AI Agent skills' })).toBeVisible();
+    await expect(page.locator('body')).toContainText('ai-attribution-log');
+    await expect(page.getByRole('link', { name: /SKILL.md/ }).first()).toBeVisible();
+  });
+
   test('navigation links work', async ({ page }) => {
     await page.goto('/en/');
     const links = [

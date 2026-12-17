@@ -1,17 +1,37 @@
 ---
 import { getStaticPathsHelper } from '@/i18n/paths-helper';
 import PageLayout from '@/layouts/PageLayout.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
 import { useTranslations } from '@/i18n/index';
 import { getCollection, render } from 'astro:content';
 import { defaultLocale, type Locale } from '@/i18n/config';
-import { existsSync } from 'node:fs';
+import { createSkillSchema } from '@/lib/schema';
+import siteConfig from '@/config/site.config';
+import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export const getStaticPaths = getStaticPathsHelper;
 
 const { lang } = Astro.params;
 const locale = (lang as Locale) || defaultLocale;
 const t = useTranslations(locale);
+
+// Anchored to this file, not process.cwd(): a --root build or a wrapper must
+// not change what "public" means (Gate B P3, 2026-12-17).
+const PUBLIC_SKILLS = fileURLToPath(new URL('../../../../public/skills', import.meta.url));
+const SOURCE_SKILLS = fileURLToPath(new URL('../../../../content/skills', import.meta.url));
+
+// The collection globs flat `*.md` only: a nested entry would be silently
+// omitted from the listing, so fail the build instead (Gate B P2).
+const nested = readdirSync(SOURCE_SKILLS, { recursive: true })
+  .map(String)
+  .filter((file) => file.includes('/') && file.endsWith('.md'));
+if (nested.length > 0) {
+  throw new Error(
+    `Skill entries must be flat .md files in src/content/skills (no subfolders): ${nested.join(', ')}`
+  );
+}
 
 const all = await getCollection('skills');
 const localized = all.filter((entry) => entry.data.locale === locale);
@@ -21,9 +41,7 @@ const entries = (
 
 // A collection entry without its public SKILL.md would ship a 404ing link:
 // fail the build instead (Gate B P2, 2026-12-17).
-const missing = entries.filter(
-  (entry) => !existsSync(join(process.cwd(), 'public', 'skills', entry.id, 'SKILL.md'))
-);
+const missing = entries.filter((entry) => !existsSync(join(PUBLIC_SKILLS, entry.id, 'SKILL.md')));
 if (missing.length > 0) {
   throw new Error(
     `Missing public/skills/<id>/SKILL.md for collection entries: ${missing
@@ -44,6 +62,18 @@ const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZo
 ---
 
 <PageLayout title={t('skills.meta.title')} description={t('skills.meta.description')}>
+  <JsonLd
+    schema={cards.map(({ entry }) =>
+      createSkillSchema({
+        name: entry.data.name,
+        description: entry.data.description,
+        url: new URL(rawUrl(entry.id), siteConfig.url).toString(),
+        datePublished: entry.data.publishedAt,
+        license: entry.data.licence,
+        author: { name: 'Vishal Shanbhag', url: siteConfig.url },
+      })
+    )}
+  />
   <section class="py-24 md:py-32">
     <div class="container mx-auto px-4 max-w-3xl">
       <h1 class="text-4xl font-bold tracking-tight sm:text-5xl font-display text-balance mb-4">

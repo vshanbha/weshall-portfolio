@@ -162,19 +162,28 @@ const philosophy = defineCollection({
 // the SKILL.md into public/skills/<slug>/ and a matching FLAT entry here (no
 // subfolders — the page derives the raw URL from the entry id and fails the
 // build if that public file is missing, so there is no URL to keep in sync).
-// `version` is required and must be semver; there is no default.
+// `version` is required and numeric X.Y.Z (no prerelease/build suffix);
+// there is no default.
 const skills = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/skills' }),
   schema: z.object({
     name: z.string().max(60),
     description: z.string().max(200),
-    version: z.string().regex(/^\d+\.\d+\.\d+$/, 'version must be semver, e.g. 1.0.0'),
+    version: z.string().regex(/^\d+\.\d+\.\d+$/, 'version must be numeric X.Y.Z, e.g. 1.0.0'),
     licence: z.string().default('MIT'),
     publishedAt: z.coerce.date(),
-    /** Blog article that introduced this skill (add once the article is live). */
+    /**
+     * Blog article that introduced this skill (add once the article is live).
+     * Resolved through the WHATWG URL parser against a local base: anything
+     * that escapes to another origin (protocol-relative, backslashes, control
+     * characters) fails the build.
+     */
     relatedArticle: z
       .string()
-      .regex(/^\/(?!\/)/, 'relatedArticle must be an internal path, not protocol-relative')
+      .refine(
+        (value) => new URL(value, 'http://int.test').origin === 'http://int.test',
+        'relatedArticle must be an internal path, not an external or protocol-relative URL'
+      )
       .optional(),
     locale: localeEnum.default(defaultLocale),
   }),

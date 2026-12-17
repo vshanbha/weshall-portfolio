@@ -7,6 +7,7 @@ import type {
   FAQPage,
   Service,
   Person,
+  SoftwareSourceCode,
   WithContext,
 } from 'schema-dts';
 import siteConfig from '@/config/site.config';
@@ -217,6 +218,36 @@ export function createServiceSchema(): WithContext<Service> {
     description:
       "For founders and technical leads facing the decisions whose consequences are paid in time and money: build or buy, who to hire, and whether what AI built will hold. I've been making those decisions in production for twenty years.",
     areaServed: ['DE', 'UK', 'US', 'EU'],
+  };
+}
+
+/**
+ * Create SoftwareSourceCode schema for a published agent skill.
+ *
+ * The `url` is the raw SKILL.md that tools and directories fetch, so the
+ * schema points at the fetchable artifact, not the listing page.
+ */
+export function createSkillSchema(skill: {
+  name: string;
+  description: string;
+  url: string;
+  datePublished: Date;
+  license: string;
+  author: { name: string; url?: string };
+}): WithContext<SoftwareSourceCode> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: skill.name,
+    description: skill.description,
+    url: skill.url,
+    datePublished: skill.datePublished.toISOString(),
+    license: skill.license,
+    author: {
+      '@type': 'Person',
+      name: skill.author.name,
+      ...(skill.author.url ? { url: skill.author.url } : {}),
+    },
   };
 }
 
