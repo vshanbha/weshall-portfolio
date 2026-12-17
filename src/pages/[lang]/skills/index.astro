@@ -4,7 +4,7 @@ import PageLayout from '@/layouts/PageLayout.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import { useTranslations } from '@/i18n/index';
 import { getCollection, render } from 'astro:content';
-import { defaultLocale, type Locale } from '@/i18n/config';
+import { defaultLocale, locales, type Locale } from '@/i18n/config';
 import { createSkillSchema } from '@/lib/schema';
 import siteConfig from '@/config/site.config';
 import { existsSync, readdirSync } from 'node:fs';
@@ -64,7 +64,14 @@ const cards = await Promise.all(
 // skill is one folder drop with no URL to keep in sync (Gate B, 2026-12-17).
 const rawUrl = (id: string) => `/skills/${id}/SKILL.md`;
 
-const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
+// One formatter per entry locale: a fallback entry keeps its own language's
+// date inside a card that declares `lang` (Gate B round 10).
+const dateFormats = new Map<Locale, Intl.DateTimeFormat>(
+  locales.map((l): [Locale, Intl.DateTimeFormat] => [
+    l,
+    new Intl.DateTimeFormat(l, { dateStyle: 'medium', timeZone: 'UTC' }),
+  ])
+);
 ---
 
 <PageLayout title={t('skills.meta.title')} description={t('skills.meta.description')}>
@@ -103,7 +110,7 @@ const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZo
                   <span aria-hidden="true"> · </span>
                   {entry.data.licence}
                   <span aria-hidden="true"> · </span>
-                  {dateFormat.format(entry.data.publishedAt)}
+                  {dateFormats.get(entry.data.locale)?.format(entry.data.publishedAt)}
                 </p>
               </div>
               <p class="mt-3 leading-relaxed text-muted-foreground">{entry.data.description}</p>

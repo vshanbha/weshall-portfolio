@@ -46,7 +46,7 @@ test.describe('Pages', () => {
     // schema default for every locale, dotfiles excluded because the `*.md`
     // glob loader (tinyglobby, `dot` off) skips them. Known limitation: this
     // reads frontmatter with a regex rather than a YAML parser, so a
-    // `locale: en # note` comment or a BOM would diverge from the loader —
+    // `locale: de # note` comment or a BOM would diverge from the loader —
     // acceptable for a two-value, enum-validated collection.
     const skillsDir = join(process.cwd(), 'src', 'content', 'skills');
     const skillLocales = readdirSync(skillsDir)
@@ -79,6 +79,24 @@ test.describe('Pages', () => {
     await expect(
       page.locator('script[type="application/ld+json"]').filter({ hasText: 'SoftwareSourceCode' })
     ).toHaveCount(expectedGerman);
+
+    // Every card announces its own language, not the page's (WCAG 3.1.2),
+    // and each JSON-LD inLanguage follows the entry — a fallback entry on
+    // the German page must never be advertised as German.
+    const cardLangs = await page
+      .locator('main li[lang]')
+      .evaluateAll((elements) => elements.map((el) => el.getAttribute('lang')));
+    expect(cardLangs).toHaveLength(expectedGerman);
+    expect(cardLangs.every((lang) => skillLocales.includes(lang))).toBe(true);
+
+    const inLanguages = await page
+      .locator('script[type="application/ld+json"]')
+      .filter({ hasText: 'SoftwareSourceCode' })
+      .evaluateAll((scripts) =>
+        scripts.map((script) => JSON.parse(script.textContent ?? '{}').inLanguage as string)
+      );
+    expect(inLanguages).toHaveLength(expectedGerman);
+    expect(inLanguages.every((lang) => lang !== 'de' || germanCount > 0)).toBe(true);
   });
 
   test('navigation links work', async ({ page }) => {
