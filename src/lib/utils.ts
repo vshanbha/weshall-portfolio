@@ -1,18 +1,21 @@
+import { defaultLocale, intlDateTags, type Locale } from '@/i18n/config';
 import { calculateReadingTime, countWords } from './reading-time';
 
 /**
  * Format a date for display
  *
- * British English by default (docs/STANDARDS.md, Language rule): the site
- * renders "17 December 2026", never the US "December 17, 2026". Callers
- * passing a locale must take the tag from `intlDateTags`, not a raw
- * `en`/`en-US` string.
+ * British English order via the shared `intlDateTags` map (docs/STANDARDS.md,
+ * Language rule): "17 December 2026", never the US "December 17, 2026".
+ * `timeZone: 'UTC'` pins the day — content dates are UTC midnight from
+ * `z.coerce.date()`, so a machine in a western timezone must not render the
+ * previous day next to a `datetime` attribute that says otherwise.
  */
-export function formatDate(date: Date, locale = 'en-GB'): string {
-  return new Intl.DateTimeFormat(locale, {
+export function formatDate(date: Date, locale: Locale = defaultLocale): string {
+  return new Intl.DateTimeFormat(intlDateTags[locale], {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    timeZone: 'UTC',
   }).format(date);
 }
 

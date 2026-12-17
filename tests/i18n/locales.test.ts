@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { locales, defaultLocale, localeNames, localeFlags, isValidLocale } from '@/i18n/config';
+import {
+  locales,
+  defaultLocale,
+  localeNames,
+  localeFlags,
+  isValidLocale,
+  intlDateTags,
+} from '@/i18n/config';
 import { routes } from '@/i18n/routes';
 import { en } from '@/i18n/translations/en';
 import { de } from '@/i18n/translations/de';
@@ -50,6 +57,26 @@ describe('locale invariants (issue #20)', () => {
 
   it('localeFlags covers exactly the enabled locales', () => {
     expect(Object.keys(localeFlags).sort()).toEqual([...enabled].sort());
+  });
+
+  it('intlDateTags covers exactly the enabled locales with British-order output', () => {
+    expect(Object.keys(intlDateTags).sort()).toEqual([...enabled].sort());
+    const sample = new Date('2026-12-17T00:00:00Z');
+    const expected: Record<string, string> = {
+      'en-GB': '17 Dec 2026',
+      'de-DE': '17. Dez. 2026',
+    };
+    for (const [locale, tag] of Object.entries(intlDateTags)) {
+      const rendered = new Intl.DateTimeFormat(tag, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }).format(sample);
+      expect(rendered, `date output for ${locale} (${tag})`).toBe(expected[tag]);
+      // and never the US order the Language rule bans
+      expect(rendered).not.toMatch(/^[A-Z][a-z]{2} \d{1,2},/);
+    }
   });
 
   it('aspirational locales (hi, mr) are known but not routable', () => {

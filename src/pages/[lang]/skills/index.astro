@@ -65,12 +65,19 @@ const cards = await Promise.all(
 const rawUrl = (id: string) => `/skills/${id}/SKILL.md`;
 
 // British English dates via the shared tag map (docs/STANDARDS.md, Language
-// rule): en "17 Dec 2026", de "17. Dez. 2026". One formatter per entry locale
-// so a fallback entry keeps its own language's date.
+// rule): en "17 Dec 2026", de "17. Dez. 2026". Explicit day/month/year —
+// de-DE's `dateStyle: medium` would print the numeric 17.12.2026. One
+// formatter per entry locale so a fallback entry keeps its own language's
+// date.
 const dateFormats = new Map<Locale, Intl.DateTimeFormat>(
   locales.map((l): [Locale, Intl.DateTimeFormat] => [
     l,
-    new Intl.DateTimeFormat(intlDateTags[l], { dateStyle: 'medium', timeZone: 'UTC' }),
+    new Intl.DateTimeFormat(intlDateTags[l], {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }),
   ])
 );
 ---

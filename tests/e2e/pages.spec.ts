@@ -11,8 +11,8 @@ const dateShapes: Record<string, RegExp> = {
   'en-GB': /^\d{1,2} [A-Z][a-z]{2} \d{4}$/,
   'de-DE': /^\d{1,2}\. \S+ \d{4}$/,
 };
-// Intl can emit NBSP/NNBSP as date separators depending on the ICU build;
-// normalise before comparing shapes.
+// Defensive: Node 24's ICU emits plain spaces today, but other ICU builds
+// can use NBSP/NNBSP as date separators — normalise before comparing shapes.
 const normaliseDate = (text: string) =>
   text.split(String.fromCharCode(0x00a0)).join(' ').split(String.fromCharCode(0x202f)).join(' ');
 
@@ -53,23 +53,29 @@ test.describe('Pages', () => {
 
   test('skills page loads', async ({ page }) => {
     // Resolved from the collection the way each page resolves it: flat .md
-    // files whose frontmatter locale matches — absent locale counts as the
+    // files whose frontmatter fields match — absent locale counts as the
     // schema default for every locale, dotfiles excluded because the `*.md`
     // glob loader (tinyglobby, `dot` off) skips them. Known limitation: this
     // reads frontmatter with a regex rather than a YAML parser, so a
-    // `locale: de # note` comment or a BOM would diverge from the loader —
-    // acceptable for a two-value, enum-validated collection.
+    // `locale: de # note` comment, a BOM, or a non-date `publishedAt` form
+    // would diverge from the loader — acceptable for a two-value,
+    // enum-validated collection whose dates are plain `YYYY-MM-DD`.
     const skillsDir = join(process.cwd(), 'src', 'content', 'skills');
     const skillEntries = readdirSync(skillsDir)
       .filter((file) => file.endsWith('.md') && !file.startsWith('.'))
       .map((file) => {
         const raw = readFileSync(join(skillsDir, file), 'utf8');
         const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+        const name = frontmatter.match(/^name:\s*["']?([^"'#]+?)["']?\s*$/m)?.[1];
         const locale = frontmatter.match(/^locale:\s*["']?(\S+?)["']?\s*$/m)?.[1];
         const publishedAt = frontmatter.match(
-          /^publishedAt:\s*["']?(\d{4}-\d{2}-\d{2})["']?\s*$/m
+          /^publishedAt:\s*["']?(\d{4}-\d{2}-\d{2})(?:[T ][\d:.+Z-]+)?["']?\s*$/m
         )?.[1];
-        return { locale: locale ?? defaultLocale, publishedAt: publishedAt ?? '' };
+        return {
+          name: name ?? '',
+          locale: locale ?? defaultLocale,
+          publishedAt: publishedAt ?? '',
+        };
       });
 
     const englishEntries = skillEntries.filter((entry) => entry.locale === defaultLocale);
@@ -89,6 +95,7 @@ test.describe('Pages', () => {
         elements.map((el) => {
           const time = el.querySelector('time');
           return {
+            name: (el.querySelector('h2')?.textContent ?? '').trim(),
             lang: el.getAttribute('lang') ?? '',
             datetime: time?.getAttribute('datetime') ?? '',
             date: (time?.textContent ?? '').trim(),
@@ -108,9 +115,9 @@ test.describe('Pages', () => {
 
     // Card lang and JSON-LD inLanguage must agree entry-for-entry and match
     // what the page resolved (German entries, or the default-locale
-    // fallback), in both directions; each date follows its card's own
-    // language (WCAG 3.1.2) and must be one of the collection's real
-    // publishedAt dates, not merely a date of the right shape.
+    // fallback), in both directions; each card pairs with ITS OWN frontmatter
+    // entry by name — same skill, same date, same language (WCAG 3.1.2) —
+    // never merely a date of the right shape.
     const assertLanguageContract = async (expected: (typeof skillEntries)[number][]) => {
       const cards = await readCards();
       const inLanguages = (await readSkillJsonLd()).map((schema) => schema.inLanguage ?? '');
@@ -118,12 +125,14 @@ test.describe('Pages', () => {
         [...expected.map((entry) => entry.locale)].sort()
       );
       expect(inLanguages).toEqual(cards.map((card) => card.lang));
-      const expectedDates = expected.map((entry) => entry.publishedAt);
       for (const card of cards) {
+        const own = expected.find((entry) => entry.name === card.name);
+        expect(own, `no frontmatter entry for "${card.name}"`).toBeDefined();
+        expect(card.datetime, `datetime for "${card.name}"`).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+        expect(card.datetime.slice(0, 10)).toBe(own!.publishedAt);
         const shape = dateShapes[intlDateTags[card.lang as Locale]];
         expect(shape, `no date shape registered for "${card.lang}"`).toBeDefined();
         expect(normaliseDate(card.date)).toMatch(shape!);
-        expect(expectedDates).toContain(card.datetime.slice(0, 10));
       }
     };
 
