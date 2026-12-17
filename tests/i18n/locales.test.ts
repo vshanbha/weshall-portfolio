@@ -67,12 +67,16 @@ describe('locale invariants (issue #20)', () => {
       'de-DE': '17. Dez. 2026',
     };
     for (const [locale, tag] of Object.entries(intlDateTags)) {
+      expect(expected[tag], `no expected rendering for ${tag}`).toBeDefined();
       const rendered = new Intl.DateTimeFormat(tag, {
         day: 'numeric',
         month: 'short',
         year: 'numeric',
         timeZone: 'UTC',
       }).format(sample);
+      // Exactness is deliberate (the e2e normalises separators defensively,
+      // this one does not): if an ICU bump changes the output, the site
+      // output changed too — update STANDARDS.md and the e2e shapes with it.
       expect(rendered, `date output for ${locale} (${tag})`).toBe(expected[tag]);
       // and never the US order the Language rule bans
       expect(rendered).not.toMatch(/^[A-Z][a-z]{2} \d{1,2},/);

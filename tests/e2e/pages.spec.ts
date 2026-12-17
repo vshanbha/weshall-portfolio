@@ -57,9 +57,11 @@ test.describe('Pages', () => {
     // schema default for every locale, dotfiles excluded because the `*.md`
     // glob loader (tinyglobby, `dot` off) skips them. Known limitation: this
     // reads frontmatter with a regex rather than a YAML parser, so a
-    // `locale: de # note` comment, a BOM, or a non-date `publishedAt` form
-    // would diverge from the loader — acceptable for a two-value,
-    // enum-validated collection whose dates are plain `YYYY-MM-DD`.
+    // `locale: de # note` comment, a BOM, a `name` containing `'` or `#`, or
+    // a non-`T`-form `publishedAt` (an offset timestamp shifts the UTC day
+    // and fails the pairing loudly) would diverge from the loader —
+    // acceptable for a two-value, enum-validated collection whose dates are
+    // plain `YYYY-MM-DD`.
     const skillsDir = join(process.cwd(), 'src', 'content', 'skills');
     const skillEntries = readdirSync(skillsDir)
       .filter((file) => file.endsWith('.md') && !file.startsWith('.'))
@@ -69,7 +71,7 @@ test.describe('Pages', () => {
         const name = frontmatter.match(/^name:\s*["']?([^"'#]+?)["']?\s*$/m)?.[1];
         const locale = frontmatter.match(/^locale:\s*["']?(\S+?)["']?\s*$/m)?.[1];
         const publishedAt = frontmatter.match(
-          /^publishedAt:\s*["']?(\d{4}-\d{2}-\d{2})(?:[T ][\d:.+Z-]+)?["']?\s*$/m
+          /^publishedAt:\s*["']?(\d{4}-\d{2}-\d{2})(?:T\S+)?["']?\s*$/m
         )?.[1];
         return {
           name: name ?? '',
@@ -77,6 +79,9 @@ test.describe('Pages', () => {
           publishedAt: publishedAt ?? '',
         };
       });
+
+    // Names pair each card to its entry below, so they must be unique.
+    expect(new Set(skillEntries.map((entry) => entry.name)).size).toBe(skillEntries.length);
 
     const englishEntries = skillEntries.filter((entry) => entry.locale === defaultLocale);
     const germanEntries = skillEntries.filter((entry) => entry.locale === 'de');
