@@ -55,14 +55,18 @@ test.describe('Pages', () => {
   test('skills page loads', async ({ page }) => {
     // Resolved from the collection the way each page resolves it: flat .md
     // files parsed with `yaml` (the repo's devDependency, as in
-    // tests/build/provenance.test.ts), so BOMs, `# comments`, quotes and
-    // apostrophes in `name` behave exactly like the loader; dotfiles are
-    // skipped because the `*.md` glob loader (tinyglobby, `dot` off) skips
-    // them too. Date-like YAML scalars arrive as strings and are normalised
-    // to the same UTC ISO day the page's <time datetime> carries — an offset
+    // tests/build/provenance.test.ts), so `# comments`, quotes and
+    // apostrophes in `name` behave exactly like the loader; the BOM strip
+    // mirrors the loader's own tolerance, and dotfiles are skipped because
+    // the `*.md` glob loader (tinyglobby, `dot` off) skips them too.
+    // Date-like YAML scalars arrive as strings and are normalised to the
+    // same UTC ISO day the page's <time datetime> carries — an offset
     // timestamp shifts the day exactly as z.coerce.date() does, so the
-    // pairing stays honest either way.
+    // pairing stays honest either way. The YAML 1.1 space form
+    // (`2026-12-17 14:00:00`) parses as local time in V8 but UTC in
+    // js-yaml, so it can disagree by a day: it fails loudly, never silently.
     const skillsDir = join(process.cwd(), 'src', 'content', 'skills');
+    const bom = String.fromCharCode(0xfeff);
     const isoDay = (value: unknown): string => {
       const parsed = new Date(String(value));
       return Number.isNaN(parsed.valueOf()) ? '' : parsed.toISOString().slice(0, 10);
@@ -70,9 +74,10 @@ test.describe('Pages', () => {
     const skillEntries = readdirSync(skillsDir)
       .filter((file) => file.endsWith('.md') && !file.startsWith('.'))
       .map((file) => {
-        const raw = readFileSync(join(skillsDir, file), 'utf8');
+        const raw = readFileSync(join(skillsDir, file), 'utf8').replace(bom, '');
         const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
-        const data = frontmatter ? (parseYaml(frontmatter) as Record<string, unknown>) : {};
+        const parsed = frontmatter ? parseYaml(frontmatter) : null;
+        const data = (parsed ?? {}) as Record<string, unknown>;
         return {
           name: typeof data.name === 'string' ? data.name : '',
           locale: typeof data.locale === 'string' && data.locale ? data.locale : defaultLocale,
