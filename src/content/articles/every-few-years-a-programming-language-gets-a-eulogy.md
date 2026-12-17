@@ -36,7 +36,7 @@ Another Ruby shop [Bit Zesty](https://bitzesty.com/blog/rails-rewrite-rust-dhh-h
 
 All the same, news like this makes you wonder whether Ruby on Rails is dying. Whether many other programming languages are dying.
 
-## This movie has played before
+## This Movie Has Played Before
 
 Every few years a language gets a eulogy, and every few years the corpse answers the door. People have called Java the new COBOL for over twenty years. And yet:
 
@@ -52,7 +52,7 @@ Here we are in 2026, and COBOL is likely still processing the transactions that 
 
 That is the first law of language survival, and it has nothing to do with elegance or ease of use. Programming languages die when nothing beneath them holds them up. When the systems that use them are replaced for good business reasons, over time the practitioners disappear and the languages die quietly or sometimes become part of history.
 
-## The languages that become History
+## The Languages That Become History
 
 Programming languages don't really die in the true sense of the term. They just become history.
 
@@ -82,7 +82,7 @@ Of those 3 languages, C is still around hidden in device drivers, high performan
 
 I wish I'd picked up C++ a while ago. With AI in the mix, maybe I should revisit C and C++ and try using them again. Watch this space.
 
-## The quiet engine swap
+## The Quiet Engine Swap
 
 Let's run a thought experiment on the "Rails is dead" argument: **if Shopify sees the advantages, they might quietly start changing the engine (Ruby on Rails) under the hood.** Guess what, they already did. Shopify funds [YJIT, Ruby's JIT compiler, and ported it from C to Rust in three months](https://shopify.engineering/porting-yjit-ruby-compiler-to-rust). The lead on the port, Maxime Chevalier-Boisvert, wrote up the experience with unusual honesty: Rust, flaws and all, is "a huge improvement over C or C++", and the ported codebase is more maintainable than what it replaced. They complained about some of the quirks of Rust, but they kept it anyway.
 
@@ -92,7 +92,7 @@ This is what ecosystem survival actually looks like in the AI era. A sponsorship
 
 **A language with a strong ecosystem and mature governance will win long term.** It comes down to the deepest bench of maintainers, the largest pile of existing code, and the corporate sponsor who quietly needs it to keep working.
 
-## The top layer is eventually Natural Language (mostly English)
+## The Top Layer Is Eventually Natural Language (Mostly English)
 
 Most programmers today never read or write assembly. Some study it at an academic level. Same as I did 25 years ago. Either way, it is still there, underneath every piece of code that executes on a CPU.
 
@@ -112,7 +112,7 @@ The ladder has one more rung now, and it is not a programming language. **The hu
 
 For everyone in between, the ground is moving. Software concepts and discipline, the parts that likely need a different class of models, sit on one side. Business nuance and creativity, which stay stubbornly human, sit on the other. **The translation between those two, turning what a business actually needs into instructions that keep the whole tool chain working, is where future programmers will operate.** The work happens above the code. And the translator in the middle is a model, not a compiler.
 
-## The AI variable flips Paul Graham, gently
+## The AI Variable Flips Paul Graham, Gently
 
 Twenty or so years ago Paul Graham wrote [Beating the Averages](https://paulgraham.com/avg.html) and argued that language power was the startup's secret weapon. Lisp was their super power. Lisp never became popular, though; the ideas won instead. Closures, garbage collection, macros: they escaped into the other languages which became popular.
 
@@ -122,7 +122,7 @@ The people shipping at [inference speed](https://steipete.me/posts/2025/shipping
 
 **With AI taking over development, what we really need is a language that is fast and yet readable by both humans and AI.** That list is shorter than people pretend. It looks a lot like the incumbent list.
 
-## The four survival rules
+## The Four Survival Rules
 
 In my opinion, we now have four rules for which programming languages outlive the AI era:
 

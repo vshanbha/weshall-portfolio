@@ -33,7 +33,7 @@ origin: factory_weshall_build
 
 **Test drive:** Hex 3.4.0 → 3.5.2 (stable channel), 25 November and 8 December 2026, macOS on Apple Silicon. Used the OpenCode CLI agent to run much of the setup and automated checks.
 
-## What worked
+## What Worked
 
 - **Transcription stays on the machine.** Whisper large-v3-turbo runs on-device via Metal. Audio never leaves, and the first-run model download is the only network hit.
 - **The output pipeline is the real deal.** Every dictation gets converted to text, then an optional AI rewrite does cleaning and polish on raw spoken text. A failed rewrite pastes the raw transcript instead of blocking you.
@@ -41,7 +41,7 @@ origin: factory_weshall_build
 - **The rewrite earns its keep.** Dictate "point one, I am typing something, point two…" and it pastes as a clean numbered list. The prompt took five revisions (preserve line breaks, never drop words, pass key instructions verbatim, never translate, write Hindi in Devanagari) to work as I needed it. That, however, was what I would call "matching my preferences". The software itself works.
 - **Three languages, one model.** Just one model: `whisper_large_v3_turbo`, and the same 886 MB model transcribed German, English and Hindi test clips correctly, then handled live dictation in German and Hindi. No second download, no mode switching.
 
-## What didn't
+## What Didn't
 
 - **Spoken commands are gone.** Saying "press enter" used to press Enter. [PR #424](https://github.com/anomalyco/hex/pull/424) removed the feature in the 3.0 strip-down (merged 30 October 2026); [issue #650](https://github.com/anomalyco/hex/issues/650) asks for it back behind a Labs flag and is still open; the restoration PR was closed without merging. The binary still ships the strings and type definitions, so my AI agent first suggested that this option was configurable in the UI. So I spent some time hunting for a UI pane that does not exist. Making it work needed a custom script that was added by my AI agent.
 - **The model I started with, mimo-v2.6-flash, was slow.** Median 4.0s, worst 17.0s, before a single word reached the clipboard. I had my AI run a few tests across candidate models to figure out which one worked best.
@@ -50,7 +50,7 @@ origin: factory_weshall_build
 - **The rewrite translated my Hindi.** Asked to clean up a Hindi transcript, the model answered in English. One prompt sentence fixed the translation; a second fixed the script, after Whisper wrote a Hindi dictation in Urdu's Nastaliq once. Hindi and Urdu have many common words, so I'll give the benefit of the doubt to the models.
 - **The first rewrite of the day pays the start-up cost.** One morning the pipeline felt faster, and the configuration had not changed. Logs suggested that my own benchmarking test on the same day had already woken up the service. A cold service adds seconds to first transcription, which feels like model slowness. Check the log before you ask your AI agent to tune it.
 
-## What I tried
+## What I Tried
 
 **Model bake-off**, same prompt through Hex's endpoint, three quality tests each: numbered list, bulleted list, prose that must stay prose. All candidates passed, so it became a pure latency decision:
 
@@ -93,11 +93,11 @@ All three are roughly the same two-stage machine: an open-weight audio model tur
 
 **Meetings, by ear.** I listened to sixteen minutes and fifty-two seconds of a Udemy tutorial, English only, captured as system audio with meetings switched on. The live transcript lagged behind the speaker the whole way; the finished transcript came back as twenty-one clean turns with notes attached, nothing dropped and nothing mangled. The lag matters only if you were expecting captions to match exactly the spoken word. For meeting transcriptions, I'd say acceptable.
 
-## Hex against the criteria
+## Hex against the Criteria
 
 The article [Wispr Flow Alternatives shortlist](/en/blog/open-source-wispr-flow-alternatives-shortlist/) sets the bar: five filters, three usability and privacy gates, fourteen features. It promises a scorecard with a source in every cell. Hex is the first candidate through it. Nothing is weighted, averaged or ranked here; the marks say what I checked. ✓ means verified in my sessions, ~ means partial or conditional, ? means I have not assessed it. "Vendor claim" means I read it and did not test it myself.
 
-### The five filters
+### The Five Filters
 
 | Filter                                                | Hex                                                                                              | Basis                                                                        | Source                                                                                                     |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -107,7 +107,7 @@ The article [Wispr Flow Alternatives shortlist](/en/blog/open-source-wispr-flow-
 | 2,000 stars                                           | 10,137 counted 9 December 2026                                                                   | ✓ GitHub API count                                                           | [GitHub repo](https://github.com/anomalyco/hex)                                                            |
 | Audio on the machine                                  | Whisper large-v3-turbo, Q8_0 GGUF, 886 MB on Metal; model files local                            | ✓ own test; the first-run download is the only network hit                   | own test · [GitHub repo](https://github.com/anomalyco/hex)                                                 |
 
-### The usability and privacy gates
+### The Usability and Privacy Gates
 
 | Gate                                     | Hex                                                                                                                              | Basis                                             | Source                                                                         |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -116,7 +116,7 @@ The article [Wispr Flow Alternatives shortlist](/en/blog/open-source-wispr-flow-
 | Stage two local, own key or opt-in cloud | Post-processing through my own OpenCode service with bearer auth; cloud models and local Ollama; glm-5.3-flash chosen            | ✓ own test                                        | own test · [OpenCode privacy policy](https://opencode.ai/legal/privacy-policy) |
 | No account, no word cap                  | No account needed to install and run; policy says no analytics or tracking (mobile scope); no cap stated and never stress-tested | ~ own test for account, vendor claim for the rest | [GitHub repo](https://github.com/anomalyco/hex) · own test                     |
 
-### The fourteen features
+### The Fourteen Features
 
 | Feature                                                   | Hex                                                                                                                                                                         | Basis                                    | Source                                                                                                             |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -135,7 +135,7 @@ The article [Wispr Flow Alternatives shortlist](/en/blog/open-source-wispr-flow-
 | History showing raw against final text                    | hex history --raw caught the rewrite mangling my trigger phrases; this is the benchmark the rest of the field must match                                                    | ✓ own test                               | own test · [shortlist](/en/blog/open-source-wispr-flow-alternatives-shortlist/)                                    |
 | Data controls you can read: what leaves, retained, trains | Path traced: audio local, rewrite via loopback OpenCode to the provider, prompts not stored per policy; no Hex-side controls pane verified and provider retention unaudited | ~ traced plus vendor policy claims       | [OpenCode privacy policy](https://opencode.ai/legal/privacy-policy) · [Hex repo](https://github.com/anomalyco/hex) |
 
-## First impressions
+## First Impressions
 
 Hex is a serious tool with one honest scar: it stripped a feature some users loved, then left the extension points standing, so a determined operator can point an AI agent at it and rebuild it in an afternoon with minimal effort. The pipeline shape, AI assisted model rewrite, scripted transforms, is the right approach, and the CLI makes it perfect for use with AI agents. Two sessions in, the same model has dictated English, German and Hindi without complaint. I am keeping it.
 

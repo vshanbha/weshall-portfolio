@@ -110,7 +110,7 @@ We ran it through the filters, and it passed, and it won. The mechanical filter 
 
 ---
 
-## Where else this works
+## Where Else This Works
 
 Brand identity is not the only territory where this works. The pattern fits any task with these characteristics:
 

@@ -30,7 +30,7 @@ human_reviewed: true
 origin: factory_weshall_build
 ---
 
-## Requirements, audience, and measurable criteria
+## Requirements, Audience, and Measurable Criteria
 
 We searched for Wispr Flow alternatives in the open-source software world, and seven open-source dictation apps pass the bar: an OSI-approved licence, an installable app, a site of their own, 2,000 GitHub stars, and audio that stays on your machine. That is the shortlist, and the app that triggered this search is not the one with the most stars.
 
@@ -42,7 +42,7 @@ Up until last year, I found that most language models on hardware had a bias for
 
 With the arrival of the [Whisper](https://openai.com/index/whisper/) models, I think the possibility of running speech-to-text locally using something open source became real. I was tinkering with some code on and off, but recently I saw an announcement from OpenCode about their tool [Hex](https://anoma.ly/hex/). Their teaser animation was compelling, so it was time to dive in. My test drive of Hex is in a companion article, but in this one we look at all the alternatives worth consideration.
 
-## The Seven Alternatives, measured
+## The Seven Alternatives, Measured
 
 These days, building tools is so easy that almost any software has multiple open-source alternatives.
 
@@ -82,7 +82,7 @@ Then there are a few other criteria around usability and data privacy:
 2. **On-device Transcription.** Every tool in this segment seems to follow the same two-stage machine: an open-weight audio model (Whisper, Parakeet, Qwen3-ASR) turns speech into text, then an LLM polishes it. Ideally, both stages must run locally, but LLMs might not run well on consumer hardware, so at least Stage one must run on my machine. Stage two may be cloud, but it must be your choice: a local model, your own API key, or opt-in cloud
 3. **No meter.** No account, no word cap, no subscription. Wispr's free plan stops at [a word limit that is reset every week](https://docs.wisprflow.ai/articles/4760791189-free-tier-weekly-word-cap-and-bonus-words-remove-desktop-trial-experiment); we do not want that.
 
-## The Features we expect
+## The Features We Expect
 
 The criteria, usability and privacy questions act as the primary filters. However, to be a truly competitive product, we compare fourteen key features that Wispr Flow offers and an open-source replacement has to match. They are requirements to help make an objective choice. We have not yet scored any candidate solution against them here. The hands-on tests that follow should apply on top of these checks against every solution that passed the shortlisting criteria.
 
@@ -101,7 +101,7 @@ The criteria, usability and privacy questions act as the primary filters. Howeve
 13. History that shows the raw transcript against the final text
 14. Data controls you can read: what leaves, what is retained, what trains
 
-## The audience
+## The Audience
 
 Four buyers, one filter:
 
@@ -111,7 +111,7 @@ Four buyers, one filter:
 - **D · the automator.** Wants dictation as a component: a CLI, an API, an MCP server, a transform stage, rather than an app with opinions.
   All four share the five shortlist criteria above: an OSI-approved licence, an installable app, a website of its own, 2,000 stars, and audio on the machine. What separates them is platform, polish appetite, and whether they're actively improved and maintained.
 
-## Why each one is in
+## Why Each One Is In
 
 - **Handy** (MIT, Mac/Windows/Linux). Three times the stars of the next entry, free with no tier, one job done offline. The default to beat.
 - **FluidVoice** (GPL-3.0, macOS with Windows and iOS in test flight). Claims both stages on the machine: on-device speech recognition plus its own trained enhancement model.
@@ -129,11 +129,11 @@ Four buyers, one filter:
 4. Feature claims come from primary sources: Wispr's [data controls](https://wisprflow.ai/data-controls) and [pricing](https://wisprflow.ai/pricing) pages, Superwhisper's [plans documentation](https://superwhisper.com/docs/billing/plans.md), and each project's own README and licence.
 5. Once candidates pass the bar, I'll do test runs which include using the said software for dictating the experience. Of course, if dictation fails, I'll add some carefully selected phrases in my typed notes to express my disappointment.
 
-## What follows
+## What Follows
 
 The top three get their own article, hands-on evidence first, against one fixed protocol: the same three languages for testing clips (German, English, Hindi), the same rewrite prompt, latency read from logs rather than stopwatches, a Wi-Fi-off dictation to prove stage one, and one meeting or video recorded end to end. The [Hex test drive](/en/blog/test-driving-hex-first-impressions/) is the first pass in that series and already holds the raw-against-final history the rest of the field has to match. The full scorecard, every question against every tool with a source per cell, follows after the seven are tested.
 
-## Run It Against Your Own Requirements
+## Run It against Your Own Requirements
 
 This specification used public sources and my machine: macOS first, dictation in English, German and Hindi, audio that never leaves the machine, an app I install rather than a script I maintain, and a rewrite whose model I choose. But as the popular phrase in software development goes, "It works on my machine" does not mean it works for you. Your choices will differ in the details that decide the purchase: your compliance needs, your platforms, your appetite for a hotkey tool versus an always-on Mic, and whoever on your side keeps the thing running.
 
