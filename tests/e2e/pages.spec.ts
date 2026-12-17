@@ -54,17 +54,17 @@ test.describe('Pages', () => {
 
   test('skills page loads', async ({ page }) => {
     // Resolved from the collection the way each page resolves it: flat .md
-    // files parsed with `yaml` (the repo's devDependency, as in
-    // tests/build/provenance.test.ts), so `# comments`, quotes and
-    // apostrophes in `name` behave exactly like the loader; the BOM strip
-    // mirrors the loader's own tolerance, and dotfiles are skipped because
-    // the `*.md` glob loader (tinyglobby, `dot` off) skips them too.
-    // Date-like YAML scalars arrive as strings and are normalised to the
-    // same UTC ISO day the page's <time datetime> carries — an offset
-    // timestamp shifts the day exactly as z.coerce.date() does, so the
-    // pairing stays honest either way. The YAML 1.1 space form
-    // (`2026-12-17 14:00:00`) parses as local time in V8 but UTC in
-    // js-yaml, so it can disagree by a day: it fails loudly, never silently.
+    // files parsed with `yaml` (the repo's devDependency), so `# comments`,
+    // quotes and apostrophes in `name` behave like the loader. The leading
+    // BOM strip mirrors the loader's anchored tolerance (byte 0 only);
+    // dotfiles are skipped because the `*.md` glob loader (tinyglobby,
+    // `dot` off) skips them too. Dates normalise to the same UTC ISO day
+    // the page's <time datetime> carries: an offset timestamp shifts the day
+    // exactly as z.coerce.date() does, while the YAML 1.1 space form
+    // (`2026-12-17 14:00:00`) parses local here but UTC under the loader's
+    // `yaml` timestamp tag — a day's disagreement fails loudly, never
+    // silently. (The loader also accepts a fence after whitespace and TOML
+    // `+++`; those diverge loudly as well.)
     const skillsDir = join(process.cwd(), 'src', 'content', 'skills');
     const bom = String.fromCharCode(0xfeff);
     const isoDay = (value: unknown): string => {
@@ -74,7 +74,7 @@ test.describe('Pages', () => {
     const skillEntries = readdirSync(skillsDir)
       .filter((file) => file.endsWith('.md') && !file.startsWith('.'))
       .map((file) => {
-        const raw = readFileSync(join(skillsDir, file), 'utf8').replace(bom, '');
+        const raw = readFileSync(join(skillsDir, file), 'utf8').replace(new RegExp('^' + bom), '');
         const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
         const parsed = frontmatter ? parseYaml(frontmatter) : null;
         const data = (parsed ?? {}) as Record<string, unknown>;
