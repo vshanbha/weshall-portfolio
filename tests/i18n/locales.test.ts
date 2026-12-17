@@ -6,7 +6,9 @@ import {
   localeFlags,
   isValidLocale,
   intlDateTags,
+  type Locale,
 } from '@/i18n/config';
+import { formatDate } from '@/lib/utils';
 import { routes } from '@/i18n/routes';
 import { en } from '@/i18n/translations/en';
 import { de } from '@/i18n/translations/de';
@@ -66,6 +68,12 @@ describe('locale invariants (issue #20)', () => {
       'en-GB': '17 Dec 2026',
       'de-DE': '17. Dez. 2026',
     };
+    const expectedLong: Record<string, string> = {
+      'en-GB': '17 December 2026',
+      'de-DE': '17. Dezember 2026',
+    };
+    // no stale expected keys for tags the map no longer uses
+    expect(Object.keys(expected).sort()).toEqual([...new Set(Object.values(intlDateTags))].sort());
     for (const [locale, tag] of Object.entries(intlDateTags)) {
       expect(expected[tag], `no expected rendering for ${tag}`).toBeDefined();
       const rendered = new Intl.DateTimeFormat(tag, {
@@ -76,10 +84,16 @@ describe('locale invariants (issue #20)', () => {
       }).format(sample);
       // Exactness is deliberate (the e2e normalises separators defensively,
       // this one does not): if an ICU bump changes the output, the site
-      // output changed too — update STANDARDS.md and the e2e shapes with it.
+      // output changed too — update STANDARDS.md and check the e2e shapes
+      // (the loose de-DE shape may need no change).
       expect(rendered, `date output for ${locale} (${tag})`).toBe(expected[tag]);
       // and never the US order the Language rule bans
       expect(rendered).not.toMatch(/^[A-Z][a-z]{2} \d{1,2},/);
+      // the long form goes through the real helper, so drift in formatDate()
+      // fails here too
+      expect(formatDate(sample, locale as Locale), `formatDate long form for ${locale}`).toBe(
+        expectedLong[tag]
+      );
     }
   });
 

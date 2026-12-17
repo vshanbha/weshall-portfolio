@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { parse as parseYaml } from 'yaml';
 // No '@' alias in playwright.config.ts — use the relative path.
 import { defaultLocale, intlDateTags, type Locale } from '../../src/i18n/config';
 import siteConfig from '../../src/config/site.config';
@@ -53,38 +54,45 @@ test.describe('Pages', () => {
 
   test('skills page loads', async ({ page }) => {
     // Resolved from the collection the way each page resolves it: flat .md
-    // files whose frontmatter fields match — absent locale counts as the
-    // schema default for every locale, dotfiles excluded because the `*.md`
-    // glob loader (tinyglobby, `dot` off) skips them. Known limitation: this
-    // reads frontmatter with a regex rather than a YAML parser, so a
-    // `locale: de # note` comment, a BOM, a `name` containing `'` or `#`, or
-    // a non-`T`-form `publishedAt` (an offset timestamp shifts the UTC day
-    // and fails the pairing loudly) would diverge from the loader —
-    // acceptable for a two-value, enum-validated collection whose dates are
-    // plain `YYYY-MM-DD`.
+    // files parsed with `yaml` (the repo's devDependency, as in
+    // tests/build/provenance.test.ts), so BOMs, `# comments`, quotes and
+    // apostrophes in `name` behave exactly like the loader; dotfiles are
+    // skipped because the `*.md` glob loader (tinyglobby, `dot` off) skips
+    // them too. Date-like YAML scalars arrive as strings and are normalised
+    // to the same UTC ISO day the page's <time datetime> carries — an offset
+    // timestamp shifts the day exactly as z.coerce.date() does, so the
+    // pairing stays honest either way.
     const skillsDir = join(process.cwd(), 'src', 'content', 'skills');
+    const isoDay = (value: unknown): string => {
+      const parsed = new Date(String(value));
+      return Number.isNaN(parsed.valueOf()) ? '' : parsed.toISOString().slice(0, 10);
+    };
     const skillEntries = readdirSync(skillsDir)
       .filter((file) => file.endsWith('.md') && !file.startsWith('.'))
       .map((file) => {
         const raw = readFileSync(join(skillsDir, file), 'utf8');
         const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
-        const name = frontmatter.match(/^name:\s*["']?([^"'#]+?)["']?\s*$/m)?.[1];
-        const locale = frontmatter.match(/^locale:\s*["']?(\S+?)["']?\s*$/m)?.[1];
-        const publishedAt = frontmatter.match(
-          /^publishedAt:\s*["']?(\d{4}-\d{2}-\d{2})(?:T\S+)?["']?\s*$/m
-        )?.[1];
+        const data = frontmatter ? (parseYaml(frontmatter) as Record<string, unknown>) : {};
         return {
-          name: name ?? '',
-          locale: locale ?? defaultLocale,
-          publishedAt: publishedAt ?? '',
+          name: typeof data.name === 'string' ? data.name : '',
+          locale: typeof data.locale === 'string' && data.locale ? data.locale : defaultLocale,
+          publishedAt: isoDay(data.publishedAt),
         };
       });
-
-    // Names pair each card to its entry below, so they must be unique.
-    expect(new Set(skillEntries.map((entry) => entry.name)).size).toBe(skillEntries.length);
+    // Vacuity guard: an empty collection would compare [] to [] below.
+    expect(skillEntries.length).toBeGreaterThan(0);
 
     const englishEntries = skillEntries.filter((entry) => entry.locale === defaultLocale);
     const germanEntries = skillEntries.filter((entry) => entry.locale === 'de');
+    // Names pair each card to its entry below, so they must be unique within
+    // the set a page renders — an English entry and its German counterpart
+    // may share a display name, since they render on different pages.
+    for (const entries of [englishEntries, germanEntries]) {
+      expect(
+        new Set(entries.map((entry) => entry.name)).size,
+        'skill names must be unique per locale: cards pair to entries by name'
+      ).toBe(entries.length);
+    }
     // /skills always renders English entries; /de/skills renders German ones
     // or falls back to English when the collection has none (index.astro).
     // Only the fallback branch has data today — the sorted equality below is

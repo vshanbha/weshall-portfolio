@@ -33,7 +33,10 @@ Full reference: the `astro-specialist` skill's technical standards, held in the 
 ## Conventions
 
 - **Language:** Use British and Indian English (e.g., 'Modelling', 'Analysed', 'Harmonise') in all user-facing content. Avoid American English spellings.
-- **Dates:** British order, never the US `Dec 17, 2026`. Take the BCP-47 tag from `intlDateTags` (`src/i18n/config.ts`), never a raw locale string, and pin `timeZone: 'UTC'` — content dates are UTC midnight. Permitted renderings: `17 Dec 2026` (skill cards), `17 December 2026` (blog, `formatDate`, English) and `17. Dezember 2026` (the same in German), German skill cards `17. Dez. 2026` — never `de-DE` medium's numeric `17.12.2026`.
+- **Dates:** British order. Take the BCP-47 tag from `intlDateTags` (`src/i18n/config.ts`), never a raw locale string, and pin `timeZone: 'UTC'` — content dates are UTC midnight. Permitted renderings:
+  - `17 Dec 2026` — English skill cards; German skill cards `17. Dez. 2026` (both `month: 'short'`).
+  - `17 December 2026` — the blog via `formatDate` for English content; a `locale: de` article gets `17. Dezember 2026` from the same helper (none exists yet, and an English post on `/de/blog` keeps the English form — the entry-locale rule the skills page follows).
+  - Never: the US `Dec 17, 2026` in any locale, or `de-DE` medium's numeric `17.12.2026`.
 - **Source Attribution:** When referencing external sources, provide direct, clickable links/URLs. Validate links before presenting.
 - **Component Naming:** Follow Velocity patterns — PascalCase for component files, colocated with `.tsx` extension.
 - **Styling:** Use Tailwind CSS v4 utility classes. Do not hardcode colours — use design tokens from `src/styles/tokens/`.
