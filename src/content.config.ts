@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { defaultLocale, locales } from './i18n/config';
+import { relatedArticleSchema } from './lib/related-article';
 
 // Content frontmatter accepts exactly the enabled locales — derived from the
 // single switch in src/i18n/config.ts, never a second copy of the list.
@@ -174,35 +175,8 @@ const skills = defineCollection({
     // prerelease/build suffixes (1.0.0-rc.1, 1.0.0+build) stay out on purpose.
     licence: z.string().default('MIT'),
     publishedAt: z.coerce.date(),
-    /**
-     * Blog article that introduced this skill (add once the article is live).
-     * Two-stage check: the leading slash (never doubled) makes it an internal
-     * path at all — so `''`, `blog/x`, `#anchor` and `//host/…` never reach
-     * the parser — then the WHATWG URL parser against a local base rejects
-     * anything that still escapes to another origin (backslashes, schemes).
-     */
-    relatedArticle: z
-      .string()
-      .regex(
-        /^\/(?!\/)/,
-        'relatedArticle must be an internal path starting with / (not protocol-relative)'
-      )
-      .refine((value) => {
-        try {
-          return new URL(value, 'http://int.test').origin === 'http://int.test';
-        } catch {
-          return false;
-        }
-      }, 'relatedArticle must be an internal path, not an external or protocol-relative URL')
-      .refine(
-        (value) =>
-          [...value].every((char) => {
-            const code = char.codePointAt(0) ?? 0;
-            return code > 0x1f && code !== 0x7f;
-          }),
-        'relatedArticle must not contain control characters'
-      )
-      .optional(),
+    /** Blog article that introduced this skill — three-stage rule in src/lib/related-article.ts. */
+    relatedArticle: relatedArticleSchema.optional(),
     locale: localeEnum.default(defaultLocale),
   }),
 });

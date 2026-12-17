@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 // No '@' alias in playwright.config.ts — use the relative path.
 import { defaultLocale } from '../../src/i18n/config';
 import siteConfig from '../../src/config/site.config';
@@ -40,11 +41,17 @@ test.describe('Pages', () => {
   });
 
   test('skills page loads', async ({ page }) => {
-    // Derived from the collection directory: adding a skill updates this
-    // assertion instead of leaving a stale hardcoded count behind.
-    const expectedSkills = readdirSync('src/content/skills').filter((file) =>
-      file.endsWith('.md')
-    ).length;
+    // Derived from the collection directory the way the page resolves it:
+    // flat .md files whose frontmatter locale matches this page's (absent
+    // locale counts as English per the schema default), so adding a skill —
+    // or a German variant — updates the assertion instead of leaving it stale.
+    const skillsDir = join(process.cwd(), 'src', 'content', 'skills');
+    const expectedSkills = readdirSync(skillsDir)
+      .filter((file) => file.endsWith('.md'))
+      .filter((file) => {
+        const locale = readFileSync(join(skillsDir, file), 'utf8').match(/^locale:\s*(\S+)/m);
+        return !locale || locale[1] === defaultLocale;
+      }).length;
     await page.goto('/skills');
     await expect(page.getByRole('heading', { name: 'AI Agent skills' })).toBeVisible();
     await expect(page.locator('body')).toContainText('ai-attribution-log');

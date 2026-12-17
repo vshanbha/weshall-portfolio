@@ -38,3 +38,4 @@ Full reference: the `astro-specialist` skill's technical standards, held in the 
 - **Styling:** Use Tailwind CSS v4 utility classes. Do not hardcode colours — use design tokens from `src/styles/tokens/`.
 - **TypeScript:** Strict mode (`astro/tsconfigs/strict`). Use the `@/` path alias for imports from `src/`.
 - **Imports:** Use path aliases — `import { Button } from '@/components/ui'` rather than relative paths.
+- **Inline JSON:** Serialise inline `<script type="application/json">` payloads through `escapeInlineJson()` (`src/lib/inline-json.ts`) — never `set:html={JSON.stringify(...)}` directly. The `define:vars` exemption is documented in that file.
