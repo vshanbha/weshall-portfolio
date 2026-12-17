@@ -183,7 +183,10 @@ const skills = defineCollection({
      */
     relatedArticle: z
       .string()
-      .regex(/^\/(?!\/)/, 'relatedArticle must be an internal path (not protocol-relative)')
+      .regex(
+        /^\/(?!\/)/,
+        'relatedArticle must be an internal path starting with / (not protocol-relative)'
+      )
       .refine((value) => {
         try {
           return new URL(value, 'http://int.test').origin === 'http://int.test';
@@ -191,6 +194,14 @@ const skills = defineCollection({
           return false;
         }
       }, 'relatedArticle must be an internal path, not an external or protocol-relative URL')
+      .refine(
+        (value) =>
+          [...value].every((char) => {
+            const code = char.codePointAt(0) ?? 0;
+            return code > 0x1f && code !== 0x7f;
+          }),
+        'relatedArticle must not contain control characters'
+      )
       .optional(),
     locale: localeEnum.default(defaultLocale),
   }),

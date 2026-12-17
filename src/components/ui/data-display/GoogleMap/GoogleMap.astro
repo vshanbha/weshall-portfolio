@@ -10,6 +10,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import siteConfig from '@/config/site.config';
 import { cn } from '@/lib/cn';
+import { escapeInlineJson } from '@/lib/inline-json';
 import { googleMapVariants } from './googleMap.variants';
 
 interface Props extends HTMLAttributes<'div'> {
@@ -191,7 +192,7 @@ const id = `google-map-${Math.random().toString(36).slice(2, 9)}`;
         is:inline
         type="application/json"
         data-google-map-config={id}
-        set:html={mapConfig.replace(/</g, '\\u003c')}
+        set:html={escapeInlineJson(mapConfig)}
       />
     </>
   )}

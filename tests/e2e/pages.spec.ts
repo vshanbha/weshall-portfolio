@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readdirSync } from 'node:fs';
 // No '@' alias in playwright.config.ts — use the relative path.
 import { defaultLocale } from '../../src/i18n/config';
 import siteConfig from '../../src/config/site.config';
@@ -39,15 +40,19 @@ test.describe('Pages', () => {
   });
 
   test('skills page loads', async ({ page }) => {
+    // Derived from the collection directory: adding a skill updates this
+    // assertion instead of leaving a stale hardcoded count behind.
+    const expectedSkills = readdirSync('src/content/skills').filter((file) =>
+      file.endsWith('.md')
+    ).length;
     await page.goto('/skills');
     await expect(page.getByRole('heading', { name: 'AI Agent skills' })).toBeVisible();
     await expect(page.locator('body')).toContainText('ai-attribution-log');
     await expect(page.getByRole('link', { name: /SKILL.md/ }).first()).toBeVisible();
     // One SoftwareSourceCode JSON-LD per published skill
-    // (ai-attribution-log + branding; the count tracks the collection)
     await expect(
       page.locator('script[type="application/ld+json"]').filter({ hasText: 'SoftwareSourceCode' })
-    ).toHaveCount(2);
+    ).toHaveCount(expectedSkills);
   });
 
   test('navigation links work', async ({ page }) => {
