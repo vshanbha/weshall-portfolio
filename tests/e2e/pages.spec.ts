@@ -41,25 +41,40 @@ test.describe('Pages', () => {
   });
 
   test('skills page loads', async ({ page }) => {
-    // Derived from the collection directory the way the page resolves it:
-    // flat .md files whose frontmatter locale matches this page's (absent
-    // locale counts as English per the schema default), so adding a skill —
-    // or a German variant — updates the assertion instead of leaving it stale.
+    // Counts derived from the collection the way each page resolves it: flat
+    // .md files whose frontmatter locale matches (absent locale counts as the
+    // schema default), so adding a skill — or a German variant — updates the
+    // assertion instead of leaving it stale.
     const skillsDir = join(process.cwd(), 'src', 'content', 'skills');
-    const expectedSkills = readdirSync(skillsDir)
-      .filter((file) => file.endsWith('.md'))
-      .filter((file) => {
-        const locale = readFileSync(join(skillsDir, file), 'utf8').match(/^locale:\s*(\S+)/m);
-        return !locale || locale[1] === defaultLocale;
-      }).length;
+    const countFor = (locale: string) =>
+      readdirSync(skillsDir)
+        .filter((file) => file.endsWith('.md'))
+        .filter((file) => {
+          const raw = readFileSync(join(skillsDir, file), 'utf8');
+          const frontmatter = raw.split(/^---\s*$/m)[1] ?? '';
+          const value = frontmatter.match(/^locale:\s*["']?(\S+?)["']?\s*$/m)?.[1];
+          return !value || value === locale;
+        }).length;
+
+    const expectedEnglish = countFor(defaultLocale);
+    // /de/skills renders German entries, or the English fallback the page
+    // shows when the collection has none (index.astro's locale → default).
+    const germanCount = countFor('de');
+    const expectedGerman = germanCount > 0 ? germanCount : expectedEnglish;
+
     await page.goto('/skills');
     await expect(page.getByRole('heading', { name: 'AI Agent skills' })).toBeVisible();
     await expect(page.locator('body')).toContainText('ai-attribution-log');
     await expect(page.getByRole('link', { name: /SKILL.md/ }).first()).toBeVisible();
-    // One SoftwareSourceCode JSON-LD per published skill
+    // One SoftwareSourceCode JSON-LD per rendered skill
     await expect(
       page.locator('script[type="application/ld+json"]').filter({ hasText: 'SoftwareSourceCode' })
-    ).toHaveCount(expectedSkills);
+    ).toHaveCount(expectedEnglish);
+
+    await page.goto('/de/skills');
+    await expect(
+      page.locator('script[type="application/ld+json"]').filter({ hasText: 'SoftwareSourceCode' })
+    ).toHaveCount(expectedGerman);
   });
 
   test('navigation links work', async ({ page }) => {
