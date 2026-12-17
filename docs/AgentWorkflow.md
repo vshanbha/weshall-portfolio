@@ -155,6 +155,7 @@ Before suggesting a task is complete, the agent MUST explicitly review and verif
 - [ ] No TypeScript errors
 - [ ] Components follow Velocity patterns
 - [ ] Astro Technical Standards (Iron Laws) respected (`docs/STANDARDS.md`)
+- [ ] Pre-Commit Best-Practice Pass run on the full diff (`docs/STANDARDS.md`)
 - [ ] Accessibility requirements met (WCAG 2.2 AA)
 - [ ] SEO audit passed (§3 _SEO Audit (Pre-Review)_) — findings fixed or waived before Gate B
 - [ ] Every issue uncovered during the task has a guard at the cheapest automatic layer (see _Regression Guard Rule_ below)
