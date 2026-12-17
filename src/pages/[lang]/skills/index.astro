@@ -4,6 +4,8 @@ import PageLayout from '@/layouts/PageLayout.astro';
 import { useTranslations } from '@/i18n/index';
 import { getCollection, render } from 'astro:content';
 import { defaultLocale, type Locale } from '@/i18n/config';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 export const getStaticPaths = getStaticPathsHelper;
 
@@ -16,6 +18,19 @@ const localized = all.filter((entry) => entry.data.locale === locale);
 const entries = (
   localized.length > 0 ? localized : all.filter((entry) => entry.data.locale === defaultLocale)
 ).sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+
+// A collection entry without its public SKILL.md would ship a 404ing link:
+// fail the build instead (Gate B P2, 2026-12-17).
+const missing = entries.filter(
+  (entry) => !existsSync(join(process.cwd(), 'public', 'skills', entry.id, 'SKILL.md'))
+);
+if (missing.length > 0) {
+  throw new Error(
+    `Missing public/skills/<id>/SKILL.md for collection entries: ${missing
+      .map((entry) => entry.id)
+      .join(', ')}`
+  );
+}
 
 const cards = await Promise.all(
   entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content }))

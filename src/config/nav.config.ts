@@ -5,8 +5,6 @@
  * footer nav, the bare-path redirects, hreflang and the language switcher all
  * come from `src/i18n/routes.ts` via `getNavRoutes()` (Gate B review,
  * 2026-12-17). Kept only so this file stops misleading anyone: edit routes.ts.
- *
- * Astro handles routing via the filesystem — this only controls nav menus.
  */
 
 export interface NavItem {

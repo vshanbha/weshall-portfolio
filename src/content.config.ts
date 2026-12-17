@@ -159,10 +159,12 @@ const philosophy = defineCollection({
 // publish. The raw SKILL.md for each skill is served from
 // public/skills/<slug>/SKILL.md (the branding precedent); this collection is
 // the listing page over those files, so a new skill is one folder drop: drop
-// the SKILL.md into public/skills/<slug>/ and a matching entry here. The page
-// derives the raw URL from the entry id, so there is no URL to keep in sync.
+// the SKILL.md into public/skills/<slug>/ and a matching FLAT entry here (no
+// subfolders — the page derives the raw URL from the entry id and fails the
+// build if that public file is missing, so there is no URL to keep in sync).
+// `version` is required and must be semver; there is no default.
 const skills = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/skills' }),
+  loader: glob({ pattern: '*.md', base: './src/content/skills' }),
   schema: z.object({
     name: z.string().max(60),
     description: z.string().max(200),
@@ -170,7 +172,10 @@ const skills = defineCollection({
     licence: z.string().default('MIT'),
     publishedAt: z.coerce.date(),
     /** Blog article that introduced this skill (add once the article is live). */
-    relatedArticle: z.string().startsWith('/').optional(),
+    relatedArticle: z
+      .string()
+      .regex(/^\/(?!\/)/, 'relatedArticle must be an internal path, not protocol-relative')
+      .optional(),
     locale: localeEnum.default(defaultLocale),
   }),
 });
