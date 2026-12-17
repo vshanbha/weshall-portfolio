@@ -52,7 +52,7 @@ The rules are ordered by when they bite:
 
 4. **Remove Ambiguity**: Concrete tasks always crowd out fuzzy ones. The AI is great at scheduling concrete tasks, building tests, running iterative improvement loops, and taking shortcuts at solving the fuzzy, ambiguous tasks. It will even give you an impression that it has solved those. Reality is, again, we need to be the Bruce Banner version solving the hard questions on paper before we let the Hulk version smash (I mean build).
 
-## Mid-delivery Measurements and Validation
+## Mid-Delivery Measurements and Validation
 
 5. **No Test Data without Right or Wrong labels** - I let the AI create synthetic test data. That was great. However, a side effect of not doing the day one tasks properly is that the AI didn't bother with labelling the test data files with metadata that could be used to judge the quality of the output. The synthetic data didn't have any labelling called "Expected output". The other way I would put it in layperson terms is Garbage In - Garbage Out.
 
