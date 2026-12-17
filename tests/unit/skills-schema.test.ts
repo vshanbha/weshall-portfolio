@@ -6,12 +6,16 @@ describe('relatedArticle schema (skills collection)', () => {
   // changing the origin, so the documented policy lets them through.
   const c1NelPath = '/a' + String.fromCharCode(0x85) + 'b';
 
-  it.each(['/blog/post-1', '/en/blog/post-1/', '/skills#usage', '/', c1NelPath])(
+  it.each(['/blog/post-1', '/en/blog/post-1/', '/skills#usage', '/'])(
     'accepts the internal path %s',
     (value) => {
       expect(relatedArticleSchema.safeParse(value).success).toBe(true);
     }
   );
+
+  it('accepts a C1 control (U+0085 NEL): percent-encoded by the parser, not an escape', () => {
+    expect(relatedArticleSchema.safeParse(c1NelPath).success).toBe(true);
+  });
 
   it.each([
     ['', 'empty string'],

@@ -46,15 +46,18 @@ test.describe('Pages', () => {
     // schema default), so adding a skill — or a German variant — updates the
     // assertion instead of leaving it stale.
     const skillsDir = join(process.cwd(), 'src', 'content', 'skills');
-    const countFor = (locale: string) =>
-      readdirSync(skillsDir)
-        .filter((file) => file.endsWith('.md'))
-        .filter((file) => {
-          const raw = readFileSync(join(skillsDir, file), 'utf8');
-          const frontmatter = raw.split(/^---\s*$/m)[1] ?? '';
-          const value = frontmatter.match(/^locale:\s*["']?(\S+?)["']?\s*$/m)?.[1];
-          return !value || value === locale;
-        }).length;
+    // Parse each entry's frontmatter locale once (absent → schema default),
+    // mirroring the page's locale filter for every locale, dotfiles excluded
+    // because the `*.md` glob loader skips them too.
+    const skillLocales = readdirSync(skillsDir)
+      .filter((file) => file.endsWith('.md') && !file.startsWith('.'))
+      .map((file) => {
+        const raw = readFileSync(join(skillsDir, file), 'utf8');
+        const frontmatter = raw.split(/^---\s*$/m)[1] ?? '';
+        const value = frontmatter.match(/^locale:\s*["']?(\S+?)["']?\s*$/m)?.[1];
+        return value ?? defaultLocale;
+      });
+    const countFor = (locale: string) => skillLocales.filter((entry) => entry === locale).length;
 
     const expectedEnglish = countFor(defaultLocale);
     // /de/skills renders German entries, or the English fallback the page
@@ -72,6 +75,7 @@ test.describe('Pages', () => {
     ).toHaveCount(expectedEnglish);
 
     await page.goto('/de/skills');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
     await expect(
       page.locator('script[type="application/ld+json"]').filter({ hasText: 'SoftwareSourceCode' })
     ).toHaveCount(expectedGerman);
