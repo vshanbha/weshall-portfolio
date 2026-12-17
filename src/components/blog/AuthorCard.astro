@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import photo from '@/assets/photo.jpg';
+import { useTranslations } from '@/i18n/index';
+import type { Locale } from '@/i18n/config';
+
+interface Props {
+  author: string;
+  locale: Locale;
+}
+
+const { author, locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<!-- Author card — photo, one-line bio, link to About. User ruling 2026-12-17:
+     every article carries the author's picture at the bottom. -->
+<div
+  class="mt-12 flex items-start gap-4 rounded-2xl border border-border bg-muted/50 p-6"
+  data-name="author-card"
+>
+  <Image
+    src={photo}
+    alt={author}
+    width={96}
+    height={96}
+    class="h-16 w-16 shrink-0 rounded-full object-cover"
+  />
+  <div class="min-w-0">
+    <p class="font-display font-semibold text-foreground">{author}</p>
+    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{t('blog.authorBio')}</p>
+    <a
+      href={`/${locale}/about/`}
+      class="mt-2 inline-block text-sm font-medium text-brand-600 hover:text-brand-500 dark:text-brand-400 dark:hover:text-brand-300"
+    >
+      {t('blog.authorAboutLink')}
+    </a>
+  </div>
+</div>
