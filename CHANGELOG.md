@@ -46,6 +46,7 @@ The AI Agent skills release. Everything since v0.6.1 ships as one range: the ski
 
 ### Commits
 
+`d927619` - chore: bump version to 0.6.2
 `6fa3566` - docs: align getNavRoutes JSDoc with the real orders and annotate the hidden skills label
 `17db173` - docs: close Gate B findings on the best-practice pass
 `2c39585` - docs: add the Pre-Commit Best-Practice Pass to STANDARDS.md
