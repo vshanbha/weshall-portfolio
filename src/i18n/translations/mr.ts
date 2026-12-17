@@ -14,6 +14,7 @@ export const mr = {
     home: 'मुख्यपृष्ठ',
     about: 'आमच्याबद्दल',
     blog: 'ब्लॉग',
+    skills: 'Skills', // TODO: translate
     philosophy: 'The way we build', // TODO: translate
     services: 'What I do', // TODO: translate
     contact: 'संपर्क',
@@ -511,6 +512,7 @@ export const mr = {
         'प्रत्येक एजंट हार्नेससाठी आम्ही प्रकाशित करणारे ओपन-सोर्स स्किल्स. प्रत्येक स्किल MIT लाइसेंसअंतर्गत सोपी SKILL.md आहे — घ्या, वापरा, बदला.',
     },
     relatedArticle: 'संबंधित लेख',
+    empty: 'अद्याप कोणतीही स्किल प्रकाशित केलेली नाहीत.',
   },
   blog: {
     title: 'ब्लॉग',
@@ -521,6 +523,9 @@ export const mr = {
     englishOnlyNotice: 'Note: the blog is currently published in English only.', // TODO: translate
     relatedPosts: 'संबंधित पोस्ट',
     backToBlog: 'ब्लॉगवर परत जा',
+    authorBio:
+      'सीनियर जावा आर्किटेक्ट, स्टार्टअप CTO आणि क्लाउड व AIइंजिनिअर. वीस वर्षांचा प्रोडक्शन अनुभव, बँकिंगहून AI एजंटपर्यंत.',
+    authorAboutLink: 'माझ्याविषयी अधिक जाणून घ्या',
     subscribe: 'सबस्क्राईब करा',
     subscribeDescription: 'नवीनतम लेख आणि अद्यतने थेट तुमच्या इनबॉक्समध्ये मिळवा.',
     emailPlaceholder: 'तुमचा ईमेल टाका',

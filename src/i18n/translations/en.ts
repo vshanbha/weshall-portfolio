@@ -15,6 +15,7 @@ export const en = {
     home: 'Home',
     about: 'About',
     blog: 'Blog',
+    skills: 'Skills',
     // Label for the philosophy route; never rendered in the navbar today
     // (the route's nav.show is false), but kept valid for the NavConfig type.
     philosophy: 'The way we build',
@@ -529,6 +530,7 @@ export const en = {
         'Skills we publish for any agent harness. Each one is a plain SKILL.md under an MIT licence — take it, run it, change it.',
     },
     relatedArticle: 'Related article',
+    empty: 'No skills published yet.',
   },
 
   // Blog
@@ -542,6 +544,9 @@ export const en = {
     englishOnlyNotice: 'Note: the blog is currently published in English only.',
     relatedPosts: 'Related Posts',
     backToBlog: 'Back to Blog',
+    authorBio:
+      'Senior Java architect, startup CTO and cloud and AI engineer. Twenty years of shipping production systems, from banking to AI agents.',
+    authorAboutLink: 'More about me',
     subscribe: 'Subscribe',
     subscribeDescription: 'Get the latest articles and updates delivered to your inbox.',
     emailPlaceholder: 'Enter your email',

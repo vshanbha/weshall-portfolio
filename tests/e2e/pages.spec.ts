@@ -43,6 +43,7 @@ test.describe('Pages', () => {
     const links = [
       { href: '/en/', label: 'We Shall Build' },
       { href: '/en/blog/', label: 'Blog' },
+      { href: '/en/skills/', label: 'Skills' },
       { href: '/en/services/', label: 'What I do' },
       { href: '/en/about/', label: 'About' },
       { href: '/en/contact/', label: 'Contact' },
@@ -75,6 +76,7 @@ test.describe('Root-Level Redirects', () => {
     '/about',
     '/contact',
     '/services',
+    '/skills',
     '/blog',
     '/impressum',
     '/datenschutz',

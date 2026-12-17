@@ -4,7 +4,6 @@ description: Keeps a project's AI session log and disclosure up to date from the
 version: 1.0.0
 licence: MIT
 publishedAt: 2026-12-17
-rawUrl: /skills/ai-attribution-log/SKILL.md
 locale: en
 ---
 

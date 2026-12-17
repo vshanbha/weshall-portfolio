@@ -4,7 +4,6 @@ description: Define, refine or extend a brand identity — purpose, values, pers
 version: 1.0.0
 licence: MIT
 publishedAt: 2026-11-19
-rawUrl: /skills/branding/SKILL.md
 locale: en
 ---
 

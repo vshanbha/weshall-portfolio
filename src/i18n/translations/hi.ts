@@ -14,6 +14,7 @@ export const hi = {
     home: 'होम',
     about: 'हमारे बारे में',
     blog: 'ब्लॉग',
+    skills: 'Skills', // TODO: translate
     philosophy: 'The way we build', // TODO: translate
     services: 'What I do', // TODO: translate
     contact: 'संपर्क',
@@ -506,6 +507,7 @@ export const hi = {
         'हर एजेंट हार्नेस के लिए हमारे ओपन-सोर्स स्किल। हर स्किल MIT लाइसेंस के तहत एक सादा SKILL.md है — लीजिए, चलाइए, बदलिए।',
     },
     relatedArticle: 'संबंधित लेख',
+    empty: 'अभी तक कोई स्किल प्रकाशित नहीं है.',
   },
   blog: {
     title: 'ब्लॉग',
@@ -516,6 +518,9 @@ export const hi = {
     englishOnlyNotice: 'Note: the blog is currently published in English only.', // TODO: translate
     relatedPosts: 'संबंधित पोस्ट',
     backToBlog: 'ब्लॉग पर वापस जाएं',
+    authorBio:
+      'सीनियर जावा आर्किटेक्ट, स्टार्टअप CTO और क्लाउड तथा AI इंजीनियर। बीस वर्षों का प्रोडक्शन अनुभव, बैंकिंग से AI एजेंटों तक।',
+    authorAboutLink: 'मेरे बारे में और जानें',
     subscribe: 'सब्सक्राइब करें',
     subscribeDescription: 'नवीनतम लेख और अपडेट सीधे अपने इनबॉक्स में प्राप्त करें।',
     emailPlaceholder: 'अपना ईमेल दर्ज करें',

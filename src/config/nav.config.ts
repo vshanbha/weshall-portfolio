@@ -1,7 +1,11 @@
 /**
  * Navigation Configuration
  *
- * Defines which pages appear in the site navigation and their display order.
+ * DEAD CONFIG — nothing imports `navItems`/`getNavItems`. The live header and
+ * footer nav, the bare-path redirects, hreflang and the language switcher all
+ * come from `src/i18n/routes.ts` via `getNavRoutes()` (Gate B review,
+ * 2026-12-17). Kept only so this file stops misleading anyone: edit routes.ts.
+ *
  * Astro handles routing via the filesystem — this only controls nav menus.
  */
 

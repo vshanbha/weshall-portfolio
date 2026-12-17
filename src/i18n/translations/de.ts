@@ -18,6 +18,7 @@ export const de = {
     home: 'Startseite',
     about: 'Über mich',
     blog: 'Blog',
+    skills: 'Skills',
     philosophy: 'So bauen wir',
     services: 'Was ich mache',
     contact: 'Kontakt',
@@ -517,6 +518,7 @@ export const de = {
         'Skills, die wir für jeden Agent-Harness veröffentlichen. Jedes ist eine schlichte SKILL.md unter MIT-Lizenz — nehmen Sie es, benutzen Sie es, ändern Sie es.',
     },
     relatedArticle: 'Zugehöriger Beitrag',
+    empty: 'Noch keine Skills veröffentlicht.',
   },
   blog: {
     title: 'Erkenntnisse und Engineering-Philosophie',
@@ -528,6 +530,9 @@ export const de = {
     englishOnlyNotice: 'Hinweis: Der Blog ist bis auf Weiteres nur auf Englisch.',
     relatedPosts: 'Verwandte Beiträge',
     backToBlog: 'Zurück zum Blog',
+    authorBio:
+      'Senior-Java-Architect, Startup-CTO und Cloud- und AI-Ingenieur. Zwanzig Jahre Produktionssysteme, von Banking bis AI-Agenten.',
+    authorAboutLink: 'Mehr über mich',
     subscribe: 'Abonnieren',
     subscribeDescription: 'Erhalten Sie die neuesten Artikel und Updates direkt in Ihr Postfach.',
     emailPlaceholder: 'Geben Sie Ihre E-Mail-Adresse ein',
