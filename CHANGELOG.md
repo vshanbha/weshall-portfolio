@@ -1,5 +1,123 @@
 # Changelog
 
+## [v0.6.2] - 2026-12-17
+
+The AI Agent skills release. Everything since v0.6.1 ships as one range: the skills collection and listing pages with their raw `SKILL.md` files, an author card under every article, a title-case pass over the published headings, the Wispr Flow and Hex test-drive articles with their data graphics, the brand-identity export, and the Gate B hardening rounds behind the JSON-LD, date and locale work. The skills page then left the menus on a personal-site ruling, staying discoverable through `llms.txt`, the sitemap and a footer link.
+
+### Features
+
+- AI Agent skills page: a `skills` content collection rendered at `/en/skills` and `/de/skills` with OG cards, skills JSON-LD, a build-time guard that every entry's raw `SKILL.md` exists under `public/skills/`, an MIT licence carve-out for the published skills, and the ai-attribution-log skill itself ([`fa394bb`](https://github.com/vshanbha/weshall-portfolio/commit/fa394bb), [`b9151db`](https://github.com/vshanbha/weshall-portfolio/commit/b9151db), [`372a217`](https://github.com/vshanbha/weshall-portfolio/commit/372a217), [`7554da6`](https://github.com/vshanbha/weshall-portfolio/commit/7554da6))
+- The skills page leaves the navbar and the footer nav on the personal-site ruling of 2026-12-17, kept discoverable by a new `llms.txt` Key-pages entry and an Agent-skills link in the footer's transparency row ([`9c8346f`](https://github.com/vshanbha/weshall-portfolio/commit/9c8346f))
+- Author card under every article: photo, one-line bio and an About link (user ruling 2026-12-17) ([`4cd8685`](https://github.com/vshanbha/weshall-portfolio/commit/4cd8685))
+- Wide article tables render as labelled cards on mobile ([`608eefd`](https://github.com/vshanbha/weshall-portfolio/commit/608eefd))
+- The Let's talk CTA moves from Calendly to the cal.com conversation link ([`4950575`](https://github.com/vshanbha/weshall-portfolio/commit/4950575))
+- The PowerMarket testimonial gains its approved photo and logomark ([`671916a`](https://github.com/vshanbha/weshall-portfolio/commit/671916a))
+
+### Bug Fixes
+
+- JSON-LD and inline-script hardening: escaping for every inline JSON script, exact JSON-LD counts, the `relatedArticle` schema with unit coverage, and the skills JSON-LD ([`2f9d67d`](https://github.com/vshanbha/weshall-portfolio/commit/2f9d67d), [`f05244e`](https://github.com/vshanbha/weshall-portfolio/commit/f05244e), [`75720d0`](https://github.com/vshanbha/weshall-portfolio/commit/75720d0), [`b92571f`](https://github.com/vshanbha/weshall-portfolio/commit/b92571f), [`b4394b5`](https://github.com/vshanbha/weshall-portfolio/commit/b4394b5))
+- Site-wide date rendering: `en-GB`/`de-DE` Intl tags, a UTC-pinned `formatDate`, `<time datetime>` in cards and the per-locale formatter backstops ([`a9c15e1`](https://github.com/vshanbha/weshall-portfolio/commit/a9c15e1), [`17249b1`](https://github.com/vshanbha/weshall-portfolio/commit/17249b1), [`919ce11`](https://github.com/vshanbha/weshall-portfolio/commit/919ce11), [`7f2b915`](https://github.com/vshanbha/weshall-portfolio/commit/7f2b915), [`f8d1d49`](https://github.com/vshanbha/weshall-portfolio/commit/f8d1d49), [`e989f31`](https://github.com/vshanbha/weshall-portfolio/commit/e989f31))
+- Multi-row and colspan table headers handled by the article table plugin; the header rowspan sweep hardened ([`daf9d45`](https://github.com/vshanbha/weshall-portfolio/commit/daf9d45), [`d8c8c32`](https://github.com/vshanbha/weshall-portfolio/commit/d8c8c32), [`caab4d2`](https://github.com/vshanbha/weshall-portfolio/commit/caab4d2))
+- Accessibility: lighter brand token on inverted footers, darker light-theme wordmark, pinned table roles on mobile cards, and guarded, named client-mark links ([`49ead2b`](https://github.com/vshanbha/weshall-portfolio/commit/49ead2b), [`2efd7aa`](https://github.com/vshanbha/weshall-portfolio/commit/2efd7aa), [`021dc6a`](https://github.com/vshanbha/weshall-portfolio/commit/021dc6a), [`7e36399`](https://github.com/vshanbha/weshall-portfolio/commit/7e36399), [`eaf6ddc`](https://github.com/vshanbha/weshall-portfolio/commit/eaf6ddc), [`c95136f`](https://github.com/vshanbha/weshall-portfolio/commit/c95136f))
+- Word counting and reading time hardened across cards and article pages, with guards, a Node-range test and the export-shaped prose checks ([`8dc20ff`](https://github.com/vshanbha/weshall-portfolio/commit/8dc20ff), [`23b7d03`](https://github.com/vshanbha/weshall-portfolio/commit/23b7d03), [`e87ff71`](https://github.com/vshanbha/weshall-portfolio/commit/e87ff71), [`7c33b0b`](https://github.com/vshanbha/weshall-portfolio/commit/7c33b0b), [`b078f18`](https://github.com/vshanbha/weshall-portfolio/commit/b078f18), [`8bc8beb`](https://github.com/vshanbha/weshall-portfolio/commit/8bc8beb), [`c246675`](https://github.com/vshanbha/weshall-portfolio/commit/c246675), [`afcba3b`](https://github.com/vshanbha/weshall-portfolio/commit/afcba3b))
+- Contact CTA e2e assertions bound to `siteConfig.bookingUrl` instead of a pinned href ([`194e1db`](https://github.com/vshanbha/weshall-portfolio/commit/194e1db), [`26c021d`](https://github.com/vshanbha/weshall-portfolio/commit/26c021d), [`6161c35`](https://github.com/vshanbha/weshall-portfolio/commit/6161c35))
+- Dependency hygiene: the Astro bump and a pin on the Linux compiler binding ([`cd35bd3`](https://github.com/vshanbha/weshall-portfolio/commit/cd35bd3), [`8d74391`](https://github.com/vshanbha/weshall-portfolio/commit/8d74391))
+
+### Content
+
+- Title case for published article headings: 32 headings across 7 articles, with the pass shipped in `scripts/titlecase.mjs` and the rule documented in `AGENTS.md` ([`0ddee22`](https://github.com/vshanbha/weshall-portfolio/commit/0ddee22), [`80f717d`](https://github.com/vshanbha/weshall-portfolio/commit/80f717d))
+- The Wispr Flow alternatives shortlist and the Hex test drive published, with four sourced data graphics, hero images and the GLM model-choice section ([`ad83cbe`](https://github.com/vshanbha/weshall-portfolio/commit/ad83cbe), [`f0aa3ec`](https://github.com/vshanbha/weshall-portfolio/commit/f0aa3ec), [`edc5851`](https://github.com/vshanbha/weshall-portfolio/commit/edc5851), [`689ea0b`](https://github.com/vshanbha/weshall-portfolio/commit/689ea0b), [`5da8472`](https://github.com/vshanbha/weshall-portfolio/commit/5da8472), [`7f24797`](https://github.com/vshanbha/weshall-portfolio/commit/7f24797))
+- The brand-identity article and the public branding skill exported into the repository ([`1b48f7e`](https://github.com/vshanbha/weshall-portfolio/commit/1b48f7e), [`ebbbe36`](https://github.com/vshanbha/weshall-portfolio/commit/ebbbe36))
+- Article copy aligned, frontmatter exported, same-site links cleaned and the starting model named ([`d07f119`](https://github.com/vshanbha/weshall-portfolio/commit/d07f119), [`4f052ab`](https://github.com/vshanbha/weshall-portfolio/commit/4f052ab), [`aede69f`](https://github.com/vshanbha/weshall-portfolio/commit/aede69f), [`d9147d7`](https://github.com/vshanbha/weshall-portfolio/commit/d9147d7), [`8fd78e2`](https://github.com/vshanbha/weshall-portfolio/commit/8fd78e2))
+
+### Tests
+
+- WCAG 2.2 AA scans extended to `/en/skills`, `/de/skills` and the agentic-sprint article ([`60ab37b`](https://github.com/vshanbha/weshall-portfolio/commit/60ab37b), [`e4f4ee0`](https://github.com/vshanbha/weshall-portfolio/commit/e4f4ee0))
+
+### Docs
+
+- The Pre-Commit Best-Practice Pass added to `STANDARDS.md` with a pointer in the Definition of Done ([`2c39585`](https://github.com/vshanbha/weshall-portfolio/commit/2c39585), [`17db173`](https://github.com/vshanbha/weshall-portfolio/commit/17db173))
+- Gate B review guidance synced with the pinned reviewer model ([`042d19e`](https://github.com/vshanbha/weshall-portfolio/commit/042d19e), [`99b6b8c`](https://github.com/vshanbha/weshall-portfolio/commit/99b6b8c))
+- Release-pass nits: the `getNavRoutes` JSDoc orders corrected and the hidden skills label annotated ([`6fa3566`](https://github.com/vshanbha/weshall-portfolio/commit/6fa3566))
+
+### Chores
+
+- Core-dump ignore patterns anchored to the repository root ([`f61ad1d`](https://github.com/vshanbha/weshall-portfolio/commit/f61ad1d), [`c3f505b`](https://github.com/vshanbha/weshall-portfolio/commit/c3f505b))
+
+### Commits
+
+`6fa3566` - docs: align getNavRoutes JSDoc with the real orders and annotate the hidden skills label
+`17db173` - docs: close Gate B findings on the best-practice pass
+`2c39585` - docs: add the Pre-Commit Best-Practice Pass to STANDARDS.md
+`9c8346f` - nav: drop skills from the menus, keep it agent-discoverable (user ruling 2026-12-17)
+`4cd8685` - Author card at the bottom of every article: photo, one-line bio, About link (user ruling 2026-12-17)
+`e989f31` - Gate B round 18: name the loader's real parser (yaml timestamp tag), anchor the BOM strip to byte 0, stop over-stating loader parity
+`f8d1d49` - Gate B round 17: null-safe yaml parse, loader-true BOM strip, blog long-form claim downgraded to what the code does
+`7f2b915` - Gate B round 16: parse frontmatter with yaml (kills the caveat list), per-locale name uniqueness, formatDate long-form backstop, Dates rule as nested list
+`919ce11` - Gate B round 15: unique-name guard, T-form timestamp parse, exactness rationale in date backstop, German long form in STANDARDS
+`17249b1` - Gate B round 14: explicit day/month/year formatter (de-DE really renders 17. Dez. 2026), UTC-pinned typed formatDate, intlDateTags backstop test, name-paired date assertions
+`a9c15e1` - Gate B round 13: shared intlDateTags map, <time datetime> in cards, British-date rule in STANDARDS, site-wide en-GB formatDate, datetime-checked test
+`a563dbd` - Gate B round 12: bidirectional language contract assertions, en-GB/de-DE dates, JSON-LD read via DOM (Playwright text engine skips scripts)
+`115884e` - Gate B round 11: per-entry date format, pin card lang and JSON-LD inLanguage assertions
+`58453dd` - Gate B round 10: anchored frontmatter match with documented limitation, collapsed comments, mark skill card language for WCAG 3.1.2
+`20480dc` - Gate B round 9: correct locale-default semantics for every locale, single parse pass, German lang assertion, self-documenting C1 test
+`b9ddc25` - Gate B round 8: frontmatter-scoped locale count for en and de, pin C1 and tab-stripping decisions in the schema tests
+`b4394b5` - Gate B round 7: correct sanitiser docs, extract testable relatedArticle schema with unit coverage, locale-aware JSON-LD count, policy line in STANDARDS.md
+`b92571f` - Gate B round 6: shared escapeInlineJson helper with policy note, fs-derived JSON-LD count, control-character rejection, sharper relatedArticle message
+`75720d0` - Gate B round 5: close protocol-relative edge, correct guard comment, exact JSON-LD count, normalised licence match, escape all inline JSON scripts
+`f05244e` - Gate B round 4: fix P0 guard path (cwd-anchored, proven by build), two-stage relatedArticle check, JSON-LD hardening, velocity metadata, tool and doc nits
+`2f9d67d` - Gate B round 3: skills JSON-LD, anchored build guards, URL-parser relatedArticle check, skills page test, hardened title-case mirror, drop dead nav.config
+`80f717d` - Title case round 2: cover .mdx articles, fix compound words, ship the pass in scripts/ and document the rule in AGENTS.md
+`0ddee22` - Title case for published article headings: 32 headings across 7 articles (factory tools/titlecase pass)
+`7554da6` - Gate B follow-ups: internal-path check for relatedArticle, build-time SKILL.md existence check, flat skills glob, dead-config wording
+`372a217` - Fix Gate B nits: wire skills into routes.ts (nav, bare redirect, hreflang, switcher), derive raw SKILL.md URL, render skill bodies, aria labels and empty state
+`60ab37b` - Test: scan /en/skills and /de/skills for WCAG 2.2 AA
+`b9151db` - Add AI Agent skills page: skills collection, listing, nav entry, i18n and OG cards
+`fa394bb` - License: MIT carve-out for published skills, publish ai-attribution-log SKILL.md
+`4f052ab` - content: name starting model and clean same-site links
+`d8c8c32` - fix: harden header rowspan sweep and body colspan labels
+`d07f119` - content: align article copy and export frontmatter
+`daf9d45` - refactor: handle multi-row and colspan table headers
+`49ead2b` - fix(a11y): use lighter brand token on inverted footers, lock contrast
+`2efd7aa` - fix(a11y): darken light-theme brand wordmark for WCAG contrast
+`caab4d2` - refactor: extract table plugin and cover mobile scorecards with axe
+`aede69f` - content: anchor the slow-model bullet to the initial setup
+`d9147d7` - content: drop stale default label from Hex test drive
+`021dc6a` - fix(a11y): pin table roles on mobile cards
+`608eefd` - feat(content): render wide article tables as labelled cards on mobile
+`8fd78e2` - content: close copy nits in the two exported articles
+`7f24797` - Set hero graphics and feature the Tech-Selection Report
+`5da8472` - Add four sourced data graphics to the two exported articles
+`689ea0b` - Explain the GLM model choice in the exported Hex test drive
+`edc5851` - Mark Hex hotkey as a tested check in the exported article
+`f0aa3ec` - Add Hex test drive article; add SEO title for Wispr shortlist
+`ad83cbe` - Add Wispr Flow alternatives shortlist to articles and llms.txt
+`6161c35` - fix(tests): rename the config guard to .test.ts, tighten the CTA count assertion and guard locale booking URLs
+`26c021d` - fix(contact): default-import siteConfig in the e2e spec, harden the CTA locator and add a config guard test
+`194e1db` - fix(contact): bind the CTA e2e assertion to siteConfig.bookingUrl instead of a pinned Calendly href
+`4950575` - booking: move the Let's talk CTA from Calendly to cal.com conversation link
+`8d74391` - fix(deps): pin @astrojs/compiler-binding-linux-x64-gnu to 0.4.1
+`e4f4ee0` - test(a11y): scan agents-for-non-coding-work article in WCAG suite
+`eaf6ddc` - fix(home): restore the mark guard and cover both a11y regressions
+`7e36399` - fix(home): guard client-mark links and name them for screen readers
+`c95136f` - fix(home): link client logos to their company websites
+`671916a` - feat(home): PowerMarket testimonial gains Abhinav's approved photo and logomark
+`c3f505b` - fix: anchor crash-dump ignore patterns to the repo root
+`f61ad1d` - chore: ignore core dumps in repo root
+`042d19e` - docs: sync Gate B review guidance with pinned reviewer model
+`99b6b8c` - chore: use qwen3.8-flash as the Gate B review agent
+`c246675` - test: restore the .nvmrc guard and cover every counter importer (refs #52)
+`8bc8beb` - fix: keep export-shaped prose and reject mixed fences (refs #52)
+`b078f18` - fix: harden word counting and require wordCount (refs #52)
+`afcba3b` - test: check Node ranges with real semver (refs #52)
+`7c33b0b` - fix: remove reading-time fallbacks and close guard gaps
+`e87ff71` - fix: close word-count guard gaps from Gate B review
+`23b7d03` - fix: restore Node floor and harden word counting with guards
+`8dc20ff` - fix: share word counting across cards and article pages
+`ebbbe36` - content: clear review findings on the brand-identity export
+`1b48f7e` - content: export brand-identity article and public branding skill
+`cd35bd3` - chore(deps): bump astro
+
 ## [v0.6.1] - 2026-11-29
 
 A branding-led release. The 2026-11-29 rulings land in `package.json`, the README and `llms.txt`, which is rewritten in the founder's own first-person voice with a Client work section of four selected engagements and seven curated articles. Testimonials gain their client-approved avatars and logomarks, the private vault's name is scrubbed from current files, the OG card and its fixtures are fixed, and the preview-server lifecycle is documented end to end.
