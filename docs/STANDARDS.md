@@ -32,7 +32,7 @@ Full reference: the `astro-specialist` skill's technical standards, held in the 
 
 ## Conventions
 
-- **Language:** Use British and Indian English (e.g., 'Modelling', 'Analysed', 'Harmonise') in all user-facing content. Avoid American English spellings.
+- **Language:** Use British and Indian English (e.g., 'Modelling', 'Analysed', 'Harmonise') in all user-facing content. Avoid American English spellings. **Dates** follow the same rule through the shared `intlDateTags` map in `src/i18n/config.ts`: English renders `17 Dec 2026`, never the US `Dec 17, 2026` — never pass a raw locale tag like `en-US` to a formatter.
 - **Source Attribution:** When referencing external sources, provide direct, clickable links/URLs. Validate links before presenting.
 - **Component Naming:** Follow Velocity patterns — PascalCase for component files, colocated with `.tsx` extension.
 - **Styling:** Use Tailwind CSS v4 utility classes. Do not hardcode colours — use design tokens from `src/styles/tokens/`.

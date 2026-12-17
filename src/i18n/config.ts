@@ -25,6 +25,18 @@ export const localeFlags: Record<Locale, string> = {
 };
 
 /**
+ * BCP-47 tags for `Intl.DateTimeFormat` per locale — the single source for
+ * date rendering (docs/STANDARDS.md, Language rule: en renders British
+ * "17 Dec 2026", never the US "Dec 17, 2026"). Note SEO.astro's `en_GB`
+ * map is a different thing: Open Graph wants underscore `language_TERRITORY`,
+ * Intl wants this hyphenated tag.
+ */
+export const intlDateTags: Record<Locale, string> = {
+  en: 'en-GB',
+  de: 'de-DE',
+};
+
+/**
  * Check if a string is a valid locale
  */
 export function isValidLocale(locale: string): locale is Locale {

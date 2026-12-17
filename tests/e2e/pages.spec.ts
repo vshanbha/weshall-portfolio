@@ -2,16 +2,19 @@ import { test, expect } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 // No '@' alias in playwright.config.ts — use the relative path.
-import { defaultLocale } from '../../src/i18n/config';
+import { defaultLocale, intlDateTags, type Locale } from '../../src/i18n/config';
 import siteConfig from '../../src/config/site.config';
 
-// British English dates (docs/STANDARDS.md): en renders "17 Dec 2026"
-// (en-GB), de "17. Dez. 2026" — mirrors SEO.astro's en → en_GB mapping.
-const dateTags: Record<string, string> = { en: 'en-GB', de: 'de-DE' };
+// Expected rendered-date shapes per the shared intlDateTags tags (British
+// English rule, docs/STANDARDS.md): "17 Dec 2026" / "17. Dez. 2026".
 const dateShapes: Record<string, RegExp> = {
   'en-GB': /^\d{1,2} [A-Z][a-z]{2} \d{4}$/,
   'de-DE': /^\d{1,2}\. \S+ \d{4}$/,
 };
+// Intl can emit NBSP/NNBSP as date separators depending on the ICU build;
+// normalise before comparing shapes.
+const normaliseDate = (text: string) =>
+  text.split(String.fromCharCode(0x00a0)).join(' ').split(String.fromCharCode(0x202f)).join(' ');
 
 test.describe('Pages', () => {
   test('home page loads with correct branding', async ({ page }) => {
@@ -57,30 +60,44 @@ test.describe('Pages', () => {
     // `locale: de # note` comment or a BOM would diverge from the loader —
     // acceptable for a two-value, enum-validated collection.
     const skillsDir = join(process.cwd(), 'src', 'content', 'skills');
-    const skillLocales = readdirSync(skillsDir)
+    const skillEntries = readdirSync(skillsDir)
       .filter((file) => file.endsWith('.md') && !file.startsWith('.'))
       .map((file) => {
         const raw = readFileSync(join(skillsDir, file), 'utf8');
         const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
-        const value = frontmatter.match(/^locale:\s*["']?(\S+?)["']?\s*$/m)?.[1];
-        return value ?? defaultLocale;
+        const locale = frontmatter.match(/^locale:\s*["']?(\S+?)["']?\s*$/m)?.[1];
+        const publishedAt = frontmatter.match(
+          /^publishedAt:\s*["']?(\d{4}-\d{2}-\d{2})["']?\s*$/m
+        )?.[1];
+        return { locale: locale ?? defaultLocale, publishedAt: publishedAt ?? '' };
       });
 
-    const englishEntries = skillLocales.filter((locale) => locale === defaultLocale);
-    const germanEntries = skillLocales.filter((locale) => locale === 'de');
+    const englishEntries = skillEntries.filter((entry) => entry.locale === defaultLocale);
+    const germanEntries = skillEntries.filter((entry) => entry.locale === 'de');
     // /skills always renders English entries; /de/skills renders German ones
     // or falls back to English when the collection has none (index.astro).
+    // Only the fallback branch has data today — the sorted equality below is
+    // what catches a hardcoded `lang="en"` once a `de` entry exists.
     const expectedEnglish = englishEntries;
     const expectedGerman = germanEntries.length > 0 ? germanEntries : englishEntries;
 
+    // The date lives in a <time datetime> element, so the assertion reads the
+    // ISO attribute instead of parsing prose, and nothing depends on how a
+    // text engine treats <script> tags or middle dots.
     const readCards = () =>
       page.locator('main ul > li[lang]').evaluateAll((elements) =>
         elements.map((el) => {
-          const meta = el.querySelector('p.text-sm')?.textContent ?? '';
-          const parts = meta.split('·').map((part) => part.trim());
-          return { lang: el.getAttribute('lang') ?? '', date: parts[parts.length - 1] ?? '' };
+          const time = el.querySelector('time');
+          return {
+            lang: el.getAttribute('lang') ?? '',
+            datetime: time?.getAttribute('datetime') ?? '',
+            date: (time?.textContent ?? '').trim(),
+          };
         })
       );
+    // JSON-LD read through the DOM for the same reason. The count assertions
+    // are plain expects on purpose: the page is static and zero-JS, so the
+    // DOM is settled by the time goto resolves (no retry loop needed).
     const readSkillJsonLd = () =>
       page.evaluate(() =>
         Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
@@ -91,18 +108,22 @@ test.describe('Pages', () => {
 
     // Card lang and JSON-LD inLanguage must agree entry-for-entry and match
     // what the page resolved (German entries, or the default-locale
-    // fallback), in both directions — so a hardcoded `en` on a page that
-    // resolved German entries fails, and JSON-LD drifting from the DOM fails.
-    // Each date follows its card's own language, not the page's (WCAG 3.1.2).
-    // Note: the JSON-LD is read through page.evaluate, not hasText —
-    // Playwright's text engine skips <script> elements.
-    const assertLanguageContract = async (expected: string[]) => {
+    // fallback), in both directions; each date follows its card's own
+    // language (WCAG 3.1.2) and must be one of the collection's real
+    // publishedAt dates, not merely a date of the right shape.
+    const assertLanguageContract = async (expected: (typeof skillEntries)[number][]) => {
       const cards = await readCards();
       const inLanguages = (await readSkillJsonLd()).map((schema) => schema.inLanguage ?? '');
-      expect([...cards.map((card) => card.lang)].sort()).toEqual([...expected].sort());
+      expect([...cards.map((card) => card.lang)].sort()).toEqual(
+        [...expected.map((entry) => entry.locale)].sort()
+      );
       expect(inLanguages).toEqual(cards.map((card) => card.lang));
+      const expectedDates = expected.map((entry) => entry.publishedAt);
       for (const card of cards) {
-        expect(card.date).toMatch(dateShapes[dateTags[card.lang] ?? card.lang]);
+        const shape = dateShapes[intlDateTags[card.lang as Locale]];
+        expect(shape, `no date shape registered for "${card.lang}"`).toBeDefined();
+        expect(normaliseDate(card.date)).toMatch(shape!);
+        expect(expectedDates).toContain(card.datetime.slice(0, 10));
       }
     };
 

@@ -2,8 +2,13 @@ import { calculateReadingTime, countWords } from './reading-time';
 
 /**
  * Format a date for display
+ *
+ * British English by default (docs/STANDARDS.md, Language rule): the site
+ * renders "17 December 2026", never the US "December 17, 2026". Callers
+ * passing a locale must take the tag from `intlDateTags`, not a raw
+ * `en`/`en-US` string.
  */
-export function formatDate(date: Date, locale = 'en-US'): string {
+export function formatDate(date: Date, locale = 'en-GB'): string {
   return new Intl.DateTimeFormat(locale, {
     year: 'numeric',
     month: 'long',

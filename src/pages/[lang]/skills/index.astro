@@ -4,7 +4,7 @@ import PageLayout from '@/layouts/PageLayout.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import { useTranslations } from '@/i18n/index';
 import { getCollection, render } from 'astro:content';
-import { defaultLocale, locales, type Locale } from '@/i18n/config';
+import { defaultLocale, intlDateTags, locales, type Locale } from '@/i18n/config';
 import { createSkillSchema } from '@/lib/schema';
 import siteConfig from '@/config/site.config';
 import { existsSync, readdirSync } from 'node:fs';
@@ -64,13 +64,13 @@ const cards = await Promise.all(
 // skill is one folder drop with no URL to keep in sync (Gate B, 2026-12-17).
 const rawUrl = (id: string) => `/skills/${id}/SKILL.md`;
 
-// British English dates (docs/STANDARDS.md): en renders "17 Dec 2026"
-// (en-GB), de "17. Dez. 2026" — mirrors SEO.astro's en → en_GB mapping.
-const dateTags: Record<Locale, string> = { en: 'en-GB', de: 'de-DE' };
+// British English dates via the shared tag map (docs/STANDARDS.md, Language
+// rule): en "17 Dec 2026", de "17. Dez. 2026". One formatter per entry locale
+// so a fallback entry keeps its own language's date.
 const dateFormats = new Map<Locale, Intl.DateTimeFormat>(
   locales.map((l): [Locale, Intl.DateTimeFormat] => [
     l,
-    new Intl.DateTimeFormat(dateTags[l], { dateStyle: 'medium', timeZone: 'UTC' }),
+    new Intl.DateTimeFormat(intlDateTags[l], { dateStyle: 'medium', timeZone: 'UTC' }),
   ])
 );
 ---
@@ -111,7 +111,9 @@ const dateFormats = new Map<Locale, Intl.DateTimeFormat>(
                   <span aria-hidden="true"> · </span>
                   {entry.data.licence}
                   <span aria-hidden="true"> · </span>
-                  {dateFormats.get(entry.data.locale)!.format(entry.data.publishedAt)}
+                  <time datetime={entry.data.publishedAt.toISOString()}>
+                    {dateFormats.get(entry.data.locale)!.format(entry.data.publishedAt)}
+                  </time>
                 </p>
               </div>
               <p class="mt-3 leading-relaxed text-muted-foreground">{entry.data.description}</p>
