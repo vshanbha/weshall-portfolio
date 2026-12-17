@@ -170,20 +170,27 @@ const skills = defineCollection({
     name: z.string().max(60),
     description: z.string().max(200),
     version: z.string().regex(/^\d+\.\d+\.\d+$/, 'version must be numeric X.Y.Z, e.g. 1.0.0'),
+    // numeric X.Y.Z only — the listing prints `v{version}` verbatim, so
+    // prerelease/build suffixes (1.0.0-rc.1, 1.0.0+build) stay out on purpose.
     licence: z.string().default('MIT'),
     publishedAt: z.coerce.date(),
     /**
      * Blog article that introduced this skill (add once the article is live).
-     * Resolved through the WHATWG URL parser against a local base: anything
-     * that escapes to another origin (protocol-relative, backslashes, control
-     * characters) fails the build.
+     * Two-stage check: the leading slash makes it a path at all (so `''`,
+     * `blog/x` and `#anchor` never reach the parser), then the WHATWG URL
+     * parser against a local base rejects anything that escapes to another
+     * origin (protocol-relative, backslashes, control characters, schemes).
      */
     relatedArticle: z
       .string()
-      .refine(
-        (value) => new URL(value, 'http://int.test').origin === 'http://int.test',
-        'relatedArticle must be an internal path, not an external or protocol-relative URL'
-      )
+      .regex(/^\//, 'relatedArticle must be an absolute internal path starting with /')
+      .refine((value) => {
+        try {
+          return new URL(value, 'http://int.test').origin === 'http://int.test';
+        } catch {
+          return false;
+        }
+      }, 'relatedArticle must be an internal path, not an external or protocol-relative URL')
       .optional(),
     locale: localeEnum.default(defaultLocale),
   }),

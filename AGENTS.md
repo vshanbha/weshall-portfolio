@@ -183,7 +183,7 @@ nothing else for the pass to convert:
    to, for, with, against, across, …) and coordinating conjunctions
    (and, but, or, nor, yet, so, for) unless first or last. Phrasal verbs
    follow the list mechanically: "Gives up", "Build on".
-4. Capitalise the first word after a colon, an em dash, an opening
+4. Capitalise the first word after a colon, an em/en dash, an opening
    parenthesis or a full stop: "Slide 3: The Setup", "The Promise (And the
    Fine Print)".
 5. Never touch fully uppercase words (A, EU, MIT), proper nouns and

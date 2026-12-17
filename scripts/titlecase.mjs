@@ -75,7 +75,8 @@ const MINOR = new Set([
   'round',
   'save',
   'vs',
-  // coordinating conjunctions
+  // coordinating conjunctions ('for' qualifies here too and is already listed
+  // with the prepositions above; the Set keeps a single entry)
   'and',
   'but',
   'or',
@@ -224,8 +225,9 @@ for (const file of files) {
   const text = readFileSync(file, 'utf8');
   const lines = text.split('\n');
   // never touch the YAML frontmatter block (a `# note:` comment in it is not
-  // a heading)
-  const fmEnd = text.startsWith('---')
+  // a heading). The opener must be a `---` line followed by a newline, so a
+  // file that merely begins with a horizontal rule is not mistaken for it.
+  const fmEnd = /^---(\r?\n)/.test(text)
     ? lines.findIndex((l, i) => i > 0 && /^---\s*$/.test(l))
     : -1;
   let inFence = false;

@@ -233,6 +233,7 @@ export function createSkillSchema(skill: {
   url: string;
   datePublished: Date;
   license: string;
+  inLanguage: string;
   author: { name: string; url?: string };
 }): WithContext<SoftwareSourceCode> {
   return {
@@ -242,7 +243,13 @@ export function createSkillSchema(skill: {
     description: skill.description,
     url: skill.url,
     datePublished: skill.datePublished.toISOString(),
-    license: skill.license,
+    inLanguage: skill.inLanguage,
+    // Note: schema.org's SoftwareSourceCode carries no softwareVersion (only
+    // SoftwareApplication does), so the version lives on the listing page,
+    // where it renders as `v{version}`.
+    // SPDX URL for the licence the collection ships today; schema.org accepts
+    // a plain string too, so any other value passes through unchanged.
+    license: skill.license === 'MIT' ? 'https://spdx.org/licenses/MIT.html' : skill.license,
     author: {
       '@type': 'Person',
       name: skill.author.name,
