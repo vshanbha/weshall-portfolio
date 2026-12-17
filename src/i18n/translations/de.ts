@@ -166,6 +166,7 @@ export const de = {
     madeWith: 'Erstellt mit',
     maintainedBy: 'Betreut von',
     aiUseInPublishing: 'KI-Einsatz bei der Veröffentlichung',
+    agentSkills: 'KI-Agent-Skills',
     links: {
       documentation: 'Dokumentation',
       github: 'GitHub',

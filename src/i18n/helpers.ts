@@ -280,10 +280,11 @@ export type NavRoute = {
  * const navRoutes = getNavRoutes('en');
  * // → [
  * //   { routeId: 'blog', label: 'nav.blog', order: 2, path: '/en/blog/' },
- * //   { routeId: 'services', label: 'nav.services', order: 3, path: '/en/services/' },
- * //   { routeId: 'about', label: 'nav.about', order: 4, path: '/en/about/' },
- * //   { routeId: 'contact', label: 'nav.contact', order: 5, path: '/en/contact/' },
+ * //   { routeId: 'services', label: 'nav.services', order: 4, path: '/en/services/' },
+ * //   { routeId: 'about', label: 'nav.about', order: 5, path: '/en/about/' },
+ * //   { routeId: 'contact', label: 'nav.contact', order: 6, path: '/en/contact/' },
  * // ]
+ * // (home, skills and philosophy carry nav.show: false and never appear)
  */
 export function getNavRoutes(locale: Locale = defaultLocale): NavRoute[] {
   return Object.entries(routes)

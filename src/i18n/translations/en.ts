@@ -15,6 +15,8 @@ export const en = {
     home: 'Home',
     about: 'About',
     blog: 'Blog',
+    // Label for the skills route; never rendered today (the route's nav.show
+    // is false, ruling 2026-12-17), but kept valid for the NavConfig type.
     skills: 'Skills',
     // Label for the philosophy route; never rendered in the navbar today
     // (the route's nav.show is false), but kept valid for the NavConfig type.
@@ -177,6 +179,7 @@ export const en = {
     madeWith: 'Made with',
     maintainedBy: 'Maintained by',
     aiUseInPublishing: 'AI use in publishing',
+    agentSkills: 'Agent skills',
     links: {
       documentation: 'Documentation',
       github: 'GitHub',

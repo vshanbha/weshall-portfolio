@@ -161,6 +161,7 @@ export const hi = {
     madeWith: 'बनाया गया',
     maintainedBy: 'द्वारा बनाए रखा गया',
     aiUseInPublishing: 'AI use in publishing', // TODO: translate
+    agentSkills: 'Agent skills', // TODO: translate
     links: {
       documentation: 'दस्तावेज़',
       github: 'GitHub',
