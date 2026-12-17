@@ -43,3 +43,36 @@ Full reference: the `astro-specialist` skill's technical standards, held in the 
 - **TypeScript:** Strict mode (`astro/tsconfigs/strict`). Use the `@/` path alias for imports from `src/`.
 - **Imports:** Use path aliases — `import { Button } from '@/components/ui'` rather than relative paths.
 - **Inline JSON:** Serialise inline `<script type="application/json">` payloads through `escapeInlineJson()` (`src/lib/inline-json.ts`) — never `set:html={JSON.stringify(...)}` directly. The `define:vars` exemption is documented in that file.
+
+## Pre-Commit Best-Practice Pass
+
+Run this pass over the full diff before the feature branch merges. Every item is a question asked of the diff; where a detailed rule already lives elsewhere, the item points at it.
+
+### Claims and Types
+
+- **Claims stay true:** every comment, JSDoc line, test name and assertion message you add describes what the code beside it actually does. When a comment states an output (a date shape, an error text), paste the real output next to it.
+- **Types at the boundary, not casts to silence:** validate external data (frontmatter, JSON payloads) with Zod; model variants as discriminated unions with an exhaustive switch; `satisfies` for literal shapes; no `any`, no `!` on a value that can be absent (see the `code-quality` skill).
+- **No dead weight:** no unused imports or exports, no commented-out code, no leftover `console.log` or debug output.
+- **Docs ride along:** a behaviour change updates every doc, comment and JSDoc example that quotes it in the same commit.
+
+### Shape of the Change
+
+- **Reuse before you write:** before hand-rolling a parser, formatter, path builder or date helper, search `src/lib`, `src/i18n` and `package.json`.
+- **Follow the closest sibling:** find the existing implementation of the same thing and match its pattern, naming and tests.
+- **Scope discipline:** one concern per commit. A drive-by refactor or unrelated bug gets its own commit or issue; a pre-existing defect the change exposes in the same code path is in scope.
+- **Sweep the siblings:** after fixing a pattern in one place, grep for it repo-wide and fix or record every sibling in the same change.
+- **Stack facts come from the docs, not memory:** for Astro APIs, check the official documentation instead of trusting recall. The Astro Docs MCP server (`search_astro_docs`) is available to the agents that work on this repo.
+
+### Tests
+
+- **Prove every guard:** for each new test, stash the fix, watch the test fail, restore.
+- **Deterministic:** pin time zone and locale, never the real clock, network or an untamed filesystem; mock at the boundary (see the `testing` skill).
+- **Edge and error paths**, not just the happy path; one behaviour per test, named for the behaviour; assertions that fail on a wrong value, not only on a crash.
+- **E2E:** one user journey per test, `data-testid` selectors, idempotent.
+
+### Before the Commit
+
+- **UI change → accessibility and strings:** semantic elements, labels, focus states, alt text that does not repeat adjacent visible text, every user-facing string via `t()` (see the `accessibility` skill and String Integrity above).
+- **Full local suite:** `pnpm validate`; `pnpm test:e2e` before the merge push (Quality Matrix in [`AgentWorkflow.md`](AgentWorkflow.md)).
+- **Read the diff as the reviewer:** one full pass over `git diff origin/dev...HEAD` with this list in hand before merging.
+- **Commit message says why, not what.**
