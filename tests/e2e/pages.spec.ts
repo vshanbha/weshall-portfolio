@@ -5,6 +5,14 @@ import { join } from 'node:path';
 import { defaultLocale } from '../../src/i18n/config';
 import siteConfig from '../../src/config/site.config';
 
+// British English dates (docs/STANDARDS.md): en renders "17 Dec 2026"
+// (en-GB), de "17. Dez. 2026" — mirrors SEO.astro's en → en_GB mapping.
+const dateTags: Record<string, string> = { en: 'en-GB', de: 'de-DE' };
+const dateShapes: Record<string, RegExp> = {
+  'en-GB': /^\d{1,2} [A-Z][a-z]{2} \d{4}$/,
+  'de-DE': /^\d{1,2}\. \S+ \d{4}$/,
+};
+
 test.describe('Pages', () => {
   test('home page loads with correct branding', async ({ page }) => {
     await page.goto('/');
@@ -41,8 +49,8 @@ test.describe('Pages', () => {
   });
 
   test('skills page loads', async ({ page }) => {
-    // Counts derived from the collection the way each page resolves it: flat
-    // .md files whose frontmatter locale matches — absent locale counts as the
+    // Resolved from the collection the way each page resolves it: flat .md
+    // files whose frontmatter locale matches — absent locale counts as the
     // schema default for every locale, dotfiles excluded because the `*.md`
     // glob loader (tinyglobby, `dot` off) skips them. Known limitation: this
     // reads frontmatter with a regex rather than a YAML parser, so a
@@ -57,46 +65,59 @@ test.describe('Pages', () => {
         const value = frontmatter.match(/^locale:\s*["']?(\S+?)["']?\s*$/m)?.[1];
         return value ?? defaultLocale;
       });
-    const countFor = (locale: string) => skillLocales.filter((entry) => entry === locale).length;
 
-    const expectedEnglish = countFor(defaultLocale);
-    // /de/skills renders German entries, or the English fallback the page
-    // shows when the collection has none (index.astro's locale → default).
-    const germanCount = countFor('de');
-    const expectedGerman = germanCount > 0 ? germanCount : expectedEnglish;
+    const englishEntries = skillLocales.filter((locale) => locale === defaultLocale);
+    const germanEntries = skillLocales.filter((locale) => locale === 'de');
+    // /skills always renders English entries; /de/skills renders German ones
+    // or falls back to English when the collection has none (index.astro).
+    const expectedEnglish = englishEntries;
+    const expectedGerman = germanEntries.length > 0 ? germanEntries : englishEntries;
+
+    const readCards = () =>
+      page.locator('main ul > li[lang]').evaluateAll((elements) =>
+        elements.map((el) => {
+          const meta = el.querySelector('p.text-sm')?.textContent ?? '';
+          const parts = meta.split('·').map((part) => part.trim());
+          return { lang: el.getAttribute('lang') ?? '', date: parts[parts.length - 1] ?? '' };
+        })
+      );
+    const readSkillJsonLd = () =>
+      page.evaluate(() =>
+        Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
+          .map((script) => script.textContent ?? '')
+          .filter((text) => text.includes('"@type":"SoftwareSourceCode"'))
+          .map((text) => JSON.parse(text) as { inLanguage?: string })
+      );
+
+    // Card lang and JSON-LD inLanguage must agree entry-for-entry and match
+    // what the page resolved (German entries, or the default-locale
+    // fallback), in both directions — so a hardcoded `en` on a page that
+    // resolved German entries fails, and JSON-LD drifting from the DOM fails.
+    // Each date follows its card's own language, not the page's (WCAG 3.1.2).
+    // Note: the JSON-LD is read through page.evaluate, not hasText —
+    // Playwright's text engine skips <script> elements.
+    const assertLanguageContract = async (expected: string[]) => {
+      const cards = await readCards();
+      const inLanguages = (await readSkillJsonLd()).map((schema) => schema.inLanguage ?? '');
+      expect([...cards.map((card) => card.lang)].sort()).toEqual([...expected].sort());
+      expect(inLanguages).toEqual(cards.map((card) => card.lang));
+      for (const card of cards) {
+        expect(card.date).toMatch(dateShapes[dateTags[card.lang] ?? card.lang]);
+      }
+    };
 
     await page.goto('/skills');
     await expect(page.getByRole('heading', { name: 'AI Agent skills' })).toBeVisible();
     await expect(page.locator('body')).toContainText('ai-attribution-log');
     await expect(page.getByRole('link', { name: /SKILL.md/ }).first()).toBeVisible();
     // One SoftwareSourceCode JSON-LD per rendered skill
-    await expect(
-      page.locator('script[type="application/ld+json"]').filter({ hasText: 'SoftwareSourceCode' })
-    ).toHaveCount(expectedEnglish);
+    expect((await readSkillJsonLd()).length).toBe(expectedEnglish.length);
+    await assertLanguageContract(expectedEnglish);
 
     await page.goto('/de/skills');
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-    await expect(
-      page.locator('script[type="application/ld+json"]').filter({ hasText: 'SoftwareSourceCode' })
-    ).toHaveCount(expectedGerman);
-
-    // Every card announces its own language, not the page's (WCAG 3.1.2),
-    // and each JSON-LD inLanguage follows the entry — a fallback entry on
-    // the German page must never be advertised as German.
-    const cardLangs = await page
-      .locator('main li[lang]')
-      .evaluateAll((elements) => elements.map((el) => el.getAttribute('lang')));
-    expect(cardLangs).toHaveLength(expectedGerman);
-    expect(cardLangs.every((lang) => skillLocales.includes(lang))).toBe(true);
-
-    const inLanguages = await page
-      .locator('script[type="application/ld+json"]')
-      .filter({ hasText: 'SoftwareSourceCode' })
-      .evaluateAll((scripts) =>
-        scripts.map((script) => JSON.parse(script.textContent ?? '{}').inLanguage as string)
-      );
-    expect(inLanguages).toHaveLength(expectedGerman);
-    expect(inLanguages.every((lang) => lang !== 'de' || germanCount > 0)).toBe(true);
+    expect((await readSkillJsonLd()).length).toBe(expectedGerman.length);
+    await assertLanguageContract(expectedGerman);
   });
 
   test('navigation links work', async ({ page }) => {
