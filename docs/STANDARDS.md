@@ -61,12 +61,12 @@ Run this pass over the full diff before the feature branch merges. Every item is
 - **Follow the closest sibling:** find the existing implementation of the same thing and match its pattern, naming and tests.
 - **Scope discipline:** one concern per commit. A drive-by refactor or unrelated bug gets its own commit or issue; a pre-existing defect the change exposes in the same code path is in scope.
 - **Sweep the siblings:** after fixing a pattern in one place, grep for it repo-wide and fix or record every sibling in the same change.
-- **Stack facts come from the docs, not memory:** for Astro APIs, check the official documentation instead of trusting recall. The Astro Docs MCP server (`search_astro_docs`) is available to the agents that work on this repo.
+- **Stack facts come from the docs, not memory:** for Astro APIs, check the official documentation instead of trusting recall; use the Astro Docs MCP server (`search_astro_docs`) when the session has it, otherwise <https://docs.astro.build> directly.
 
 ### Tests
 
-- **Prove every guard:** for each new test, stash the fix, watch the test fail, restore.
-- **Deterministic:** pin time zone and locale, never the real clock, network or an untamed filesystem; mock at the boundary (see the `testing` skill).
+- **Prove every guard:** for each new test, stash the fix, watch the test fail, restore (see _Regression Guard Rule_ in [`AgentWorkflow.md`](AgentWorkflow.md)).
+- **Deterministic:** pin time zone and locale (see the Dates convention above), never the real clock, network or an untamed filesystem; mock at the boundary (see the `testing` skill).
 - **Edge and error paths**, not just the happy path; one behaviour per test, named for the behaviour; assertions that fail on a wrong value, not only on a crash.
 - **E2E:** one user journey per test, `data-testid` selectors, idempotent.
 
@@ -74,5 +74,5 @@ Run this pass over the full diff before the feature branch merges. Every item is
 
 - **UI change → accessibility and strings:** semantic elements, labels, focus states, alt text that does not repeat adjacent visible text, every user-facing string via `t()` (see the `accessibility` skill and String Integrity above).
 - **Full local suite:** `pnpm validate`; `pnpm test:e2e` before the merge push (Quality Matrix in [`AgentWorkflow.md`](AgentWorkflow.md)).
-- **Read the diff as the reviewer:** one full pass over `git diff origin/dev...HEAD` with this list in hand before merging.
+- **Read the diff as the reviewer:** one full pass over `git diff dev...HEAD` with this list in hand before merging.
 - **Commit message says why, not what.**
