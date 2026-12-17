@@ -13,9 +13,10 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   { label: 'Blog', href: '/blog', order: 2 },
-  { label: 'Services', href: '/services', order: 3 },
-  { label: 'About', href: '/about', order: 4 },
-  { label: 'Contact', href: '/contact', order: 5 },
+  { label: 'Skills', href: '/skills', order: 3 },
+  { label: 'Services', href: '/services', order: 4 },
+  { label: 'About', href: '/about', order: 5 },
+  { label: 'Contact', href: '/contact', order: 6 },
 ];
 
 /**

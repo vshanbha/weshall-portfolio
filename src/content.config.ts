@@ -155,6 +155,26 @@ const philosophy = defineCollection({
     }),
 });
 
+// AI Agent skills collection — the browsable index of the agent skills we
+// publish. The raw SKILL.md for each skill is served from
+// public/skills/<slug>/SKILL.md (the branding precedent); this collection is
+// the listing page over those files, so a new skill is one folder drop.
+const skills = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/skills' }),
+  schema: z.object({
+    name: z.string().max(60),
+    description: z.string().max(200),
+    version: z.string().default('1.0.0'),
+    licence: z.string().default('MIT'),
+    publishedAt: z.coerce.date(),
+    /** Public URL of the raw SKILL.md that tools and directories fetch. */
+    rawUrl: z.string(),
+    /** Blog article that introduced this skill (add once the article is live). */
+    relatedArticle: z.string().optional(),
+    locale: localeEnum.default(defaultLocale),
+  }),
+});
+
 export const collections = {
   articles,
   blog,
@@ -162,4 +182,5 @@ export const collections = {
   authors,
   faqs,
   philosophy,
+  skills,
 };

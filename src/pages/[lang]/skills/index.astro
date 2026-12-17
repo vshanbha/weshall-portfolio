@@ -1,0 +1,64 @@
+---
+import { getStaticPathsHelper } from '@/i18n/paths-helper';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { useTranslations } from '@/i18n/index';
+import { getCollection } from 'astro:content';
+import { defaultLocale, type Locale } from '@/i18n/config';
+
+export const getStaticPaths = getStaticPathsHelper;
+
+const { lang } = Astro.params;
+const locale = (lang as Locale) || defaultLocale;
+const t = useTranslations(locale);
+
+const all = await getCollection('skills');
+const localized = all.filter((entry) => entry.data.locale === locale);
+const entries = (
+  localized.length > 0 ? localized : all.filter((entry) => entry.data.locale === defaultLocale)
+).sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+
+const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
+---
+
+<PageLayout title={t('skills.meta.title')} description={t('skills.meta.description')}>
+  <section class="py-24 md:py-32">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl font-display text-balance mb-4">
+        {t('skills.hero.title')}
+      </h1>
+      <p class="text-lg text-muted-foreground text-balance mb-10">{t('skills.hero.description')}</p>
+
+      <ul class="space-y-6">
+        {entries.map((entry) => (
+          <li class="rounded-lg border border-border bg-muted/50 p-6" data-name={entry.data.name}>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 class="text-xl font-display font-bold">{entry.data.name}</h2>
+              <p class="text-sm text-muted-foreground">
+                v{entry.data.version} · {entry.data.licence} ·{' '}
+                {dateFormat.format(entry.data.publishedAt)}
+              </p>
+            </div>
+            <p class="mt-3 leading-relaxed text-muted-foreground">{entry.data.description}</p>
+            <div class="mt-4 flex flex-wrap items-center gap-4 text-sm font-medium">
+              <a
+                href={entry.data.rawUrl}
+                class="text-brand-600 hover:text-brand-500 dark:text-brand-400"
+                data-skill={entry.data.name}
+              >
+                SKILL.md
+              </a>
+              {entry.data.relatedArticle && (
+                <a
+                  href={entry.data.relatedArticle}
+                  class="text-brand-600 hover:text-brand-500 dark:text-brand-400"
+                >
+                  {t('skills.relatedArticle')}
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</PageLayout>

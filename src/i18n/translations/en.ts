@@ -516,6 +516,21 @@ export const en = {
     error: 'Failed to send message. Please try again.',
   },
 
+  // AI Agent skills
+  skills: {
+    meta: {
+      title: 'AI Agent skills',
+      description:
+        'Open-source agent skills from weshall.build — plain SKILL.md files for any agent harness.',
+    },
+    hero: {
+      title: 'AI Agent skills',
+      description:
+        'Skills we publish for any agent harness. Each one is a plain SKILL.md under an MIT licence — take it, run it, change it.',
+    },
+    relatedArticle: 'Related article',
+  },
+
   // Blog
   blog: {
     title: 'Learnings and Engineering Philosophy',

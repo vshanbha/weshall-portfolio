@@ -505,6 +505,19 @@ export const de = {
     success: 'Nachricht erfolgreich gesendet!',
     error: 'Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.',
   },
+  skills: {
+    meta: {
+      title: 'KI-Agent-Skills',
+      description:
+        'Open-Source-Agent-Skills von weshall.build — schlichte SKILL.md-Dateien für jeden Agent-Harness.',
+    },
+    hero: {
+      title: 'KI-Agent-Skills',
+      description:
+        'Skills, die wir für jeden Agent-Harness veröffentlichen. Jedes ist eine schlichte SKILL.md unter MIT-Lizenz — nehmen Sie es, benutzen Sie es, ändern Sie es.',
+    },
+    relatedArticle: 'Zugehöriger Beitrag',
+  },
   blog: {
     title: 'Erkenntnisse und Engineering-Philosophie',
     description:
