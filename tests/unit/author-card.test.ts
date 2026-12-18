@@ -91,5 +91,6 @@ describe('assertArticleAuthor', () => {
     expect(() => assertArticleAuthor('Jane Doe', entries, siteAuthor, slug)).toThrow(
       /Duplicate authors entries/
     );
+    expect(() => assertArticleAuthor('Jane Doe', entries, siteAuthor, slug)).toThrow(/my-post/);
   });
 });
