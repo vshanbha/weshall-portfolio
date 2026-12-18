@@ -182,6 +182,12 @@ const skills = defineCollection({
     /** Blog article that introduced this skill — three-stage rule in src/lib/related-article.ts. */
     relatedArticle: relatedArticleSchema.optional(),
     locale: localeEnum.default(defaultLocale),
+    // Staged skills stay in the repository but never render: the listing,
+    // the JSON-LD and the raw-URL guard all skip draft entries until the
+    // skill is ready to go public (user ruling 2026-12-18). Unlike article
+    // drafts there is no show-in-dev preview: hiding is unconditional, and
+    // the public SKILL.md keeps serving to anyone with its URL.
+    draft: z.boolean().default(false),
   }),
 });
 

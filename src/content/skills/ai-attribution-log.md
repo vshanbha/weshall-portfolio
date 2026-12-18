@@ -5,6 +5,7 @@ version: 1.0.0
 licence: MIT
 publishedAt: 2026-12-17
 locale: en
+draft: true
 ---
 
 Reads the coding harness's own session store, works out which model ran each

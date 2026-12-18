@@ -39,7 +39,10 @@ if (nested.length > 0) {
   );
 }
 
-const all = await getCollection('skills');
+// Staged (draft) skills never render: filtered before the locale fallback,
+// the raw-URL guard and the JSON-LD, so a draft is invisible everywhere on
+// the site while its public SKILL.md keeps serving (user ruling 2026-12-18).
+const all = (await getCollection('skills')).filter((entry) => !entry.data.draft);
 const localized = all.filter((entry) => entry.data.locale === locale);
 const entries = (
   localized.length > 0 ? localized : all.filter((entry) => entry.data.locale === defaultLocale)

@@ -82,13 +82,21 @@ test.describe('Pages', () => {
           name: typeof data.name === 'string' ? data.name : '',
           locale: typeof data.locale === 'string' && data.locale ? data.locale : defaultLocale,
           publishedAt: isoDay(data.publishedAt),
+          draft: data.draft === true,
         };
       });
-    // Vacuity guard: an empty collection would compare [] to [] below.
-    expect(skillEntries.length).toBeGreaterThan(0);
+    // Staged skills (draft: true) never render — the page filters them before
+    // the locale fallback, the raw-URL guard and the JSON-LD (user ruling
+    // 2026-12-18). Expectations are built from published entries only, and
+    // each staged name is asserted absent from the page below.
+    const publishedEntries = skillEntries.filter((entry) => !entry.draft);
+    const stagedEntries = skillEntries.filter((entry) => entry.draft);
 
-    const englishEntries = skillEntries.filter((entry) => entry.locale === defaultLocale);
-    const germanEntries = skillEntries.filter((entry) => entry.locale === 'de');
+    // Vacuity guard: an empty published set would compare [] to [] below.
+    expect(publishedEntries.length).toBeGreaterThan(0);
+
+    const englishEntries = publishedEntries.filter((entry) => entry.locale === defaultLocale);
+    const germanEntries = publishedEntries.filter((entry) => entry.locale === 'de');
     // Names pair each card to its entry below, so they must be unique within
     // the set a page renders — an English entry and its German counterpart
     // may share a display name, since they render on different pages.
@@ -156,7 +164,10 @@ test.describe('Pages', () => {
 
     await page.goto('/skills');
     await expect(page.getByRole('heading', { name: 'AI Agent skills' })).toBeVisible();
-    await expect(page.locator('body')).toContainText('ai-attribution-log');
+    // A staged skill must appear nowhere on the page — name, card or JSON-LD.
+    for (const staged of stagedEntries) {
+      await expect(page.locator('body')).not.toContainText(staged.name);
+    }
     await expect(page.getByRole('link', { name: /SKILL.md/ }).first()).toBeVisible();
     // One SoftwareSourceCode JSON-LD per rendered skill
     expect((await readSkillJsonLd()).length).toBe(expectedEnglish.length);
