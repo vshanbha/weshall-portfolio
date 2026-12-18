@@ -39,7 +39,9 @@ export function resolveAuthorCard(
  * can never ship with the owner's photo under the guest's name. Also rejects
  * the two ways that mapping breaks silently: an entry named like the site
  * owner (it would replace his translated bio on every locale) and duplicate
- * entries for one name (the resolver would take the first).
+ * entries under the article's author name (the resolver would take the
+ * first). Duplicates for a name no article references cannot affect output
+ * and are caught here as soon as an article by that author arrives.
  */
 export function assertArticleAuthor(
   author: string,

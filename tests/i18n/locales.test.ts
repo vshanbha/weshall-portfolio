@@ -10,6 +10,7 @@ import {
 } from '@/i18n/config';
 import { formatDate } from '@/lib/utils';
 import { routes } from '@/i18n/routes';
+import { t } from '@/i18n';
 import { en } from '@/i18n/translations/en';
 import { de } from '@/i18n/translations/de';
 import { hi } from '@/i18n/translations/hi';
@@ -125,4 +126,29 @@ describe('translation key parity (issue #20)', () => {
       expect(extra, 'keys not present in en').toEqual([]);
     });
   }
+});
+
+describe('t() parameter interpolation', () => {
+  it('substitutes {param} placeholders', () => {
+    expect(t('blog.authorAboutLinkExternal', 'en', { author: 'Jane Doe' })).toBe(
+      'More about Jane Doe'
+    );
+  });
+
+  it('inserts values containing $ literally — never as a replacement pattern', () => {
+    expect(t('blog.authorAboutLinkExternal', 'en', { author: 'John $& Doe' })).toBe(
+      'More about John $& Doe'
+    );
+  });
+});
+
+describe('blog.authorAboutLinkExternal placeholder parity', () => {
+  it.each([
+    ['en', en],
+    ['de', de],
+    ['hi', hi],
+    ['mr', mr],
+  ] as const)('%s keeps the {author} placeholder', (_name, bundle) => {
+    expect(bundle.blog.authorAboutLinkExternal).toContain('{author}');
+  });
 });

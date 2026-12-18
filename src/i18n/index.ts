@@ -54,7 +54,9 @@ export function t(
   // Replace parameters like {year}, {name}
   if (params) {
     Object.entries(params).forEach(([param, value]) => {
-      text = text.replace(new RegExp(`\\{${param}\\}`, 'g'), String(value));
+      // Callback form: a value containing $& or $' (e.g. an author name)
+      // must be inserted verbatim, not interpreted as a replacement pattern.
+      text = text.replace(new RegExp(`\\{${param}\\}`, 'g'), () => String(value));
     });
   }
 
