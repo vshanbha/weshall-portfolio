@@ -1,8 +1,10 @@
 ---
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import photo from '@/assets/photo.jpg';
 import { useTranslations, getLocalizedPath } from '@/i18n/index';
 import type { Locale } from '@/i18n/config';
+import { resolveAuthorCard } from '@/lib/author';
 
 interface Props {
   author: string;
@@ -11,26 +13,42 @@ interface Props {
 
 const { author, locale } = Astro.props;
 const t = useTranslations(locale);
+
+// The authors collection backs cards only — no listing page, no nav entry;
+// a guest appears solely on their own articles. An entry's url is the card's
+// outbound link; the site owner deliberately has no entry, so his card keeps
+// the fixed portrait, the translated bio and the About link. An entry without
+// an avatar renders text-only rather than borrowing another author's portrait.
+const resolved = resolveAuthorCard(author, await getCollection('authors'));
+const bio = resolved?.bio ?? t('blog.authorBio');
+const avatar = resolved ? resolved.avatar : photo;
+const href = resolved?.url ?? getLocalizedPath('about', locale);
+const external = href.startsWith('http');
 ---
 
 <!-- Author card — photo, one-line bio, link to About. User ruling 2026-12-17:
-     every article carries the author's picture at the bottom. -->
+     every article carries the author's picture at the bottom; the picture and
+     bio resolve per author from the authors collection (see src/lib/author.ts). -->
 <div
   class="mt-12 flex items-start gap-4 rounded-2xl border border-border bg-muted/50 p-6"
   data-name="author-card"
 >
-  <Image
-    src={photo}
-    alt={author}
-    width={96}
-    height={96}
-    class="h-16 w-16 shrink-0 rounded-full object-cover"
-  />
+  {avatar && (
+    <Image
+      src={avatar}
+      alt={author}
+      width={96}
+      height={96}
+      class="h-16 w-16 shrink-0 rounded-full object-cover"
+    />
+  )}
   <div class="min-w-0">
     <p class="font-display font-semibold text-foreground">{author}</p>
-    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{t('blog.authorBio')}</p>
+    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{bio}</p>
     <a
-      href={getLocalizedPath('about', locale)}
+      href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
       class="mt-2 inline-block text-sm font-medium text-brand-600 hover:text-brand-500 dark:text-brand-400 dark:hover:text-brand-300"
     >
       {t('blog.authorAboutLink')}

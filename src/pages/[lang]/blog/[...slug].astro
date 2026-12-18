@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BlogLayout from '@/layouts/BlogLayout.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import { createBlogPostSchema, createWebPageSchema } from '@/lib/schema';
+import { assertArticleAuthor } from '@/lib/author';
 import { defaultLocale, locales, type Locale } from '@/i18n/config';
 import siteConfig from '@/config/site.config';
 import { countWords } from '@/lib/reading-time';
@@ -28,6 +29,12 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 const { locale, entry } = Astro.props as { locale: Locale; entry: CollectionEntry<'articles'> };
+
+// Build-time author guard (src/lib/author.ts): every non-site author must
+// resolve to an authors entry, so a guest article can never ship with the
+// owner's photo under the guest's name.
+assertArticleAuthor(entry.data.author, await getCollection('authors'), siteConfig.author);
+
 const { Content } = await render(entry);
 const wordCount = countWords(entry.body);
 

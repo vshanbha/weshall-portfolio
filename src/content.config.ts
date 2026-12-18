@@ -115,6 +115,10 @@ const authors = defineCollection({
       name: z.string(),
       bio: z.string(),
       avatar: image().optional(),
+      // The card's outbound link. http(s) only: bare z.url() accepts any
+      // scheme, and this value becomes an <a href>. (zod's protocol filter
+      // takes a RegExp — the string-array form rejects every URL.)
+      url: z.url({ protocol: /^https?$/ }),
       social: z
         .object({
           twitter: z.string().optional(),
