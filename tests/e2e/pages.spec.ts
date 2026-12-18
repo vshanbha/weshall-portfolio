@@ -139,6 +139,16 @@ test.describe('Pages', () => {
           .map((text) => JSON.parse(text) as { inLanguage?: string })
       );
 
+    // A staged skill's name must appear nowhere in the page text (cards and
+    // prose). The JSON-LD side is covered by the count and language-contract
+    // assertions below: Playwright's text engine skips <script> content, so
+    // this loop cannot see into the JSON-LD blocks itself.
+    const expectStagedAbsent = async () => {
+      for (const staged of stagedEntries) {
+        await expect(page.locator('body')).not.toContainText(staged.name);
+      }
+    };
+
     // Card lang and JSON-LD inLanguage must agree entry-for-entry and match
     // what the page resolved (German entries, or the default-locale
     // fallback), in both directions; each card pairs with ITS OWN frontmatter
@@ -164,10 +174,7 @@ test.describe('Pages', () => {
 
     await page.goto('/skills');
     await expect(page.getByRole('heading', { name: 'AI Agent skills' })).toBeVisible();
-    // A staged skill must appear nowhere on the page — name, card or JSON-LD.
-    for (const staged of stagedEntries) {
-      await expect(page.locator('body')).not.toContainText(staged.name);
-    }
+    await expectStagedAbsent();
     await expect(page.getByRole('link', { name: /SKILL.md/ }).first()).toBeVisible();
     // One SoftwareSourceCode JSON-LD per rendered skill
     expect((await readSkillJsonLd()).length).toBe(expectedEnglish.length);
@@ -175,6 +182,7 @@ test.describe('Pages', () => {
 
     await page.goto('/de/skills');
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await expectStagedAbsent();
     expect((await readSkillJsonLd()).length).toBe(expectedGerman.length);
     await assertLanguageContract(expectedGerman);
   });

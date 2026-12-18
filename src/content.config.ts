@@ -172,7 +172,7 @@ const philosophy = defineCollection({
 const skills = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/skills' }),
   schema: z.object({
-    name: z.string().max(60),
+    name: z.string().min(1).max(60),
     description: z.string().max(200),
     version: z.string().regex(/^\d+\.\d+\.\d+$/, 'version must be numeric X.Y.Z, e.g. 1.0.0'),
     // numeric X.Y.Z only — the listing prints `v{version}` verbatim, so
