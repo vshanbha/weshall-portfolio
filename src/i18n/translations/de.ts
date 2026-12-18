@@ -534,6 +534,7 @@ export const de = {
     authorBio:
       'Senior-Java-Architect, Startup-CTO und Cloud- und AI-Ingenieur. Zwanzig Jahre Produktionssysteme, von Banking bis AI-Agenten.',
     authorAboutLink: 'Mehr über mich',
+    authorAboutLinkExternal: 'Mehr über {author}',
     subscribe: 'Abonnieren',
     subscribeDescription: 'Erhalten Sie die neuesten Artikel und Updates direkt in Ihr Postfach.',
     emailPlaceholder: 'Geben Sie Ihre E-Mail-Adresse ein',

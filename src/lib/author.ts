@@ -36,17 +36,33 @@ export function resolveAuthorCard(
  * Build-time guard: every article author must be either the site owner
  * (whose card uses the default portrait and translated bio) or a resolvable
  * `authors` entry. Throws during `astro build` otherwise, so a guest article
- * can never ship with the owner's photo under the guest's name.
+ * can never ship with the owner's photo under the guest's name. Also rejects
+ * the two ways that mapping breaks silently: an entry named like the site
+ * owner (it would replace his translated bio on every locale) and duplicate
+ * entries for one name (the resolver would take the first).
  */
 export function assertArticleAuthor(
   author: string,
   entries: CollectionEntry<'authors'>[],
   siteAuthor: string
 ): void {
-  if (author === siteAuthor || resolveAuthorCard(author, entries) !== null) return;
+  if (entries.some((e) => e.data.name === siteAuthor)) {
+    throw new Error(
+      `The site author "${siteAuthor}" must not have an authors entry — the ` +
+        `site owner's card uses the fixed portrait and the translated bio.`
+    );
+  }
+  const matches = entries.filter((e) => e.data.name === author);
+  if (matches.length > 1) {
+    throw new Error(
+      `Duplicate authors entries for "${author}" — keep exactly one ` +
+        `src/content/authors/<slug>.json per name.`
+    );
+  }
+  if (author === siteAuthor || matches.length === 1) return;
   throw new Error(
     `Unknown article author "${author}" — add src/content/authors/<slug>.json ` +
-      `with a matching "name" (plus bio and avatar), or set the article's ` +
+      `with a matching "name" (plus "bio" and "url"), or set the article's ` +
       `author to "${siteAuthor}".`
   );
 }

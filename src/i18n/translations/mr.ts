@@ -527,6 +527,7 @@ export const mr = {
     authorBio:
       'सीनियर जावा आर्किटेक्ट, स्टार्टअप CTO आणि क्लाउड व AIइंजिनिअर. वीस वर्षांचा प्रोडक्शन अनुभव, बँकिंगहून AI एजंटपर्यंत.',
     authorAboutLink: 'माझ्याविषयी अधिक जाणून घ्या',
+    authorAboutLinkExternal: 'More about {author}', // TODO: translate
     subscribe: 'सबस्क्राईब करा',
     subscribeDescription: 'नवीनतम लेख आणि अद्यतने थेट तुमच्या इनबॉक्समध्ये मिळवा.',
     emailPlaceholder: 'तुमचा ईमेल टाका',

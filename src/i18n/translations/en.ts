@@ -550,6 +550,7 @@ export const en = {
     authorBio:
       'Senior Java architect, startup CTO and cloud and AI engineer. Twenty years of shipping production systems, from banking to AI agents.',
     authorAboutLink: 'More about me',
+    authorAboutLinkExternal: 'More about {author}',
     subscribe: 'Subscribe',
     subscribeDescription: 'Get the latest articles and updates delivered to your inbox.',
     emailPlaceholder: 'Enter your email',

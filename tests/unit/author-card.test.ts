@@ -7,8 +7,8 @@ type Avatar = NonNullable<AuthorEntry['data']['avatar']>;
 
 const avatar: Avatar = { src: '/guest.webp', width: 96, height: 96, format: 'webp' };
 
-// Minimal entries: the glob loader supplies id; only data drives resolution.
-// url is schema-required, so the helper always provides one.
+// Minimal entries: the glob loader supplies id and collection; only data
+// drives resolution. url is schema-required, so the helper always provides one.
 const authorEntry = (
   name: string,
   bio: string,
@@ -16,6 +16,7 @@ const authorEntry = (
   url = `https://example.test/${name.toLowerCase().replace(/\s+/g, '-')}`
 ): AuthorEntry => ({
   id: name.toLowerCase().replace(/\s+/g, '-'),
+  collection: 'authors',
   data: { name, bio, url, ...(entryAvatar ? { avatar: entryAvatar } : {}) },
 });
 
@@ -66,5 +67,21 @@ describe('assertArticleAuthor', () => {
     expect(() => assertArticleAuthor('Jane Doe', [], siteAuthor)).toThrow(/Jane Doe/);
     expect(() => assertArticleAuthor('Jane Doe', [], siteAuthor)).toThrow(/src\/content\/authors/);
     expect(() => assertArticleAuthor('Jane Doe', [], siteAuthor)).toThrow(new RegExp(siteAuthor));
+    // the message names the required fields, including the easy-to-forget url
+    expect(() => assertArticleAuthor('Jane Doe', [], siteAuthor)).toThrow(/"url"/);
+  });
+
+  it('rejects an authors entry named like the site owner — it would replace his translated bio', () => {
+    const entries = [authorEntry(siteAuthor, 'English-only bio.')];
+    expect(() => assertArticleAuthor(siteAuthor, entries, siteAuthor)).toThrow(
+      /must not have an authors entry/
+    );
+  });
+
+  it('rejects duplicate entries for one name instead of silently taking the first', () => {
+    const entries = [authorEntry('Jane Doe', 'First bio.'), authorEntry('Jane Doe', 'Second bio.')];
+    expect(() => assertArticleAuthor('Jane Doe', entries, siteAuthor)).toThrow(
+      /Duplicate authors entries/
+    );
   });
 });
