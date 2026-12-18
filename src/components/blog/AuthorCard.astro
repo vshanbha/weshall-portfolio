@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import photo from '@/assets/photo.jpg';
-import { useTranslations } from '@/i18n/index';
+import { useTranslations, getLocalizedPath } from '@/i18n/index';
 import type { Locale } from '@/i18n/config';
 
 interface Props {
@@ -30,7 +30,7 @@ const t = useTranslations(locale);
     <p class="font-display font-semibold text-foreground">{author}</p>
     <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{t('blog.authorBio')}</p>
     <a
-      href={`/${locale}/about/`}
+      href={getLocalizedPath('about', locale)}
       class="mt-2 inline-block text-sm font-medium text-brand-600 hover:text-brand-500 dark:text-brand-400 dark:hover:text-brand-300"
     >
       {t('blog.authorAboutLink')}
