@@ -6,7 +6,7 @@ The AI Agent skills release. Everything since v0.6.1 ships as one range: the ski
 
 ### Features
 
-- AI Agent skills page: a `skills` content collection rendered at `/en/skills` and `/de/skills` with OG cards, skills JSON-LD, a build-time guard that every entry's raw `SKILL.md` exists under `public/skills/`, an MIT licence carve-out for the published skills, and the ai-attribution-log skill itself ([`fa394bb`](https://github.com/vshanbha/weshall-portfolio/commit/fa394bb), [`b9151db`](https://github.com/vshanbha/weshall-portfolio/commit/b9151db), [`372a217`](https://github.com/vshanbha/weshall-portfolio/commit/372a217), [`7554da6`](https://github.com/vshanbha/weshall-portfolio/commit/7554da6))
+- AI Agent skills page: a `skills` content collection rendered at `/en/skills` and `/de/skills` with OG cards, skills JSON-LD, a build-time guard that every entry's raw `SKILL.md` exists under `public/skills/`, an MIT licence carve-out for the published skills, and a `draft` flag that stages the ai-attribution-log skill — in the repository, out of the listing and JSON-LD, its raw `SKILL.md` still serving — until it goes public ([`fa394bb`](https://github.com/vshanbha/weshall-portfolio/commit/fa394bb), [`b9151db`](https://github.com/vshanbha/weshall-portfolio/commit/b9151db), [`372a217`](https://github.com/vshanbha/weshall-portfolio/commit/372a217), [`7554da6`](https://github.com/vshanbha/weshall-portfolio/commit/7554da6), [`f0ac64f`](https://github.com/vshanbha/weshall-portfolio/commit/f0ac64f), [`7a5009f`](https://github.com/vshanbha/weshall-portfolio/commit/7a5009f))
 - The skills page leaves the navbar and the footer nav on the personal-site ruling of 2026-12-17, kept discoverable by a new `llms.txt` Key-pages entry and an Agent-skills link in the footer's transparency row ([`9c8346f`](https://github.com/vshanbha/weshall-portfolio/commit/9c8346f))
 - Author card under every article: photo, one-line bio and an About link (user ruling 2026-12-17) ([`4cd8685`](https://github.com/vshanbha/weshall-portfolio/commit/4cd8685))
 - Article author cards resolve per-author photo, bio and outbound link from the data-only `authors` collection: a guest entry supplies its own bio and outbound link ("More about {author}", external, http(s)-enforced `url`) plus a photo when present — the portrait carries a decorative alt so the adjacent name is announced once; the owner's card keeps the fixed portrait, translated bio and About link, and an article naming an unknown, duplicate or owner-named entry fails the build ([`49a91dc`](https://github.com/vshanbha/weshall-portfolio/commit/49a91dc), [`2b922a7`](https://github.com/vshanbha/weshall-portfolio/commit/2b922a7), [`15575c1`](https://github.com/vshanbha/weshall-portfolio/commit/15575c1), [`8ed74b2`](https://github.com/vshanbha/weshall-portfolio/commit/8ed74b2), [`0d2f708`](https://github.com/vshanbha/weshall-portfolio/commit/0d2f708))
@@ -47,6 +47,8 @@ The AI Agent skills release. Everything since v0.6.1 ships as one range: the ski
 
 ### Commits
 
+`7a5009f` - fix: close the staging review nits
+`f0ac64f` - feat: stage the ai-attribution-log skill behind a draft flag
 `0d2f708` - chore: close the last two review nits
 `8ed74b2` - fix: close the remaining review nits on the release
 `15575c1` - fix: close round-2 Gate B findings on the author-card mechanism
