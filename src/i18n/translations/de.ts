@@ -18,6 +18,7 @@ export const de = {
     home: 'Startseite',
     about: 'Über mich',
     blog: 'Blog',
+    skills: 'Skills',
     philosophy: 'So bauen wir',
     services: 'Was ich mache',
     contact: 'Kontakt',
@@ -165,6 +166,7 @@ export const de = {
     madeWith: 'Erstellt mit',
     maintainedBy: 'Betreut von',
     aiUseInPublishing: 'KI-Einsatz bei der Veröffentlichung',
+    agentSkills: 'KI-Agent-Skills',
     links: {
       documentation: 'Dokumentation',
       github: 'GitHub',
@@ -505,6 +507,20 @@ export const de = {
     success: 'Nachricht erfolgreich gesendet!',
     error: 'Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.',
   },
+  skills: {
+    meta: {
+      title: 'KI-Agent-Skills',
+      description:
+        'Open-Source-Agent-Skills von weshall.build — schlichte SKILL.md-Dateien für jeden Agent-Harness.',
+    },
+    hero: {
+      title: 'KI-Agent-Skills',
+      description:
+        'Skills, die wir für jeden Agent-Harness veröffentlichen. Jedes ist eine schlichte SKILL.md unter MIT-Lizenz — nehmen Sie es, benutzen Sie es, ändern Sie es.',
+    },
+    relatedArticle: 'Zugehöriger Beitrag',
+    empty: 'Noch keine Skills veröffentlicht.',
+  },
   blog: {
     title: 'Erkenntnisse und Engineering-Philosophie',
     description:
@@ -515,6 +531,10 @@ export const de = {
     englishOnlyNotice: 'Hinweis: Der Blog ist bis auf Weiteres nur auf Englisch.',
     relatedPosts: 'Verwandte Beiträge',
     backToBlog: 'Zurück zum Blog',
+    authorBio:
+      'Senior-Java-Architect, Startup-CTO und Cloud- und AI-Ingenieur. Zwanzig Jahre Produktionssysteme, von Banking bis AI-Agenten.',
+    authorAboutLink: 'Mehr über mich',
+    authorAboutLinkExternal: 'Mehr über {author}',
     subscribe: 'Abonnieren',
     subscribeDescription: 'Erhalten Sie die neuesten Artikel und Updates direkt in Ihr Postfach.',
     emailPlaceholder: 'Geben Sie Ihre E-Mail-Adresse ein',

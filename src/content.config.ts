@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { defaultLocale, locales } from './i18n/config';
+import { relatedArticleSchema } from './lib/related-article';
 
 // Content frontmatter accepts exactly the enabled locales — derived from the
 // single switch in src/i18n/config.ts, never a second copy of the list.
@@ -114,6 +115,10 @@ const authors = defineCollection({
       name: z.string(),
       bio: z.string(),
       avatar: image().optional(),
+      // The card's outbound link. http(s) only: bare z.url() accepts any
+      // scheme, and this value becomes an <a href>. (zod's protocol filter
+      // takes a RegExp — the string-array form rejects every URL.)
+      url: z.url({ protocol: /^https?$/ }),
       social: z
         .object({
           twitter: z.string().optional(),
@@ -155,6 +160,37 @@ const philosophy = defineCollection({
     }),
 });
 
+// AI Agent skills collection — the browsable index of the agent skills we
+// publish. The raw SKILL.md for each skill is served from
+// public/skills/<slug>/SKILL.md (the branding precedent); this collection is
+// the listing page over those files, so a new skill is one folder drop: drop
+// the SKILL.md into public/skills/<slug>/ and a matching FLAT entry here (no
+// subfolders — the page derives the raw URL from the entry id and fails the
+// build if that public file is missing, so there is no URL to keep in sync).
+// `version` is required and numeric X.Y.Z (no prerelease/build suffix);
+// there is no default.
+const skills = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/skills' }),
+  schema: z.object({
+    name: z.string().min(1).max(60),
+    description: z.string().max(200),
+    version: z.string().regex(/^\d+\.\d+\.\d+$/, 'version must be numeric X.Y.Z, e.g. 1.0.0'),
+    // numeric X.Y.Z only — the listing prints `v{version}` verbatim, so
+    // prerelease/build suffixes (1.0.0-rc.1, 1.0.0+build) stay out on purpose.
+    licence: z.string().default('MIT'),
+    publishedAt: z.coerce.date(),
+    /** Blog article that introduced this skill — three-stage rule in src/lib/related-article.ts. */
+    relatedArticle: relatedArticleSchema.optional(),
+    locale: localeEnum.default(defaultLocale),
+    // Staged skills stay in the repository but never render: the listing,
+    // the JSON-LD and the raw-URL guard all skip draft entries until the
+    // skill is ready to go public (user ruling 2026-12-18). Unlike article
+    // drafts there is no show-in-dev preview: hiding is unconditional, and
+    // the public SKILL.md keeps serving to anyone with its URL.
+    draft: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
   articles,
   blog,
@@ -162,4 +198,5 @@ export const collections = {
   authors,
   faqs,
   philosophy,
+  skills,
 };

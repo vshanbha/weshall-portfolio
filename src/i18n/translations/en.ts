@@ -15,6 +15,9 @@ export const en = {
     home: 'Home',
     about: 'About',
     blog: 'Blog',
+    // Label for the skills route; never rendered today (the route's nav.show
+    // is false, ruling 2026-12-17), but kept valid for the NavConfig type.
+    skills: 'Skills',
     // Label for the philosophy route; never rendered in the navbar today
     // (the route's nav.show is false), but kept valid for the NavConfig type.
     philosophy: 'The way we build',
@@ -176,6 +179,7 @@ export const en = {
     madeWith: 'Made with',
     maintainedBy: 'Maintained by',
     aiUseInPublishing: 'AI use in publishing',
+    agentSkills: 'Agent skills',
     links: {
       documentation: 'Documentation',
       github: 'GitHub',
@@ -516,6 +520,22 @@ export const en = {
     error: 'Failed to send message. Please try again.',
   },
 
+  // AI Agent skills
+  skills: {
+    meta: {
+      title: 'AI Agent skills',
+      description:
+        'Open-source agent skills from weshall.build — plain SKILL.md files for any agent harness.',
+    },
+    hero: {
+      title: 'AI Agent skills',
+      description:
+        'Skills we publish for any agent harness. Each one is a plain SKILL.md under an MIT licence — take it, run it, change it.',
+    },
+    relatedArticle: 'Related article',
+    empty: 'No skills published yet.',
+  },
+
   // Blog
   blog: {
     title: 'Learnings and Engineering Philosophy',
@@ -527,6 +547,10 @@ export const en = {
     englishOnlyNotice: 'Note: the blog is currently published in English only.',
     relatedPosts: 'Related Posts',
     backToBlog: 'Back to Blog',
+    authorBio:
+      'Senior Java architect, startup CTO and cloud and AI engineer. Twenty years of shipping production systems, from banking to AI agents.',
+    authorAboutLink: 'More about me',
+    authorAboutLinkExternal: 'More about {author}',
     subscribe: 'Subscribe',
     subscribeDescription: 'Get the latest articles and updates delivered to your inbox.',
     emailPlaceholder: 'Enter your email',

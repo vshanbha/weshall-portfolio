@@ -3,7 +3,9 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BlogLayout from '@/layouts/BlogLayout.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import { createBlogPostSchema, createWebPageSchema } from '@/lib/schema';
+import { assertArticleAuthor } from '@/lib/author';
 import { defaultLocale, locales, type Locale } from '@/i18n/config';
+import { getLocalizedPath } from '@/i18n/helpers';
 import siteConfig from '@/config/site.config';
 import { countWords } from '@/lib/reading-time';
 import type { GetStaticPaths } from 'astro';
@@ -28,6 +30,13 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 const { locale, entry } = Astro.props as { locale: Locale; entry: CollectionEntry<'articles'> };
+
+// Build-time author guard (src/lib/author.ts): every non-site author must
+// resolve to an authors entry, so a guest article can never ship with the
+// owner's photo under the guest's name. The slug names the triggering
+// article in any guard error.
+assertArticleAuthor(entry.data.author, await getCollection('authors'), siteConfig.author, entry.id);
+
 const { Content } = await render(entry);
 const wordCount = countWords(entry.body);
 
@@ -58,16 +67,17 @@ const ogImageGenerated = ogImage === dynamicOgImage;
 const ogImageAlt = ogImageGenerated ? entry.data.title : undefined;
 
 // Publishing principles — locale-specific About-page editorial-standards
-// anchor. Trailing slash before the hash so it matches the About canonical
-// (the slash-less form 301-hops through the redirect shims).
+// anchor, derived from the typed route helper. Trailing slash before the
+// hash so it matches the About canonical (the slash-less form 301-hops
+// through the redirect shims).
 const publishingPrinciples = new URL(
-  `/${locale}/about/#editorial-standards`,
+  `${getLocalizedPath('about', locale)}#editorial-standards`,
   siteConfig.url
 ).toString();
 
 // Reviewer URL — trailing slash so it matches the About page canonical
 // (the slash-less `/en/about` 301-hops through the redirect shims).
-const reviewedByUrl = new URL(`/${locale}/about/`, siteConfig.url).toString();
+const reviewedByUrl = new URL(getLocalizedPath('about', locale), siteConfig.url).toString();
 
 // An explicit hero caption wins; AI-generated images fall back to the
 // provenance disclosure so the disclosure is always rendered.

@@ -10,6 +10,16 @@ Unauthorized copying, distribution, reproduction, publication, or use of the Pro
 
 ---
 
+LICENSED SKILLS — MIT EXCEPTION
+
+The proprietary agreement above does not apply to the published agent skills:
+the files under `public/skills/` and `src/content/skills/` (the SKILL.md files
+and their listing entries) are licensed under the MIT License, with the full
+licence text in `public/skills/LICENSE`. Everything else in this repository
+remains Proprietary Material under the agreement above.
+
+---
+
 THIRD-PARTY SOFTWARE NOTICES
 
 This project includes software developed by Southwell Media under the MIT License:

@@ -1,5 +1,6 @@
 ---
 import type { Thing, WithContext } from 'schema-dts';
+import { escapeInlineJson } from '@/lib/inline-json';
 
 interface Props {
   schema: WithContext<Thing> | WithContext<Thing>[];
@@ -11,5 +12,9 @@ const schemas = Array.isArray(schema) ? schema : [schema];
 ---
 
 {schemas.map((s) => (
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(s, null, 0)} />
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={escapeInlineJson(JSON.stringify(s, null, 0))}
+  />
 ))}

@@ -99,7 +99,7 @@ Since both shards have one replica on each Solr Node (N1, N2, N3) the whole inde
 - **Resilience:** This configuration can handle up to two Solr processes going down. However, for ZooKeeper, a majority (more than 50%) of nodes should be up for the ensemble to function properly. In this case, the total ZK nodes are 3, so the majority is 2. As such, this configuration can handle one complete server being offline.
 - **Storage:** Due to a replication factor of 3, the total storage used is three times the total index size.
 
-## Disaster Recovery Across Data Centres
+## Disaster Recovery across Data Centres
 
 Disaster Recovery (DR) can provide a zero-downtime DR failover if each node were located in a separate data centre (in cloud provider terms, a separate region or availability zone).
 

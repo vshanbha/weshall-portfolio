@@ -387,6 +387,10 @@ Rules:
 - British English; no person or company names beyond what the site already publishes
 - Use markdown formatting throughout
 - Date format: `YYYY-MM-DD`
+- The section heading dates the **release day** — the merge/tag date, not
+  the day the entry was drafted. If the release slips past the drafted
+  date, update the heading before tagging; the entry is the permanent
+  record (observed: v0.6.1 and v0.6.0 headings match their tag dates).
 - Must pass `pnpm format:check` — run `npx prettier --write CHANGELOG.md` if it warns
 
 ### Generating the Changelog

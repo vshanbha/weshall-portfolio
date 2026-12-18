@@ -11,6 +11,7 @@ import Dialog from '@/components/ui/overlay/Dialog';
 import Button from '@/components/ui/form/Button';
 import Switch from '@/components/ui/form/Switch';
 import type { ConsentUIText } from '@/lib/consent.types';
+import { escapeInlineJson } from '@/lib/inline-json';
 
 interface Props {
   position?: 'top' | 'bottom';
@@ -145,13 +146,18 @@ const configJson = JSON.stringify(consentConfig);
       </svg>
     </button>
 
-    <!-- Config data for client script -->
-    <script is:inline type="application/json" id="consent-config-data" set:html={configJson} />
+    <!-- Config data for client script; escaped via escapeInlineJson so no value can close the tag -->
+    <script
+      is:inline
+      type="application/json"
+      id="consent-config-data"
+      set:html={escapeInlineJson(configJson)}
+    />
     <script
       is:inline
       type="application/json"
       id="consent-gcm-map-data"
-      set:html={categoryGcmMapJson}
+      set:html={escapeInlineJson(categoryGcmMapJson)}
     />
     <script>
       interface ConsentWindow extends Window {

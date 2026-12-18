@@ -14,6 +14,7 @@ export const mr = {
     home: 'मुख्यपृष्ठ',
     about: 'आमच्याबद्दल',
     blog: 'ब्लॉग',
+    skills: 'Skills', // TODO: translate
     philosophy: 'The way we build', // TODO: translate
     services: 'What I do', // TODO: translate
     contact: 'संपर्क',
@@ -161,6 +162,7 @@ export const mr = {
     madeWith: 'बनवले',
     maintainedBy: 'द्वारे देखभाल केली',
     aiUseInPublishing: 'AI use in publishing', // TODO: translate
+    agentSkills: 'Agent skills', // TODO: translate
     links: {
       documentation: 'दस्तऐवज',
       github: 'GitHub',
@@ -499,6 +501,20 @@ export const mr = {
     success: 'संदेश यशस्वीरित्या पाठवला!',
     error: 'संदेश पाठविण्यात अयशस्वी. कृपया नंतर पुन्हा प्रयत्न करा.',
   },
+  skills: {
+    meta: {
+      title: 'AI एजंट स्किल्स',
+      description:
+        'weshall.build चे ओपन-सोर्स एजंट स्किल्स — कोणत्याही एजंट हार्नेससाठी सोपी SKILL.md फाइल्स.',
+    },
+    hero: {
+      title: 'AI एजंट स्किल्स',
+      description:
+        'प्रत्येक एजंट हार्नेससाठी आम्ही प्रकाशित करणारे ओपन-सोर्स स्किल्स. प्रत्येक स्किल MIT लाइसेंसअंतर्गत सोपी SKILL.md आहे — घ्या, वापरा, बदला.',
+    },
+    relatedArticle: 'संबंधित लेख',
+    empty: 'अद्याप कोणतीही स्किल प्रकाशित केलेली नाहीत.',
+  },
   blog: {
     title: 'ब्लॉग',
     description: 'नवीनतम लेख आणि अद्यतने',
@@ -508,6 +524,10 @@ export const mr = {
     englishOnlyNotice: 'Note: the blog is currently published in English only.', // TODO: translate
     relatedPosts: 'संबंधित पोस्ट',
     backToBlog: 'ब्लॉगवर परत जा',
+    authorBio:
+      'सीनियर जावा आर्किटेक्ट, स्टार्टअप CTO आणि क्लाउड व AIइंजिनिअर. वीस वर्षांचा प्रोडक्शन अनुभव, बँकिंगहून AI एजंटपर्यंत.',
+    authorAboutLink: 'माझ्याविषयी अधिक जाणून घ्या',
+    authorAboutLinkExternal: 'More about {author}', // TODO: translate
     subscribe: 'सबस्क्राईब करा',
     subscribeDescription: 'नवीनतम लेख आणि अद्यतने थेट तुमच्या इनबॉक्समध्ये मिळवा.',
     emailPlaceholder: 'तुमचा ईमेल टाका',

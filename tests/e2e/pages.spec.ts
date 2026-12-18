@@ -1,7 +1,21 @@
 import { test, expect } from '@playwright/test';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parse as parseYaml } from 'yaml';
 // No '@' alias in playwright.config.ts — use the relative path.
-import { defaultLocale } from '../../src/i18n/config';
+import { defaultLocale, intlDateTags, type Locale } from '../../src/i18n/config';
 import siteConfig from '../../src/config/site.config';
+
+// Expected rendered-date shapes per the shared intlDateTags tags (British
+// English rule, docs/STANDARDS.md): "17 Dec 2026" / "17. Dez. 2026".
+const dateShapes: Record<string, RegExp> = {
+  'en-GB': /^\d{1,2} [A-Z][a-z]{2} \d{4}$/,
+  'de-DE': /^\d{1,2}\. \S+ \d{4}$/,
+};
+// Defensive: Node 24's ICU emits plain spaces today, but other ICU builds
+// can use NBSP/NNBSP as date separators — normalise before comparing shapes.
+const normaliseDate = (text: string) =>
+  text.split(String.fromCharCode(0x00a0)).join(' ').split(String.fromCharCode(0x202f)).join(' ');
 
 test.describe('Pages', () => {
   test('home page loads with correct branding', async ({ page }) => {
@@ -38,6 +52,141 @@ test.describe('Pages', () => {
     await expect(page.locator('body')).toContainText(/How I work|What I have learned/i);
   });
 
+  test('skills page loads', async ({ page }) => {
+    // Resolved from the collection the way each page resolves it: flat .md
+    // files parsed with `yaml` (the repo's devDependency), so `# comments`,
+    // quotes and apostrophes in `name` behave like the loader. The leading
+    // BOM strip mirrors the loader's anchored tolerance (byte 0 only);
+    // dotfiles are skipped because the `*.md` glob loader (tinyglobby,
+    // `dot` off) skips them too. Dates normalise to the same UTC ISO day
+    // the page's <time datetime> carries: an offset timestamp shifts the day
+    // exactly as z.coerce.date() does, while the YAML 1.1 space form
+    // (`2026-12-17 14:00:00`) parses local here but UTC under the loader's
+    // `yaml` timestamp tag — a day's disagreement fails loudly, never
+    // silently. (The loader also accepts a fence after whitespace and TOML
+    // `+++`; those diverge loudly as well.)
+    const skillsDir = join(process.cwd(), 'src', 'content', 'skills');
+    const bom = String.fromCharCode(0xfeff);
+    const isoDay = (value: unknown): string => {
+      const parsed = new Date(String(value));
+      return Number.isNaN(parsed.valueOf()) ? '' : parsed.toISOString().slice(0, 10);
+    };
+    const skillEntries = readdirSync(skillsDir)
+      .filter((file) => file.endsWith('.md') && !file.startsWith('.'))
+      .map((file) => {
+        const raw = readFileSync(join(skillsDir, file), 'utf8').replace(new RegExp('^' + bom), '');
+        const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+        const parsed = frontmatter ? parseYaml(frontmatter) : null;
+        const data = (parsed ?? {}) as Record<string, unknown>;
+        return {
+          name: typeof data.name === 'string' ? data.name : '',
+          locale: typeof data.locale === 'string' && data.locale ? data.locale : defaultLocale,
+          publishedAt: isoDay(data.publishedAt),
+          draft: data.draft === true,
+        };
+      });
+    // Staged skills (draft: true) never render — the page filters them before
+    // the locale fallback, the raw-URL guard and the JSON-LD (user ruling
+    // 2026-12-18). Expectations are built from published entries only, and
+    // each staged name is asserted absent from the page below.
+    const publishedEntries = skillEntries.filter((entry) => !entry.draft);
+    const stagedEntries = skillEntries.filter((entry) => entry.draft);
+
+    // Vacuity guard: an empty published set would compare [] to [] below.
+    expect(publishedEntries.length).toBeGreaterThan(0);
+
+    const englishEntries = publishedEntries.filter((entry) => entry.locale === defaultLocale);
+    const germanEntries = publishedEntries.filter((entry) => entry.locale === 'de');
+    // Names pair each card to its entry below, so they must be unique within
+    // the set a page renders — an English entry and its German counterpart
+    // may share a display name, since they render on different pages.
+    for (const entries of [englishEntries, germanEntries]) {
+      expect(
+        new Set(entries.map((entry) => entry.name)).size,
+        'skill names must be unique per locale: cards pair to entries by name'
+      ).toBe(entries.length);
+    }
+    // /skills always renders English entries; /de/skills renders German ones
+    // or falls back to English when the collection has none (index.astro).
+    // Only the fallback branch has data today — the sorted equality below is
+    // what catches a hardcoded `lang="en"` once a `de` entry exists.
+    const expectedEnglish = englishEntries;
+    const expectedGerman = germanEntries.length > 0 ? germanEntries : englishEntries;
+
+    // The date lives in a <time datetime> element, so the assertion reads the
+    // ISO attribute instead of parsing prose, and nothing depends on how a
+    // text engine treats <script> tags or middle dots.
+    const readCards = () =>
+      page.locator('main ul > li[lang]').evaluateAll((elements) =>
+        elements.map((el) => {
+          const time = el.querySelector('time');
+          return {
+            name: (el.querySelector('h2')?.textContent ?? '').trim(),
+            lang: el.getAttribute('lang') ?? '',
+            datetime: time?.getAttribute('datetime') ?? '',
+            date: (time?.textContent ?? '').trim(),
+          };
+        })
+      );
+    // JSON-LD read through the DOM for the same reason. The count assertions
+    // are plain expects on purpose: the page is static and zero-JS, so the
+    // DOM is settled by the time goto resolves (no retry loop needed).
+    const readSkillJsonLd = () =>
+      page.evaluate(() =>
+        Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
+          .map((script) => script.textContent ?? '')
+          .filter((text) => text.includes('"@type":"SoftwareSourceCode"'))
+          .map((text) => JSON.parse(text) as { inLanguage?: string })
+      );
+
+    // A staged skill's name must appear nowhere in the page text (cards and
+    // prose). The JSON-LD side is covered by the count and language-contract
+    // assertions below: Playwright's text engine skips <script> content, so
+    // this loop cannot see into the JSON-LD blocks itself.
+    const expectStagedAbsent = async () => {
+      for (const staged of stagedEntries) {
+        await expect(page.locator('body')).not.toContainText(staged.name);
+      }
+    };
+
+    // Card lang and JSON-LD inLanguage must agree entry-for-entry and match
+    // what the page resolved (German entries, or the default-locale
+    // fallback), in both directions; each card pairs with ITS OWN frontmatter
+    // entry by name — same skill, same date, same language (WCAG 3.1.2) —
+    // never merely a date of the right shape.
+    const assertLanguageContract = async (expected: (typeof skillEntries)[number][]) => {
+      const cards = await readCards();
+      const inLanguages = (await readSkillJsonLd()).map((schema) => schema.inLanguage ?? '');
+      expect([...cards.map((card) => card.lang)].sort()).toEqual(
+        [...expected.map((entry) => entry.locale)].sort()
+      );
+      expect(inLanguages).toEqual(cards.map((card) => card.lang));
+      for (const card of cards) {
+        const own = expected.find((entry) => entry.name === card.name);
+        expect(own, `no frontmatter entry for "${card.name}"`).toBeDefined();
+        expect(card.datetime, `datetime for "${card.name}"`).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+        expect(card.datetime.slice(0, 10)).toBe(own!.publishedAt);
+        const shape = dateShapes[intlDateTags[card.lang as Locale]];
+        expect(shape, `no date shape registered for "${card.lang}"`).toBeDefined();
+        expect(normaliseDate(card.date)).toMatch(shape!);
+      }
+    };
+
+    await page.goto('/skills');
+    await expect(page.getByRole('heading', { name: 'AI Agent skills' })).toBeVisible();
+    await expectStagedAbsent();
+    await expect(page.getByRole('link', { name: /SKILL.md/ }).first()).toBeVisible();
+    // One SoftwareSourceCode JSON-LD per rendered skill
+    expect((await readSkillJsonLd()).length).toBe(expectedEnglish.length);
+    await assertLanguageContract(expectedEnglish);
+
+    await page.goto('/de/skills');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await expectStagedAbsent();
+    expect((await readSkillJsonLd()).length).toBe(expectedGerman.length);
+    await assertLanguageContract(expectedGerman);
+  });
+
   test('navigation links work', async ({ page }) => {
     await page.goto('/en/');
     const links = [
@@ -51,6 +200,11 @@ test.describe('Pages', () => {
       await page.getByRole('link', { name: link.label }).first().click();
       await expect(page).toHaveURL(new RegExp(link.href.replace(/\/$/, '(/)?$')));
     }
+    // Ruling 2026-12-17: the skills page stays out of the navigation —
+    // discoverable via llms.txt, the sitemap and the footer's Agent-skills
+    // link (whose label differs, so exact matching here is deliberate).
+    await page.goto('/en/');
+    await expect(page.getByRole('link', { name: 'Skills', exact: true })).toHaveCount(0);
   });
 
   test('404 page shows for unknown routes', async ({ page }) => {
@@ -75,6 +229,7 @@ test.describe('Root-Level Redirects', () => {
     '/about',
     '/contact',
     '/services',
+    '/skills',
     '/blog',
     '/impressum',
     '/datenschutz',

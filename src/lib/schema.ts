@@ -7,10 +7,12 @@ import type {
   FAQPage,
   Service,
   Person,
+  SoftwareSourceCode,
   WithContext,
 } from 'schema-dts';
 import siteConfig from '@/config/site.config';
 import { defaultLocale, type Locale } from '@/i18n/config';
+import { getLocalizedPath } from '@/i18n/helpers';
 
 /**
  * Create WebSite schema for homepage
@@ -166,10 +168,12 @@ export function createPersonSchema(locale: Locale = defaultLocale): WithContext<
     givenName: 'Vishal',
     familyName: 'Shanbhag',
     jobTitle: 'Senior Architect & Engineering Lead',
-    // Canonical about URL: `/${locale}/about/` (trailing slash matches the
-    // page canonical; the slash-less form 301-hops before resolving). Built
-    // with new URL so a SITE_URL carrying a trailing slash cannot double it.
-    url: new URL(`/${locale}/about/`, siteConfig.url).toString(),
+    // Canonical about URL, derived from the typed route helper so a locale
+    // slug change cannot silently drift the schema; trailing slash matches
+    // the page canonical (the slash-less form 301-hops before resolving).
+    // Built with new URL so a SITE_URL carrying a trailing slash cannot
+    // double it.
+    url: new URL(getLocalizedPath('about', locale), siteConfig.url).toString(),
     sameAs: [
       'https://www.linkedin.com/in/vishal-shanbhag-70b679a/',
       'https://www.baeldung.com/author/vishalshanbhag/',
@@ -217,6 +221,46 @@ export function createServiceSchema(): WithContext<Service> {
     description:
       "For founders and technical leads facing the decisions whose consequences are paid in time and money: build or buy, who to hire, and whether what AI built will hold. I've been making those decisions in production for twenty years.",
     areaServed: ['DE', 'UK', 'US', 'EU'],
+  };
+}
+
+/**
+ * Create SoftwareSourceCode schema for a published agent skill.
+ *
+ * The `url` is the raw SKILL.md that tools and directories fetch, so the
+ * schema points at the fetchable artifact, not the listing page.
+ */
+export function createSkillSchema(skill: {
+  name: string;
+  description: string;
+  url: string;
+  datePublished: Date;
+  license: string;
+  inLanguage: string;
+  author: { name: string; url?: string };
+}): WithContext<SoftwareSourceCode> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: skill.name,
+    description: skill.description,
+    url: skill.url,
+    datePublished: skill.datePublished.toISOString(),
+    inLanguage: skill.inLanguage,
+    // Note: schema.org's SoftwareSourceCode carries no softwareVersion (only
+    // SoftwareApplication does), so the version lives on the listing page,
+    // where it renders as `v{version}`.
+    // SPDX URL for the licence the collection ships today; schema.org accepts
+    // a plain string too, so any other value passes through unchanged.
+    license:
+      skill.license.trim().toUpperCase() === 'MIT'
+        ? 'https://spdx.org/licenses/MIT.html'
+        : skill.license,
+    author: {
+      '@type': 'Person',
+      name: skill.author.name,
+      ...(skill.author.url ? { url: skill.author.url } : {}),
+    },
   };
 }
 

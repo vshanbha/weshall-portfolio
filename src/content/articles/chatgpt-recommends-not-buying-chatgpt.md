@@ -56,7 +56,7 @@ I know what I am consuming. I have a reasonable idea of what it costs. I can com
 
 So I asked ChatGPT to help me decide whether its own paid plans offered better value. The conversation took an interesting and surprising turn.
 
-## The problem with "more"
+## The Problem with "More"
 
 ChatGPT's initial answer was predictable.
 
@@ -81,7 +81,7 @@ True. But I still need to know whether I am buying 10 GB or 100 GB.
 
 I am not asking if your GO plan is more "fun" than the Free plan. Fun is not a thing that can be measured precisely, so we qualify it with "more" or "less", and that is fine. But the AI industry has invented Tokenomics. The least I expect is an answer that tells me how many tokens I used.
 
-## The awkward question: Can ChatGPT measure its own usage?
+## The Awkward Question: Can ChatGPT Measure Its Own Usage?
 
 This is where it got awkward.
 
@@ -99,7 +99,7 @@ If the subscription provider instead tells me that I have consumed some unspecif
 
 The provider may have perfectly good business reasons for operating its subscription that way. But those reasons do not make the missing information any less relevant to the buyer.
 
-## Usage is not the same as value
+## Usage Is Not the Same as Value
 
 New metrics keep appearing in the list of things the software world tracks. First, there were story points, ticket counts, code commits, CI/CD runs per week. Now a new vanity metric for apparent activity has shown up: tokens.
 
@@ -125,7 +125,7 @@ This is not a hypothetical wish. The numbers are already being computed outside 
 
 Disclosure: I know the founders of Ridgeline.cloud. This is not a review or a recommendation of any of them. The point is only that the data exists and can be derived today: if it can be derived, it can be published.
 
-## The irony of asking ChatGPT for purchasing advice
+## The Irony of Asking ChatGPT for Purchasing Advice
 
 Eventually, ChatGPT's recommendation was more useful than its initial sales pitch.
 
@@ -140,7 +140,7 @@ I don't think that ChatGPT deliberately talked me out of buying its own subscrip
 There are millions of consumers who are buying subscriptions and utilising them without bothering to count anything because using AI is already offering them enough value despite hallucinations and the lack of transparent measurements of usage. I was already there when I started.
 But as I moved from casual user to agentic coder, that usage changed, and I consume a lot more tokens than the average casual user. So now, I want to know how much is "more" and "expanded".
 
-## What would a better subscription look like?
+## What Would a Better Subscription Look Like?
 
 Predictable monthly pricing has real advantages. I know because I have been in roles where I have to look at budgets. Predictable pricing requires transparent consumption metrics.
 
@@ -155,7 +155,7 @@ The essential requirements are straightforward:
 
 The [OpenCode changelog for 9 November 2026](https://opencode.ai/console/changelog/coding-agents) describes connecting other coding agents, Claude Code and Codex among them, to a shared workspace. Every request runs through the workspace, model rules and budgets apply to it, and billed features carry a published price: web search costs one cent per search, billed to the workspace. Budgets can be set for the whole workspace, for each member, or for each model ([OpenCode for Teams](https://opencode.ai/console/teams)). Define the unit, expose the consumption, explain the accounting, make plans comparable. OpenCode's workspace does all four.
 
-## The better question
+## The Better Question
 
 I started this conversation trying to decide whether ChatGPT Go or Plus was a better deal than my existing coding setup as a second plan apart from OpenCode. I am already on the Free plan. I have already been using ChatGPT for 2+ years.
 I figured it might be better to pay them more and get more usage.

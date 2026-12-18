@@ -7,6 +7,7 @@ import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
 import ArticleHero from '@/components/blog/ArticleHero.astro';
 import ShareButtons from '@/components/blog/ShareButtons.astro';
 import RelatedPosts from '@/components/blog/RelatedPosts.astro';
+import AuthorCard from '@/components/blog/AuthorCard.astro';
 import { defaultLocale, type Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/index';
 import { getLocalizedPath } from '@/i18n/helpers';
@@ -135,6 +136,9 @@ const fullUrl = new URL(Astro.url.pathname, siteConfig.url).toString();
           .
         </p>
       </div>
+
+      <!-- Author card — photo, one-line bio, link to About (user ruling 2026-12-17) -->
+      <AuthorCard author={author} locale={locale} />
 
       <!-- Article Footer -->
       <footer class="mt-8 pt-8 border-t border-border">

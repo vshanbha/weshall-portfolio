@@ -14,7 +14,7 @@ ai_assisted: true
 human_reviewed: true
 ---
 
-## The Promise (and the Fine Print)
+## The Promise (And the Fine Print)
 
 In the last 6 months or so, the internet has gone viral with a phenomenon called [OpenClaw](https://openclaw.ai/).
 Programmers, Indie hackers, and DIY enthusiasts are all trying out different configurations with the bot to automate their daily workflows and create solutions.
@@ -119,7 +119,7 @@ ssh -L 8888:127.0.0.1:42617 Username@<IP of BoT Server>
 
 Then I can launch it on localhost:8888 in my browser, and I am ready to go. The dashboard requires a pairing code, but that is available in the CLI, so that's easy.
 
-## 2. Quickstart (Few questions, No DevOps Certification Required)
+## 2. Quickstart (Few Questions, No DevOps Certification Required)
 
 Quickstart walks you through four steps. One prompt per step. This is the part where the project earns its "simple" claim.
 
@@ -303,7 +303,7 @@ _If you are building something that matters and want a senior software architect
 The maintainers at ZeroClaw already offer a good [troubleshooting note](https://docs.zeroclawlabs.ai/v0.8.2/en/channels/discord.html#troubleshooting).
 However, sometimes that is not enough, and we face our own issues not anticipated by the maintainers. In my case, I was able to troubleshoot this by pointing my ZeroClaw to the GitHub source, asking it questions and giving it relevant information when it asked questions in return.
 
-### Approval Buttons not showing up in Discord
+### Approval Buttons Not Showing up in Discord
 
 If your bot sends approval prompts as plain text (e.g. "APPROVAL REQUIRED [abc123] … Reply: 'abc123 yes'") instead of interactive buttons, the cause is almost always one of two things:
 

@@ -61,23 +61,33 @@ export const routes = {
     nav: { show: true, order: 2, label: 'nav.blog' },
   },
 
+  // AI Agent skills listing page — hidden from the navbar and the footer nav
+  // (personal-site ruling 2026-12-17): discoverable via llms.txt, the sitemap,
+  // the footer's transparency link and the raw SKILL.md files. The nav.label
+  // below is never rendered (getNavRoutes filters on show), kept for the type.
+  skills: {
+    en: 'skills',
+    de: 'skills',
+    nav: { show: false, order: 3, label: 'nav.skills' },
+  },
+
   // Services page
   services: {
     en: 'services',
     de: 'services',
-    nav: { show: true, order: 3, label: 'nav.services' },
+    nav: { show: true, order: 4, label: 'nav.services' },
   },
 
   // Static pages
   about: {
     en: 'about',
     de: 'about',
-    nav: { show: true, order: 4, label: 'nav.about' },
+    nav: { show: true, order: 5, label: 'nav.about' },
   },
   contact: {
     en: 'contact',
     de: 'contact',
-    nav: { show: true, order: 5, label: 'nav.contact' },
+    nav: { show: true, order: 6, label: 'nav.contact' },
   },
 
   // Philosophy page — linked from About, deliberately not shown in nav
@@ -86,7 +96,7 @@ export const routes = {
   philosophy: {
     en: 'philosophy',
     de: 'philosophy',
-    nav: { show: false, order: 6, label: 'nav.philosophy' },
+    nav: { show: false, order: 7, label: 'nav.philosophy' },
   },
 } as const satisfies Record<string, RouteDefinition>;
 

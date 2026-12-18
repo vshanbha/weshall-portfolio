@@ -54,7 +54,11 @@ export function t(
   // Replace parameters like {year}, {name}
   if (params) {
     Object.entries(params).forEach(([param, value]) => {
-      text = text.replace(new RegExp(`\\{${param}\\}`, 'g'), String(value));
+      // Escape the param name (defensive: names are internal API) and use
+      // the callback form so a value containing $& or $' (e.g. an author
+      // name) is inserted verbatim, not read as a replacement pattern.
+      const pattern = new RegExp(`\\{${param.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\}`, 'g');
+      text = text.replace(pattern, () => String(value));
     });
   }
 

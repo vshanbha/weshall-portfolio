@@ -169,6 +169,36 @@ src/content/articles/
 - **Slug = filename** (without extension). E.g. `zeroclaw-personal-ai-assistant.md` → `/blog/zeroclaw-personal-ai-assistant/`.
 - **Already published elsewhere:** Add `portfolio_publish: false` to the source article's frontmatter in the private vault, with a note explaining why.
 
+### Heading Case (user ruling, 2026-12-17)
+
+Section headings (`##`, `###`) use **title case** — the Baeldung style Vishal
+publishes in. Article titles come from frontmatter `title:` (already title
+case) and are checked in review: the articles carry no body H1, so there is
+nothing else for the pass to convert:
+
+1. Capitalise the first and last word, always.
+2. Capitalise nouns, pronouns, verbs (including linking verbs and `Not`),
+   adjectives and adverbs.
+3. Lowercase articles (a, an, the), prepositions of any length (of, in, on,
+   to, for, with, against, across, …) and coordinating conjunctions
+   (and, but, or, nor, yet, so, for) unless first or last. Phrasal verbs
+   follow the list mechanically: "Gives up", "Build on".
+4. Capitalise the first word after a colon, an em/en dash, an opening
+   parenthesis or a full stop: "Slide 3: The Setup", "The Promise (And the
+   Fine Print)".
+5. Never touch fully uppercase words (A, EU, MIT), proper nouns and
+   mixed-case names (ZeroClaw, macOS), versions, anything containing digits
+   or `code spans`, or fenced code blocks. Hyphenated compounds stay as
+   written; capitalise major ones by hand ("Mid-Delivery", "Ultra-Running").
+
+Before the review gate run the mechanical pass (dry run first, read its
+`old -> new` list): `node scripts/titlecase.mjs src/content/articles --apply`.
+**The factory copy (`tools/titlecase/`) is canonical**; `scripts/titlecase.mjs`
+is this repo's mirror — sync it from the factory when the rule changes. The
+full word lists live in the factory's `memory/writing-style-guide.md`.
+`src/content/philosophy/ten-commandments.md` is deliberately sentence case —
+manifesto prose, not headings — so the pass only ever runs on `articles/`.
+
 ## Design System
 
 Velocity uses a three-tier token architecture with OKLCH colours:

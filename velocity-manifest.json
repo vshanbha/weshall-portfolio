@@ -19,8 +19,7 @@
       ".gitignore",
       "vercel.json",
       "netlify.toml",
-      "wrangler.toml",
-      "src/config/nav.config.ts"
+      "wrangler.toml"
     ],
     "protected": [
       "astro.config.mjs",
@@ -99,7 +98,7 @@
     },
     {
       "title": "Migrate routes.ts to nav.config.ts",
-      "description": "Replace `src/config/routes.ts` with `src/config/nav.config.ts`. Delete routes.ts and update imports.",
+      "description": "SUPERSEDED in this repo (2026-12-17): src/i18n/routes.ts is the canonical nav source (getNavRoutes drives header, footer, redirects, hreflang and the language switcher). The Velocity default's src/config/nav.config.ts was deleted as dead config — do not migrate routes.ts away.",
       "pattern": "config/routes",
       "searchPaths": ["src/"],
       "toVersion": "0.4.0-beta"
