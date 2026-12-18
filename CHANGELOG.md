@@ -1,6 +1,6 @@
 # Changelog
 
-## [v0.6.2] - 2026-12-17
+## [v0.6.2] - 2026-12-18
 
 The AI Agent skills release. Everything since v0.6.1 ships as one range: the skills collection and listing pages with their raw `SKILL.md` files, an author card under every article, a title-case pass over the published headings, the Wispr Flow and Hex test-drive articles with their data graphics, the brand-identity export, and the Gate B hardening rounds behind the JSON-LD, date and locale work. The skills page then left the menus on a personal-site ruling, staying discoverable through `llms.txt`, the sitemap and a footer link.
 
@@ -46,6 +46,7 @@ The AI Agent skills release. Everything since v0.6.1 ships as one range: the ski
 
 ### Commits
 
+`dc6acd4` - fix: derive the AuthorCard About link from getLocalizedPath
 `d927619` - chore: bump version to 0.6.2
 `6fa3566` - docs: align getNavRoutes JSDoc with the real orders and annotate the hidden skills label
 `17db173` - docs: close Gate B findings on the best-practice pass
