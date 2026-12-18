@@ -83,4 +83,12 @@ describe('getNavRoutes', () => {
       expect(route.path).toMatch(/^\/en\/[a-z-]+\/$/);
     }
   });
+
+  it('orders the shown routes exactly as the getNavRoutes JSDoc example claims', () => {
+    // The JSDoc in src/i18n/helpers.ts hand-copies this shape; the test makes
+    // the example self-checking so drift fails here instead of misleading.
+    const shown = getNavRoutes('en');
+    expect(shown.map((r) => r.routeId)).toEqual(['blog', 'services', 'about', 'contact']);
+    expect(shown.map((r) => r.order)).toEqual([2, 4, 5, 6]);
+  });
 });

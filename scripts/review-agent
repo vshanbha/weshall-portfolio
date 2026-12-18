@@ -42,7 +42,12 @@ esac
 
 # A review that never produced a verdict did not happen, whatever the exit code
 # said. Fail loudly rather than let an unreviewed commit pass as reviewed.
-if ! grep -qE '^VERDICT: (APPROVE|REQUEST-CHANGES)' "$OUT"; then
+# Leading markdown decoration (asterisks, backticks, underscores) is
+# tolerated: reviewers have emitted the verdict as **VERDICT: APPROVE**,
+# which the old ^VERDICT anchor rejected, falsely reporting an approved
+# review as UNREVIEWED. Spaces are not tolerated, so a bullet like
+# "* VERDICT: ..." still fails the check.
+if ! grep -qE '^[`*_]*VERDICT: (APPROVE|REQUEST-CHANGES)' "$OUT"; then
   echo "" >&2
   echo "review-agent: no 'VERDICT:' line in the output — the review did not complete." >&2
   echo "Treat this commit as UNREVIEWED. Re-run, or review it by hand." >&2

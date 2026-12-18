@@ -42,29 +42,32 @@ export function resolveAuthorCard(
  * entries under the article's author name (the resolver would take the
  * first). Duplicates for a name no article references cannot affect output
  * and are caught here as soon as an article by that author arrives.
+ * `articleSlug` names the triggering article in every error message.
  */
 export function assertArticleAuthor(
   author: string,
   entries: CollectionEntry<'authors'>[],
-  siteAuthor: string
+  siteAuthor: string,
+  articleSlug: string
 ): void {
   if (entries.some((e) => e.data.name === siteAuthor)) {
     throw new Error(
       `The site author "${siteAuthor}" must not have an authors entry — the ` +
-        `site owner's card uses the fixed portrait and the translated bio.`
+        `site owner's card uses the fixed portrait and the translated bio ` +
+        `(triggered by article "${articleSlug}").`
     );
   }
   const matches = entries.filter((e) => e.data.name === author);
   if (matches.length > 1) {
     throw new Error(
       `Duplicate authors entries for "${author}" — keep exactly one ` +
-        `src/content/authors/<slug>.json per name.`
+        `src/content/authors/<slug>.json per name (article "${articleSlug}").`
     );
   }
   if (author === siteAuthor || matches.length === 1) return;
   throw new Error(
-    `Unknown article author "${author}" — add src/content/authors/<slug>.json ` +
-      `with a matching "name" (plus "bio" and "url"), or set the article's ` +
-      `author to "${siteAuthor}".`
+    `Unknown article author "${author}" in article "${articleSlug}" — add ` +
+      `src/content/authors/<slug>.json with a matching "name" (plus "bio" ` +
+      `and "url"), or set the article's author to "${siteAuthor}".`
   );
 }

@@ -12,6 +12,7 @@ import type {
 } from 'schema-dts';
 import siteConfig from '@/config/site.config';
 import { defaultLocale, type Locale } from '@/i18n/config';
+import { getLocalizedPath } from '@/i18n/helpers';
 
 /**
  * Create WebSite schema for homepage
@@ -167,10 +168,12 @@ export function createPersonSchema(locale: Locale = defaultLocale): WithContext<
     givenName: 'Vishal',
     familyName: 'Shanbhag',
     jobTitle: 'Senior Architect & Engineering Lead',
-    // Canonical about URL: `/${locale}/about/` (trailing slash matches the
-    // page canonical; the slash-less form 301-hops before resolving). Built
-    // with new URL so a SITE_URL carrying a trailing slash cannot double it.
-    url: new URL(`/${locale}/about/`, siteConfig.url).toString(),
+    // Canonical about URL, derived from the typed route helper so a locale
+    // slug change cannot silently drift the schema; trailing slash matches
+    // the page canonical (the slash-less form 301-hops before resolving).
+    // Built with new URL so a SITE_URL carrying a trailing slash cannot
+    // double it.
+    url: new URL(getLocalizedPath('about', locale), siteConfig.url).toString(),
     sameAs: [
       'https://www.linkedin.com/in/vishal-shanbhag-70b679a/',
       'https://www.baeldung.com/author/vishalshanbhag/',

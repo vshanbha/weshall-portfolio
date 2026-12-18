@@ -53,34 +53,42 @@ describe('resolveAuthorCard', () => {
 
 describe('assertArticleAuthor', () => {
   const siteAuthor = 'Vishal Shanbhag';
+  const slug = 'my-post';
 
   it('passes the site author without any entry — his card uses the defaults', () => {
-    expect(() => assertArticleAuthor(siteAuthor, [], siteAuthor)).not.toThrow();
+    expect(() => assertArticleAuthor(siteAuthor, [], siteAuthor, slug)).not.toThrow();
   });
 
   it('passes a non-site author that resolves to an entry', () => {
     const entries = [authorEntry('Jane Doe', 'Bio.', avatar)];
-    expect(() => assertArticleAuthor('Jane Doe', entries, siteAuthor)).not.toThrow();
+    expect(() => assertArticleAuthor('Jane Doe', entries, siteAuthor, slug)).not.toThrow();
   });
 
-  it('throws for an unknown non-site author, naming the author and the fix', () => {
-    expect(() => assertArticleAuthor('Jane Doe', [], siteAuthor)).toThrow(/Jane Doe/);
-    expect(() => assertArticleAuthor('Jane Doe', [], siteAuthor)).toThrow(/src\/content\/authors/);
-    expect(() => assertArticleAuthor('Jane Doe', [], siteAuthor)).toThrow(new RegExp(siteAuthor));
+  it('throws for an unknown non-site author, naming the author, the article and the fix', () => {
+    expect(() => assertArticleAuthor('Jane Doe', [], siteAuthor, slug)).toThrow(/Jane Doe/);
+    expect(() => assertArticleAuthor('Jane Doe', [], siteAuthor, slug)).toThrow(/my-post/);
+    expect(() => assertArticleAuthor('Jane Doe', [], siteAuthor, slug)).toThrow(
+      /src\/content\/authors/
+    );
+    expect(() => assertArticleAuthor('Jane Doe', [], siteAuthor, slug)).toThrow(
+      new RegExp(siteAuthor)
+    );
     // the message names the required fields, including the easy-to-forget url
-    expect(() => assertArticleAuthor('Jane Doe', [], siteAuthor)).toThrow(/"url"/);
+    expect(() => assertArticleAuthor('Jane Doe', [], siteAuthor, slug)).toThrow(/"url"/);
   });
 
   it('rejects an authors entry named like the site owner — it would replace his translated bio', () => {
     const entries = [authorEntry(siteAuthor, 'English-only bio.')];
-    expect(() => assertArticleAuthor(siteAuthor, entries, siteAuthor)).toThrow(
+    expect(() => assertArticleAuthor(siteAuthor, entries, siteAuthor, slug)).toThrow(
       /must not have an authors entry/
     );
+    // the global-invariant error names the article that triggered it
+    expect(() => assertArticleAuthor(siteAuthor, entries, siteAuthor, slug)).toThrow(/my-post/);
   });
 
   it('rejects duplicate entries for one name instead of silently taking the first', () => {
     const entries = [authorEntry('Jane Doe', 'First bio.'), authorEntry('Jane Doe', 'Second bio.')];
-    expect(() => assertArticleAuthor('Jane Doe', entries, siteAuthor)).toThrow(
+    expect(() => assertArticleAuthor('Jane Doe', entries, siteAuthor, slug)).toThrow(
       /Duplicate authors entries/
     );
   });
