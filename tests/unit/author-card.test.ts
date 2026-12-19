@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import type { CollectionEntry } from 'astro:content';
 import { assertArticleAuthor, resolveAuthorCard } from '../../src/lib/author';
 
@@ -92,5 +94,24 @@ describe('assertArticleAuthor', () => {
       /Duplicate authors entries/
     );
     expect(() => assertArticleAuthor('Jane Doe', entries, siteAuthor, slug)).toThrow(/my-post/);
+  });
+});
+
+// Her approval is a contract on wording and destination: the byline she
+// confirmed on 18 Dec 2026 and the condition that her name on the card
+// links to the IADM site. Pinned so a later edit cannot drift either one.
+describe("Nurgül Aslan's authors entry (approved 18 Dec 2026)", () => {
+  const entry = JSON.parse(
+    readFileSync(resolve('src/content/authors/nurgul-aslan.json'), 'utf-8')
+  ) as { name: string; bio: string; url: string };
+
+  it("carries her confirmed line — name and title join with ', '", () => {
+    expect(`${entry.name}, ${entry.bio}`).toBe(
+      'Nurgül Aslan, Founder of IADM and Certified AI Officer (CAIO)'
+    );
+  });
+
+  it('points at the site her name must link to', () => {
+    expect(entry.url).toBe('https://www.iadm.academy');
   });
 });

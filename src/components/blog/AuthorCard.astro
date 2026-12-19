@@ -43,7 +43,24 @@ const external = href.startsWith('http');
     />
   )}
   <div class="min-w-0">
-    <p class="font-display font-semibold text-foreground">{author}</p>
+    <!-- A guest's name carries their own outbound link — the approval
+         condition on Nurgül Aslan's photo (18 Dec 2026): her name on the
+         card links to https://www.iadm.academy. The owner has no entry, so
+         his name stays plain text above his About link. -->
+    <p class="font-display font-semibold text-foreground">
+      {resolved ? (
+        <a
+          href={resolved.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-brand-600 hover:text-brand-500 dark:text-brand-400 dark:hover:text-brand-300"
+        >
+          {author}
+        </a>
+      ) : (
+        author
+      )}
+    </p>
     <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{bio}</p>
     <a
       href={href}
